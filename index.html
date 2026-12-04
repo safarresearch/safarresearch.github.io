@@ -51,7 +51,8 @@
     .safar-pubs-group h3{margin:10px 0 0;font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--fg-3)}
     .safar-pubs ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
     .safar-pub{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:0 10px;padding:18px 0;border-bottom:1px solid var(--ink-200)}
-    .safar-pub-num{font:var(--type-mono);font-size:15px;color:var(--red);padding-top:24px}
+    .safar-pub-num{font:var(--type-mono);font-size:15px;color:var(--red);padding-top:4px}
+    .safar-pub-num.has-type{padding-top:25px}
     .safar-pub-main{display:flex;flex-direction:column;gap:6px;min-width:0}
     .safar-pub-type{font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--fg-3)}
     .safar-pub-ref{margin:0;font:var(--type-body);text-wrap:pretty;overflow-wrap:anywhere}
@@ -63,7 +64,7 @@
     .safar-pub-btn:hover,.safar-pub-btn:focus-visible,.safar-pub-btn[aria-pressed="true"]{color:var(--red)}
     .safar-pub-box{background:var(--paper-2);border-left:3px solid var(--green);padding:10px 16px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
     .safar-pub-box-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--fg-3)}
-    .safar-pub-box pre{margin:0;font:var(--type-mono);font-size:12.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+    .safar-pub-box pre{margin:0;font:var(--type-mono);font-size:12.5px;line-height:1.55;white-space:pre;overflow-x:auto;padding-bottom:4px}
     .safar-pub-box .safar-pub-ref{font-size:16px}
     @media (max-width:520px){.safar-pub{grid-template-columns:minmax(0,1fr)}.safar-pub-num{padding-top:0}}
     /* Bigger hit areas for small text links: at least 24px tall, 44px on phones/touch */
@@ -850,14 +851,14 @@ function CitationBox({p,format}){
   return h('div',{className:'safar-pub-box'},
     h('div',{className:'safar-pub-box-head'},h('span',null,format==='bibtex'?'BibTeX':'Chicago (author-date)'),h(CopyButton,{text})),
     format==='bibtex'?h('pre',null,text):h(ChicagoRef,{p}))}
-function PubEntry({n,p}){
+function PubEntry({n,p,showType}){
   const [open,setOpen]=React.useState('');
   const toggle=f=>()=>setOpen(open===f?'':f);
   const link=citeLink(p.cite)||p.link;
   return h('li',{className:'safar-pub'},
-    h('span',{className:'safar-pub-num','aria-hidden':'true'},'['+n+']'),
+    h('span',{className:'safar-pub-num'+(showType?' has-type':''),'aria-hidden':'true'},'['+n+']'),
     h('div',{className:'safar-pub-main'},
-      h('span',{className:'safar-pub-type'},p.type),
+      showType?h('span',{className:'safar-pub-type'},p.type):null,
       h(ChicagoRef,{p}),
       h('div',{className:'safar-pub-tools'},
         h('span',{className:'safar-pub-label'},'Cite'),
@@ -881,7 +882,7 @@ function ProjectPublications({project}){
         h('button',{type:'button',className:'safar-pub-btn tap',onClick:download},'Download .bib'))),
     groups.map(g=>h('div',{key:g.label,className:'safar-pubs-group'},
       h('h3',null,g.label),
-      h('ol',{start:g.items[0].n},g.items.map(({n,p})=>h(PubEntry,{key:p.id,n,p}))))))}
+      h('ol',{start:g.items[0].n},g.items.map(({n,p})=>h(PubEntry,{key:p.id,n,p,showType:new Set(g.items.map(x=>x.p.type)).size>1}))))))}
 function CiteThis({p}){
   return h('section',{className:'safar-pubs',id:'cite-this','aria-labelledby':'cite-this-h'},
     h('div',{className:'safar-pubs-head'},h('h2',{id:'cite-this-h'},h('span',{className:'safar-pubs-dot'}),'Cite this')),
