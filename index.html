@@ -669,8 +669,6 @@ const VIDEOS=[
  {id:'gmBSj62GCZo',len:'0:22',title:'Workers Are Organizing! ✊',text:'A short call from workers who are organising.'},
  {id:'wSUAa4BuQyI',len:'0:18',title:'Built by many, Owned by few !',text:'A short on who builds the platform economy, and who owns it.'}];
 const yt=id=>'https://i.ytimg.com/vi/'+id+'/';
-// field photos: stills from our films for now; replace src with your own photos (e.g. 'uploads/your-photo.jpg')
-const FIELD=[['mXn7Dx86gQw','hq1','Manasi'],['efbT3mEgjN0','hq1','Finding a washroom in Kolkata'],['mXn7Dx86gQw','hq2','Manasi'],['efbT3mEgjN0','hq2','Finding a washroom in Kolkata'],['mXn7Dx86gQw','hq3','Manasi'],['efbT3mEgjN0','hq3','Finding a washroom in Kolkata']].map(([id,f,t])=>({src:yt(id)+f+'.jpg',alt:'Still from the film '+t,caption:'From the film “'+t+'”'}));
 const TODAY='2026-11-23';
 const PUBTYPES=[['All','all'],['Reports & Guidebooks','reports'],['Zines & Comics','zines-and-comics'],['Books & Journal Articles','books-and-articles'],['Artifacts','artifacts'],['Videos','videos']];
 const ALL=[
@@ -777,7 +775,6 @@ class Component extends DCLogic {
       video:(()=>{const v=VIDEOS[this.state.vid]||VIDEOS[0];return{...v,playing:!!this.state.playing,idle:!this.state.playing,poster:yt(v.id)+'hqdefault.jpg',embed:'https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0&modestbranding=1',watch:'https://www.youtube.com/watch?v='+v.id}})(),
       playVideo:()=>this.setState({playing:true}),
       videoList:VIDEOS.map((v,i)=>({...v,thumb:yt(v.id)+'mqdefault.jpg',state:i===this.state.vid?'Now showing':'Play',stateColor:i===this.state.vid?'var(--red)':'var(--fg-3)',pick:()=>this.setState({vid:i,playing:true})})),
-      fieldPhotos:FIELD,
       homeProjects:projItems.filter(x=>x.raw.status==='Ongoing').slice(0,3).map(card),
       homeReports:ALL.filter(x=>x.kind==='publications'&&x.raw.cat==='reports').slice(0,3).map(card),
       homeEssays:ALL.filter(x=>x.kind==='essays').slice(0,3).map(card),
