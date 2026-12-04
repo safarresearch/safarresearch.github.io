@@ -3,6 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAFAR — Shared Futures with Action Research</title>
+<meta name="description" content="SAFAR is an action-research collective in Kolkata. We do research with the people closest to a problem — residents, workers, artisans — and take what we learn back to where decisions are made.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://safarresearch.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SAFAR">
+<meta property="og:title" content="SAFAR — Shared Futures with Action Research">
+<meta property="og:description" content="An action-research collective in Kolkata, working with communities on water, work, heat and land.">
+<meta property="og:url" content="https://safarresearch.github.io/">
+<meta property="og:image" content="https://safarresearch.github.io/assets/logo-black.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="290">
+<meta property="og:image:alt" content="SAFAR">
+<meta name="twitter:card" content="summary_large_image">
 <script src="./support.js"></script>
 <script src="./scripts/safar-content.js"></script>
 </head>
@@ -64,7 +78,7 @@
     .safar-pub-btn:hover,.safar-pub-btn:focus-visible,.safar-pub-btn[aria-pressed="true"]{color:var(--red)}
     .safar-pub-box{background:var(--paper-2);border-left:3px solid var(--green);padding:10px 16px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
     .safar-pub-box-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--fg-3)}
-    .safar-pub-box pre{margin:0;font:var(--type-mono);font-size:12.5px;line-height:1.55;white-space:pre;overflow-x:auto;padding-bottom:4px}
+    .safar-pub-box pre{margin:0;font:var(--type-mono);font-size:12.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;padding-bottom:4px}
     .safar-pub-box .safar-pub-ref{font-size:16px}
     @media (max-width:520px){.safar-pub{grid-template-columns:minmax(0,1fr)}.safar-pub-num{padding-top:0}}
     /* Bigger hit areas for small text links: at least 24px tall, 44px on phones/touch */
@@ -79,10 +93,50 @@
     .hero-outline-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--control-h-lg);padding:0 28px;font:var(--weight-bold) 17px/1 var(--font-ui);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:var(--paper);background:transparent;border:2px solid var(--paper);box-sizing:border-box;transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
     .hero-outline-btn:hover,.hero-outline-btn:focus-visible{background:var(--paper);color:var(--ink)}
     @media (max-width:520px){.hero-ctas>*{flex:1 1 100%}}
+    /* Skip link: hidden until it gets keyboard focus */
+    .skip-link{position:absolute;left:12px;top:-100px;z-index:100;background:var(--red);color:var(--white);padding:12px 18px;font:var(--weight-bold) 14px/1 var(--font-ui);letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
+    .skip-link:focus{top:12px;color:var(--white)}
+    /* Keep in-page targets clear of the sticky header */
+    #main,#cite-this,.safar-prose [id]{scroll-margin-top:96px}
+    #main:focus{outline:none}
+    /* Mobile menu: an overlay under the header, so opening/closing it never shifts the page */
+    .mobile-nav{position:absolute;top:100%;left:0;right:0;max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;background:var(--ink);border-top:1px solid var(--ink-700);padding:8px clamp(20px,5vw,64px) 20px;display:flex;flex-direction:column;box-shadow:0 12px 24px rgba(0,0,0,.25)}
+    .mobile-nav a[aria-current="page"],.mobile-nav a[aria-current="true"]{color:var(--red)}
+    .site-nav a[aria-current="page"]{color:var(--paper)}
+    /* Breadcrumb */
+    .crumbs ol{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap;font:var(--type-mono);font-size:13px;color:var(--fg-3)}
+    .crumbs li{display:flex;gap:8px;min-width:0}
+    .crumbs li+li::before{content:"/";color:var(--ink-300)}
+    .crumbs a{color:var(--fg-3)}
+    .crumbs [aria-current="page"]{color:var(--fg-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:40ch}
+    /* Post byline under the summary */
+    .post-byline{display:flex;flex-wrap:wrap;gap:4px 10px;font:var(--type-small);font-size:15px;color:var(--fg-2)}
+    .post-byline span+span::before{content:"·";margin-right:10px;color:var(--ink-400)}
+    .post-byline strong{font-weight:var(--weight-bold);color:var(--ink)}
+    /* Link buttons (match the design-system Button, but can open in a new tab) */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--control-h-lg);padding:0 28px;font:var(--weight-bold) 17px/1 var(--font-ui);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border:2px solid var(--ink);box-sizing:border-box;cursor:pointer;transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out),border-color var(--dur-fast) var(--ease-out)}
+    .btn svg{flex-shrink:0}
+    .btn-accent{background:var(--red);border-color:var(--red);color:var(--white)}
+    .btn-accent:hover,.btn-accent:focus-visible{background:var(--red-700);border-color:var(--red-700);color:var(--white)}
+    .btn-secondary{background:transparent;color:var(--ink)}
+    .btn-secondary:hover,.btn-secondary:focus-visible{background:var(--ink);color:var(--paper)}
+    .btn:focus-visible,.pill:focus-visible,.skip-link:focus-visible{outline:var(--focus-outline);outline-offset:var(--focus-offset)}
+    @media (max-width:520px){.post-actions>*{flex:1 1 100%}}
+    /* Tag pills as real links */
+    .pill{display:inline-flex;align-items:center;height:32px;padding:0 12px;border:1px solid var(--ink);border-radius:var(--radius-full);color:var(--ink);font:var(--weight-medium) 14px/1 var(--font-ui);text-decoration:none;box-sizing:border-box;transition:background var(--dur-fast) var(--ease-out)}
+    .pill:hover{background:var(--paper-2);color:var(--ink)}
+    .pill[aria-current="page"]{background:var(--ink);color:var(--paper)}
+    @media (pointer:coarse){.pill{height:44px;padding:0 16px}}
+    /* Post facts: label and value on one row, values left-aligned */
+    .post-facts{border-top:1px solid var(--ink-200);margin:0}
+    .post-facts>div{display:grid;grid-template-columns:minmax(96px,40%) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--ink-200)}
+    .post-facts dt{font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--fg-3);padding-top:3px}
+    .post-facts dd{margin:0;font:var(--type-ui);font-size:15px;text-wrap:pretty}
   </style>
 </helmet>
 
 <div style="min-height:100vh;display:flex;flex-direction:column;background:var(--paper);font-family:var(--font-ui)">
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <sc-if value="{{ showDraftBar }}" hint-placeholder-val="{{ true }}">
   <div style="background:var(--red);color:var(--white);font:var(--weight-bold) 13px/1.3 var(--font-ui);letter-spacing:.04em;text-transform:uppercase;padding:8px clamp(20px,5vw,64px);text-align:center">Draft site · all projects, publications, events and essays are sample content</div>
@@ -92,10 +146,10 @@
     <div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,64px);height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px">
       <a href="#/" style="display:flex;align-items:center"><img src="assets/logo-white.png" alt="SAFAR" style="height:26px;display:block"></a>
       <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
-        <nav style="display:flex;align-items:stretch;gap:22px;height:72px">
+        <nav class="site-nav" aria-label="Main" style="display:flex;align-items:stretch;gap:22px;height:72px">
           <sc-for list="{{ nav }}" as="n" hint-placeholder-count="7">
             <div onMouseEnter="{{ n.enter }}" onMouseLeave="{{ n.leave }}" style="position:relative;display:flex;align-items:center">
-              <a href="{{ n.href }}" style="display:flex;align-items:center;gap:4px;height:100%;color:var(--paper);text-decoration:none;font:var(--weight-bold) 13px/1 var(--font-ui);letter-spacing:.04em;text-transform:uppercase;border-bottom:2px solid {{ n.bar }};border-top:2px solid transparent;box-sizing:border-box" style-hover="color:var(--red)">{{ n.label }}<span style="font-size:10px">{{ n.caret }}</span></a>
+              <a href="{{ n.href }}" aria-current="{{ n.current }}" style="display:flex;align-items:center;gap:4px;height:100%;color:var(--paper);text-decoration:none;font:var(--weight-bold) 13px/1 var(--font-ui);letter-spacing:.04em;text-transform:uppercase;border-bottom:2px solid {{ n.bar }};border-top:2px solid transparent;box-sizing:border-box" style-hover="color:var(--red)">{{ n.label }}<span style="font-size:10px">{{ n.caret }}</span></a>
               <sc-if value="{{ n.open }}" hint-placeholder-val="{{ false }}">
                 <div style="position:absolute;top:72px;left:-16px;min-width:220px;background:var(--ink);border:1px solid var(--ink-700);display:flex;flex-direction:column;padding:8px 0">
                   <sc-for list="{{ pubMenu }}" as="m" hint-placeholder-count="7">
@@ -108,19 +162,19 @@
         </nav>
       </sc-if>
       <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
-        <button onClick="{{ toggleMenu }}" style="display:flex;align-items:center;gap:8px;background:transparent;color:var(--paper);border:1px solid var(--paper);height:40px;padding:0 14px;font:var(--weight-bold) 13px/1 var(--font-ui);letter-spacing:.08em;text-transform:uppercase;cursor:pointer">{{ menuLabel }}</button>
+        <button type="button" onClick="{{ toggleMenu }}" aria-expanded="{{ menuExpanded }}" aria-controls="mobile-nav" data-menu-button="" style="display:flex;align-items:center;gap:8px;background:transparent;color:var(--paper);border:1px solid var(--paper);height:40px;padding:0 14px;font:var(--weight-bold) 13px/1 var(--font-ui);letter-spacing:.08em;text-transform:uppercase;cursor:pointer">{{ menuLabel }}</button>
       </sc-if>
     </div>
     <sc-if value="{{ mobileOpen }}" hint-placeholder-val="{{ false }}">
-      <nav style="border-top:1px solid var(--ink-700);padding:8px clamp(20px,5vw,64px) 20px;display:flex;flex-direction:column">
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Main">
         <sc-for list="{{ mobileNav }}" as="n" hint-placeholder-count="13">
-          <a href="{{ n.href }}" style="padding:12px 0 12px {{ n.indent }};color:var(--paper);text-decoration:none;border-bottom:1px solid var(--ink-800);font:var(--weight-bold) {{ n.size }}/1.2 var(--font-ui);text-transform:uppercase;letter-spacing:.04em">{{ n.label }}</a>
+          <a href="{{ n.href }}" aria-current="{{ n.current }}" style="padding:12px 0 12px {{ n.indent }};color:var(--paper);text-decoration:none;border-bottom:1px solid var(--ink-800);font:var(--weight-bold) {{ n.size }}/1.2 var(--font-ui);text-transform:uppercase;letter-spacing:.04em">{{ n.label }}</a>
         </sc-for>
       </nav>
     </sc-if>
   </header>
 
-  <main style="flex:1">
+  <main id="main" tabindex="-1" style="flex:1">
 
     <!-- HOME -->
     <sc-if value="{{ is.home }}" hint-placeholder-val="{{ true }}">
@@ -227,13 +281,39 @@
     <sc-if value="{{ hasPageHead }}" hint-placeholder-val="{{ false }}">
       <section style="border-bottom:1px solid var(--ink-200)">
         <div style="max-width:1280px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,5vw,64px) 40px;display:flex;flex-direction:column;gap:20px">
-          <div style="display:flex;gap:8px;flex-wrap:wrap;font:var(--type-mono);font-size:13px;color:var(--fg-3)">
-            <sc-for list="{{ head.crumbs }}" as="b" hint-placeholder-count="2">
-              <span style="display:flex;gap:8px"><a href="{{ b.href }}" style="color:var(--fg-3)">{{ b.label }}</a><span>/</span></span>
-            </sc-for>
-          </div>
-          <h1 style="margin:0;font-family:var(--font-display);font-weight:850;font-size:{{ titleSize }};line-height:.92;letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance">{{ head.title }}</h1>
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <ol>
+              <sc-for list="{{ head.crumbs }}" as="b" hint-placeholder-count="2">
+                <li>
+                  <sc-if value="{{ b.isLink }}" hint-placeholder-val="{{ true }}"><a href="{{ b.href }}">{{ b.label }}</a></sc-if>
+                  <sc-if value="{{ b.isCurrent }}" hint-placeholder-val="{{ false }}"><span aria-current="page" title="{{ b.full }}">{{ b.label }}</span></sc-if>
+                </li>
+              </sc-for>
+            </ol>
+          </nav>
+          <h1 style="margin:0;font-family:var(--font-display);font-weight:850;font-size:{{ titleSize }};line-height:{{ titleLeading }};letter-spacing:-.02em;text-transform:{{ titleCase }};text-wrap:balance;max-width:{{ titleMeasure }}">{{ head.title }}</h1>
           <p style="margin:0;font:var(--type-lede);color:var(--fg-2);max-width:52ch;text-wrap:pretty">{{ head.summary }}</p>
+          <sc-if value="{{ post.hasByline }}" hint-placeholder-val="{{ false }}">
+            <p class="post-byline" style="margin:0">
+              <sc-for list="{{ post.byline }}" as="y" hint-placeholder-count="3"><span>{{ y }}</span></sc-for>
+            </p>
+          </sc-if>
+          <sc-if value="{{ post.hasActions }}" hint-placeholder-val="{{ false }}">
+            <div class="post-actions" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+              <sc-if value="{{ post.hasDl }}" hint-placeholder-val="{{ true }}">
+                <a class="btn btn-accent" href="{{ post.dlHref }}" target="{{ post.dlTarget }}" rel="noopener">{{ post.dlLabel }}<sc-if value="{{ post.dlExternal }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">(opens in a new tab)</span></sc-if></a>
+              </sc-if>
+              <sc-if value="{{ post.hasCite }}" hint-placeholder-val="{{ true }}">
+                <a class="btn btn-secondary" href="#cite-this"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg>How to cite</a>
+              </sc-if>
+              <sc-if value="{{ post.canRegister }}" hint-placeholder-val="{{ false }}">
+                <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Button" variant="accent" size="lg" on-click="{{ register }}" hint-size="220px,56px">Register interest</x-import>
+              </sc-if>
+              <sc-if value="{{ post.registered }}" hint-placeholder-val="{{ false }}">
+                <div role="status" style="border:1px solid var(--green);background:var(--green-100);padding:14px 18px;font:var(--type-ui)">Noted. We will send details closer to the date.</div>
+              </sc-if>
+            </div>
+          </sc-if>
         </div>
       </section>
     </sc-if>
@@ -293,7 +373,7 @@
             <div style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;padding-bottom:10px;border-bottom:1px solid var(--ink-200)">Themes</div>
             <div style="display:flex;flex-wrap:wrap;gap:8px">
               <sc-for list="{{ tagLinks }}" as="t" hint-placeholder-count="9">
-                <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Tag" on-click="{{ t.go }}" hint-size="auto,32px">{{ t.label }}</x-import>
+                <a class="pill" href="{{ t.href }}">{{ t.label }}</a>
               </sc-for>
             </div>
           </div>
@@ -434,7 +514,7 @@
       <div style="max-width:1280px;margin:0 auto;padding:40px clamp(20px,5vw,64px) 96px;display:flex;flex-direction:column;gap:36px">
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <sc-for list="{{ pubFilters }}" as="f" hint-placeholder-count="7">
-            <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Tag" on-click="{{ f.go }}" selected="{{ f.selected }}" hint-size="auto,32px">{{ f.label }}</x-import>
+            <a class="pill" href="{{ f.href }}" aria-current="{{ f.current }}">{{ f.label }}</a>
           </sc-for>
         </div>
         <div style="font:var(--type-mono);font-size:13px;color:var(--fg-3)">{{ pubCount }}</div>
@@ -478,7 +558,7 @@
       <div style="max-width:1280px;margin:0 auto;padding:56px clamp(20px,5vw,64px) 96px;display:flex;flex-direction:column;gap:24px">
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <sc-for list="{{ essayFilters }}" as="f" hint-placeholder-count="3">
-            <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Tag" on-click="{{ f.go }}" selected="{{ f.selected }}" hint-size="auto,32px">{{ f.label }}</x-import>
+            <a class="pill" href="{{ f.href }}" aria-current="{{ f.current }}">{{ f.label }}</a>
           </sc-for>
         </div>
         <div style="font:var(--type-mono);font-size:13px;color:var(--fg-3)">{{ essayCount }}</div>
@@ -585,7 +665,7 @@
           <div style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;padding-bottom:10px;border-bottom:1px solid var(--ink-200)">Other tags</div>
           <div style="display:flex;flex-wrap:wrap;gap:8px">
             <sc-for list="{{ otherTags }}" as="t" hint-placeholder-count="8">
-              <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Tag" on-click="{{ t.go }}" hint-size="auto,32px">{{ t.label }}</x-import>
+              <a class="pill" href="{{ t.href }}">{{ t.label }}</a>
             </sc-for>
           </div>
         </aside>
@@ -595,46 +675,34 @@
     <!-- POST -->
     <sc-if value="{{ is.post }}" hint-placeholder-val="{{ false }}">
       <div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,64px) 96px">
-        <div style="aspect-ratio:21/8;min-height:220px;background:var(--paper-3) {{ post.photo }} center/cover no-repeat;margin-top:40px;display:flex;align-items:flex-end;padding:16px;box-sizing:border-box;font:var(--type-mono);font-size:12px;color:var(--fg-3)">{{ post.photoLabel }}</div>
+        <sc-if value="{{ post.hasPhoto }}" hint-placeholder-val="{{ false }}">
+          <div role="img" aria-label="{{ post.photoAlt }}" style="aspect-ratio:21/8;min-height:220px;background:var(--paper-3) {{ post.photo }} center/cover no-repeat;margin-top:40px"></div>
+        </sc-if>
         <div style="display:flex;flex-wrap:wrap;gap:64px;align-items:flex-start;margin-top:56px">
           <article style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:22px">
             {{ post.html }}
             <sc-for list="{{ post.body }}" as="p" hint-placeholder-count="3">
               <p style="margin:0;font:var(--type-body);max-width:68ch;text-wrap:pretty">{{ p }}</p>
             </sc-for>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
-              <sc-if value="{{ post.isPub }}" hint-placeholder-val="{{ false }}">
-                <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Button" variant="accent" size="lg" icon-left="download" href="{{ post.dlHref }}" hint-size="200px,56px">{{ post.dlLabel }}</x-import>
-                <sc-if value="{{ post.hasCite }}" hint-placeholder-val="{{ true }}">
-                  <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Button" variant="secondary" size="lg" icon-left="quote" on-click="{{ post.scrollToCite }}" hint-size="120px,56px">Cite</x-import>
-                </sc-if>
-              </sc-if>
-              <sc-if value="{{ post.canRegister }}" hint-placeholder-val="{{ false }}">
-                <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Button" variant="accent" size="lg" on-click="{{ register }}" hint-size="220px,56px">Register interest</x-import>
-              </sc-if>
-              <sc-if value="{{ post.registered }}" hint-placeholder-val="{{ false }}">
-                <div style="border:1px solid var(--green);background:var(--green-100);padding:14px 18px;font:var(--type-ui)">Noted. We will send details closer to the date.</div>
-              </sc-if>
-            </div>
             {{ post.pubsEl }}
           </article>
           <aside style="flex:1 1 280px;max-width:100%;display:flex;flex-direction:column;gap:28px">
-            <div style="border-top:1px solid var(--ink-200)">
+            <dl class="post-facts">
               <sc-for list="{{ post.facts }}" as="f" hint-placeholder-count="3">
-                <div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--ink-200)">
-                  <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--fg-3)">{{ f.k }}</span>
-                  <span style="font:var(--type-mono);font-size:14px;text-align:right">{{ f.v }}</span>
+                <div>
+                  <dt>{{ f.k }}</dt>
+                  <dd><sc-if value="{{ f.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ f.href }}">{{ f.v }}</a></sc-if><sc-if value="{{ f.isText }}" hint-placeholder-val="{{ true }}">{{ f.v }}</sc-if></dd>
                 </div>
               </sc-for>
-            </div>
+            </dl>
             <sc-if value="{{ post.hasTags }}" hint-placeholder-val="{{ true }}">
             <div style="display:flex;flex-direction:column;gap:12px">
-              <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase">Tags</span>
-              <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <h2 id="post-tags" style="margin:0;font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase">Tags</h2>
+              <ul aria-labelledby="post-tags" style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px">
                 <sc-for list="{{ post.tags }}" as="t" hint-placeholder-count="3">
-                  <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Tag" on-click="{{ t.go }}" hint-size="auto,32px">{{ t.label }}</x-import>
+                  <li><a class="pill" href="{{ t.href }}">{{ t.label }}</a></li>
                 </sc-for>
-              </div>
+              </ul>
             </div>
             </sc-if>
           </aside>
@@ -661,8 +729,7 @@
         <div style="display:flex;flex-direction:column;gap:12px">
           <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--ink-400)">Who we are</span>
           <span style="font:var(--weight-regular) 15px/1.5 var(--font-serif);color:var(--ink-200)">Shared Futures with Action Research — an action-research collective working with communities across Kolkata.</span>
-          <span style="font:var(--type-mono);font-size:13px;color:var(--ink-300)">Address to be added, Kolkata</span>
-          <a class="tap" href="mailto:hello@safar.org" style="font:var(--type-mono);font-size:13px;color:var(--paper)">Contact email to be added</a>
+          <a class="tap" href="#/community" style="align-self:flex-start;font:var(--weight-bold) 13px/1 var(--font-ui);letter-spacing:.04em;text-transform:uppercase;color:var(--paper)">Get in touch →</a>
         </div>
         <div class="tap-list" style="display:flex;flex-direction:column;gap:2px">
           <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--ink-400);margin-bottom:8px">Quick links</span>
@@ -680,7 +747,7 @@
           <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--ink-400)">Browse by tag</span>
           <div class="tap-tags" style="display:flex;flex-wrap:wrap;gap:0 14px">
             <sc-for list="{{ tagLinks }}" as="t" hint-placeholder-count="9">
-              <a class="tap" href="{{ t.href }}" style="font:var(--type-mono);font-size:13px;color:var(--paper);text-decoration:none" style-hover="color:var(--red)">#{{ t.label }}</a>
+              <a class="tap" href="{{ t.href }}" style="font:var(--type-mono);font-size:13px;color:var(--paper);text-decoration:none" style-hover="color:var(--red)"><span aria-hidden="true">#</span>{{ t.label }}</a>
             </sc-for>
           </div>
         </div>
@@ -828,6 +895,12 @@ const BIBKEYS={};
 (()=>{const seen={};PUBS.filter(p=>p.cite).forEach(p=>{const b=bibKeyBase(p);seen[b]=(seen[b]||0)+1;
   BIBKEYS[p.id]=seen[b]>1?b+String.fromCharCode(96+seen[b]):b})})();
 const bibtex=p=>bibtexOf(p,BIBKEYS[p.id]);
+// Author names for display: full ("Ashique Ali Thuppilikkat and Dipsita Dhar") and short ("Thuppilikkat et al.")
+const citeNames=p=>p.cite?((p.cite.authors&&p.cite.authors.length)?{ns:p.cite.authors,eds:false}:(p.cite.editors&&p.cite.editors.length)?{ns:p.cite.editors,eds:true}:null):null;
+const joinNames=l=>l.length<2?(l[0]||''):l.slice(0,-1).join(', ')+' and '+l[l.length-1];
+const fullAuthors=p=>{const c=citeNames(p);if(!c)return p.authors||'';return joinNames(c.ns.map(nameFwd))+(c.eds?(c.ns.length>1?' (eds.)':' (ed.)'):'')};
+const shortAuthors=p=>{const c=citeNames(p);if(!c)return p.authors||'';const fam=n=>typeof n==='string'?n:n[0];
+  return c.ns.length===1?fam(c.ns[0]):c.ns.length===2?fam(c.ns[0])+' & '+fam(c.ns[1]):fam(c.ns[0])+' et al.'};
 
 // A project's publications, grouped by kind and numbered [1], [2], … in reading order (newest first in each group)
 const projectPubs=proj=>{
@@ -905,7 +978,8 @@ const PUBTYPES=[['All','all'],['Reports & Guidebooks','reports'],['Zines & Comic
 let ALL=[];
 const buildAll=()=>{ALL=[
  ...PROJECTS.map(p=>({id:p.id,kind:'research',section:'Research',title:p.title,kicker:'Research project · '+p.status,excerpt:p.summary,meta:p.place,tags:p.tags,date:p.start,facts:[['Type','Research project'],['Pod',(PODS.find(d=>d.projects.includes(p.id))||{}).name||'—'],['Status',p.status],['Place',p.place],['Started',fmt(p.start).replace(/^\d+ /,'')]],raw:p})),
- ...PUBS.map(p=>({id:p.id,kind:'publications',section:'Publications',title:p.title,kicker:p.type,excerpt:p.summary,meta:p.year?p.authors+' · '+p.year:(p.authors||(p.date?fmt(p.date)+' · '+p.place:p.place)),tags:p.tags,date:p.date||'9999',facts:[['Type',p.type],...(p.year?[['Year',p.year]]:p.date?[['Date',fmt(p.date)]]:[]),...(p.authors?[['Authors',p.authors]]:[]),...(p.venue?[['Published in',p.venue]]:[]),...(p.place?[['Place',p.place]]:[])],raw:p})),
+ ...PUBS.map(p=>({id:p.id,kind:'publications',section:'Publications',title:p.title,kicker:p.type,excerpt:p.summary,meta:p.year?shortAuthors(p)+' · '+p.year:(shortAuthors(p)||(p.date?fmt(p.date)+' · '+p.place:p.place)),tags:p.tags,date:p.date||'9999',
+   facts:[['Type',p.type,p.cat?'#/publications/'+p.cat:''],...(p.date?[['Date',fmt(p.date)]]:p.year?[['Year',p.year]]:[]),...(fullAuthors(p)?[[citeNames(p)&&citeNames(p).eds?'Editors':'Authors',fullAuthors(p)]]:[]),...(p.venue?[['Published in',p.venue]]:[]),...(p.place?[['Place',p.place]]:[])],raw:p})),
  ...ESSAYS.map(p=>({id:p.id,kind:'essays',section:'Interviews & Essays',title:p.title,kicker:p.genre,excerpt:p.summary,meta:[fmt(p.date),p.author,p.place].filter(Boolean).join(' · '),tags:p.tags,date:p.date,facts:[['Genre',p.genre],['Author',p.author],['Date',fmt(p.date)],['Place',p.place],['Reading time',p.minutes?p.minutes+' min':'']].filter(f=>f[1]),raw:p})),
  ...EVENTS.map(p=>({id:p.id,kind:'events',section:'Events',title:p.title,kicker:'Event · '+p.status,excerpt:p.summary,meta:fmt(p.date)+' · '+p.venue,tags:p.tags,date:p.date,upcoming:p.date>=TODAY,facts:[['Date',fmt(p.date)],['Time',p.time],['Venue',p.venue],['Status',p.status]],raw:p}))
 ].map(x=>({...x,href:'#/post/'+x.id,pillar:pillarOf(x.tags)}))};
@@ -963,11 +1037,18 @@ class Component extends DCLogic {
     this.r=()=>this.setState({w:window.innerWidth});
     this.s=()=>this.setState({rot:window.scrollY*0.25});
     this.nav=hs=>{try{history.replaceState(null,'',hs)}catch(e){}this.setState({route:parseHash(hs),menu:false,pubOpen:false});try{window.scrollTo(0,0)}catch(e){}};
-    this.c=e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const path=e.composedPath?e.composedPath():[e.target];let a=null;for(const n of path){if(n&&n.nodeType===1&&n.localName==='a'&&n.hasAttribute('href')){a=n;break}}if(!a||a.isContentEditable)return;const hs=(a.getAttribute('href')||'').trim();if(!/^#\/?/.test(hs)||hs==='#')return;if(hs.charAt(1)!=='/'&&document.getElementById(hs.slice(1)))return;e.preventDefault();this.nav(hs)};
+    this.c=e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const path=e.composedPath?e.composedPath():[e.target];let a=null;for(const n of path){if(n&&n.nodeType===1&&n.localName==='a'&&n.hasAttribute('href')){a=n;break}}if(!a||a.isContentEditable)return;const hs=(a.getAttribute('href')||'').trim();if(!/^#\/?/.test(hs)||hs==='#')return;
+      // In-page links (#main, #cite-this, footnotes): scroll and move focus without touching the route in the address bar
+      if(hs.charAt(1)!=='/'){const el=document.getElementById(decodeURIComponent(hs.slice(1)));if(el){e.preventDefault();if(!el.hasAttribute('tabindex'))el.setAttribute('tabindex','-1');
+        const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});el.focus({preventScroll:true})}return}
+      e.preventDefault();this.nav(hs)};
     window.addEventListener('click',this.c,true);
+    // Escape closes the mobile menu and puts focus back on the Menu button
+    this.k=e=>{if(e.key==='Escape'&&this.state.menu){this.setState({menu:false});const b=document.querySelector('[data-menu-button]');if(b)b.focus()}};
+    window.addEventListener('keydown',this.k);
     window.addEventListener('hashchange',this.h);window.addEventListener('resize',this.r);window.addEventListener('scroll',this.s,{passive:true});
   }
-  componentWillUnmount(){window.removeEventListener('click',this.c,true);window.removeEventListener('hashchange',this.h);window.removeEventListener('resize',this.r);window.removeEventListener('scroll',this.s)}
+  componentWillUnmount(){window.removeEventListener('click',this.c,true);window.removeEventListener('keydown',this.k);window.removeEventListener('hashchange',this.h);window.removeEventListener('resize',this.r);window.removeEventListener('scroll',this.s)}
   renderVals(){
     const {route,w,menu,pubOpen,reg}=this.state;
     const page=route.page, arg=route.arg;
@@ -976,9 +1057,10 @@ class Component extends DCLogic {
     const activeKey=post?post.kind:page;
     const narrow=w<1180;
     const pubMenu=PUBTYPES.map(([l,s])=>({label:l==='All'?'All publications':l,href:s==='all'?'#/publications':'#/publications/'+s}));
-    const nav=NAV.map(([l,k])=>({label:l,href:'#/'+k,bar:activeKey===k?'var(--green)':'transparent',caret:k==='publications'?'▾':'',open:k==='publications'&&pubOpen,
+    const curOf=k=>activeKey===k?(page===k&&!arg?'page':'true'):'false';
+    const nav=NAV.map(([l,k])=>({label:l,href:'#/'+k,current:curOf(k),bar:activeKey===k?'var(--green)':'transparent',caret:k==='publications'?'▾':'',open:k==='publications'&&pubOpen,
       enter:k==='publications'?()=>this.setState({pubOpen:true}):undefined,leave:k==='publications'?()=>this.setState({pubOpen:false}):undefined}));
-    const mobileNav=[];NAV.forEach(([l,k])=>{mobileNav.push({label:l,href:'#/'+k,indent:'0',size:'18px'});if(k==='publications')pubMenu.slice(1).forEach(m=>mobileNav.push({label:m.label,href:m.href,indent:'20px',size:'14px'}))});
+    const mobileNav=[];NAV.forEach(([l,k])=>{mobileNav.push({label:l,href:'#/'+k,current:curOf(k),indent:'0',size:'18px'});if(k==='publications')pubMenu.slice(1).forEach(m=>mobileNav.push({label:m.label,href:m.href,current:location.hash===m.href?'page':'false',indent:'20px',size:'14px'}))});
     const tagLinks=TAGS.map(t=>({label:t,href:'#/tag/'+slug(t),go:go('/tag/'+slug(t))}));
     const route6=PROJECTS.map((p,i)=>({title:p.title,place:p.place,href:'#/post/'+p.id,no:'Stop 0'+(i+1),fill:p.status==='Completed'?'var(--green)':'var(--paper)'}));
     const projItems=ALL.filter(x=>x.kind==='research');
@@ -994,33 +1076,53 @@ class Component extends DCLogic {
     const photoOf=x=>x.raw&&x.raw.image?'url("'+encodeURI(x.raw.image)+'")':'';
     const tagName=page==='tag'?(TAGS.find(t=>slug(t)===arg)||arg.replace(/-/g,' ')):'';
     const tagged=ALL.filter(x=>x.tags.includes(tagName)).sort((a,b)=>b.date.localeCompare(a.date));
-    if(page==='tag')head={title:'#'+tagName,summary:tagged.length+(tagged.length===1?' post':' posts')+' tagged “'+tagName+'” across research, publications, essays and events.',crumbs:[{label:'SAFAR',href:'#/'},{label:'Tag',href:'#/tag/'+arg}]};
-    let postV={body:[],facts:[],tags:[],related:[],html:null,photo:'',photoLabel:'',pubsEl:null,hasCite:false};
+    if(page==='tag')head={title:'#'+tagName,summary:tagged.length+(tagged.length===1?' post':' posts')+' tagged “'+tagName+'” across research, publications, essays and events.',crumbs:[{label:'SAFAR',href:'#/'}]};
+    let postV={body:[],facts:[],tags:[],related:[],html:null,photo:'',hasPhoto:false,pubsEl:null,hasCite:false,byline:[],hasByline:false,hasActions:false};
     if(post){
       const sec=NAV.find(n=>n[1]===post.kind);
-      head={title:post.title,summary:post.excerpt,crumbs:[{label:'SAFAR',href:'#/'},{label:sec[0],href:'#/'+sec[1]}]};
+      const r=post.raw;
+      const crumbs=[{label:'SAFAR',href:'#/'},{label:sec[0],href:'#/'+sec[1]}];
+      if(post.kind==='publications'&&r.cat){const c=PUBTYPES.find(t=>t[1]===r.cat);if(c)crumbs.push({label:c[0],href:'#/publications/'+c[1]})}
+      head={title:post.title,summary:post.excerpt,crumbs};
       const t0=post.tags[0];
       const isEssay=post.kind==='essays';
       const b=isEssay?this.loadBody(post):null;
+      // The main action: an outside link opens in a new tab and says where it goes; no link, no button
+      const link=r.link||'';const ext=/^https?:\/\//.test(link)&&!link.startsWith(location.origin);
+      const outlet=r.cite&&['news','blog','magazine'].includes(r.cite.kind)?(r.cite.container||r.cite.publisher||''):'';
+      const dlLabel=r.type==='Book'?'View the book':r.cat==='artifacts'?'Open the '+String(r.type||'artifact').toLowerCase():outlet&&outlet.length<=28?'Read on '+outlet:'Read the publication';
+      const nAuth=(citeNames(r)||{ns:[]}).ns.length;
+      const byline=post.kind==='publications'?[nAuth>3?shortAuthors(r):fullAuthors(r),r.venue,r.date?fmt(r.date):r.year]:
+        isEssay?[r.author,r.date?fmt(r.date):'',r.place,r.minutes?r.minutes+' min read':'']:
+        post.kind==='events'?[r.date?fmt(r.date):'',r.time,r.venue]:[];
+      const yr=x=>x.date&&x.date!=='9999'?x.date.slice(0,4):'';
+      const relMeta=x=>[x.kind==='publications'?shortAuthors(x.raw):x.kind==='research'?x.raw.place:x.kind==='essays'?x.raw.author:x.raw.venue,x.kind==='research'?(yr(x)?'since '+yr(x):''):yr(x)].filter(Boolean).join(' · ');
       postV={
         html:b&&b.state==='ready'?React.createElement('div',{className:'safar-prose',dangerouslySetInnerHTML:{__html:b.html}}):null,
-        photo:photoOf(post),photoLabel:photoOf(post)?'':'Feature photo · greyscale field photography',
-        body:isEssay?(b.state==='ready'?[]:b.state==='error'?[post.excerpt,'The full text could not be loaded. Please refresh the page to try again.']:['Loading…']):
-        post.raw.body||(post.raw.cite?[post.excerpt]:null)||[post.excerpt,'This is sample content from the website draft. The full text, photographs, partner credits and downloads will be added before launch.'],
-        facts:post.facts.map(([k,v])=>({k,v})),
-        tags:post.tags.map(t=>({label:t,go:go('/tag/'+slug(t))})),hasTags:post.tags.length>0,
-        pubsEl:post.kind==='research'?React.createElement(ProjectPublications,{key:'pubs-'+post.id,project:post.raw}):post.raw.cite?React.createElement(CiteThis,{key:'cite-'+post.id,p:post.raw}):null,
-        hasCite:!!post.raw.cite,scrollToCite:()=>{const el=document.getElementById('cite-this');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},
-        isPub:post.kind==='publications',dlLabel:post.raw.link?(post.raw.type==='Book'?'View the book':post.raw.cat==='artifacts'?'Open the artifact ↗':'Read the publication'):post.raw.type==='Video'?'Watch film':'Download PDF',dlHref:post.raw.link||'#',
+        photo:photoOf(post),hasPhoto:!!photoOf(post),photoAlt:r.imageAlt||r.alt||'',
+        // The summary already sits under the headline, so the body never repeats it
+        body:isEssay?(b.state==='ready'?[]:b.state==='error'?['The full text could not be loaded. Please refresh the page to try again.']:['Loading…']):
+        r.body||(r.cite||post.kind==='publications'?[]:['This is sample content from the website draft. The full text, photographs, partner credits and downloads will be added before launch.']),
+        facts:post.facts.map(([k,v,href])=>({k,v,href:href||'',isLink:!!href,isText:!href})),
+        tags:post.tags.map(t=>({label:t,href:'#/tag/'+slug(t)})),hasTags:post.tags.length>0,
+        pubsEl:post.kind==='research'?React.createElement(ProjectPublications,{key:'pubs-'+post.id,project:r}):r.cite?React.createElement(CiteThis,{key:'cite-'+post.id,p:r}):null,
+        hasCite:!!r.cite,
+        byline:byline.filter(Boolean).map(String),hasByline:byline.some(Boolean),
+        isPub:post.kind==='publications',hasDl:post.kind==='publications'&&!!link,dlLabel,dlHref:link,dlTarget:ext?'_blank':'_self',dlExternal:ext,
         canRegister:post.kind==='events'&&post.upcoming&&!reg[post.id],registered:!!reg[post.id],
-        related:ALL.filter(x=>x.id!==post.id&&(t0?x.tags.includes(t0):x.kind===post.kind)).slice(0,3).map(card),
+        related:ALL.filter(x=>x.id!==post.id&&(t0?x.tags.includes(t0):x.kind===post.kind)).slice(0,3).map(x=>({...card(x),meta:relMeta(x)})),
         relatedHref:t0?'#/tag/'+slug(t0):'#/'+post.kind,relatedLabel:t0?'More on #'+t0+' →':'See all →'};
+      postV.hasActions=postV.hasDl||postV.hasCite||postV.canRegister||postV.registered;
     }
     if(page==='post'&&!post){
       const ready=this.state.contentReady;
       head={title:ready?'Page not found':'Loading…',summary:ready?'This piece may have been moved or removed.':'',crumbs:[{label:'SAFAR',href:'#/'},{label:'Interviews & Essays',href:'#/essays'}]};
     }
     if(page!=='home'&&page!=='post'&&!head&&page!=='tag'){}
+    if(head){const full=String(head.title);head.crumbs=[...head.crumbs.map(c=>({...c,isLink:true,isCurrent:false})),{label:full.length>48?full.slice(0,46).replace(/\s+\S*$/,'')+'…':full,full,href:'',isLink:false,isCurrent:true}]}
+    // Tab title and description follow the page, so tabs, bookmarks, history and search results are readable
+    try{const t=!head||page==='home'?'SAFAR — Shared Futures with Action Research':head.title+' · SAFAR';if(document.title!==t)document.title=t;
+      const md=document.querySelector('meta[name="description"]');const d=(head&&head.summary)||'SAFAR is an action-research collective in Kolkata. We do research with the people closest to a problem and take what we learn back to where decisions are made.';if(md&&md.content!==d)md.content=d}catch(e){}
     const is={home:!head||page==='home',about:page==='about',people:page==='people',research:page==='research',publications:page==='publications',events:page==='events',essays:page==='essays',community:page==='community',tag:page==='tag',post:!!post};
     const pubList=ALL.filter(x=>x.kind==='publications'&&(filt[1]==='all'||x.raw.cat===filt[1])).sort((a,b)=>b.date.localeCompare(a.date));
     const evs=ALL.filter(x=>x.kind==='events');
@@ -1028,9 +1130,11 @@ class Component extends DCLogic {
     const P=this.props;
     return {
       heroLogoPx:(P.heroLogoWidth??320)+'px',
-      titleSize:{Small:'clamp(36px,5vw,56px)',Medium:'clamp(40px,6.5vw,72px)',Large:'clamp(44px,8vw,96px)'}[P.pageTitleSize??'Medium'],
+      ...(()=>{const long=!!head&&String(head.title).length>40;
+        return long?{titleSize:'clamp(30px,4.2vw,52px)',titleLeading:'1.05',titleCase:'none',titleMeasure:'26ch'}:
+          {titleSize:{Small:'clamp(36px,5vw,56px)',Medium:'clamp(40px,6.5vw,72px)',Large:'clamp(44px,8vw,96px)'}[P.pageTitleSize??'Medium'],titleLeading:'.92',titleCase:'uppercase',titleMeasure:'none'}})(),
       showDraftBar:P.showDraftBar??true,
-      wide:!narrow,narrow,menuLabel:menu?'Close':'Menu',mobileOpen:narrow&&menu,toggleMenu:()=>this.setState(s=>({menu:!s.menu})),
+      wide:!narrow,narrow,menuLabel:menu?'Close':'Menu',menuExpanded:String(!!(narrow&&menu)),mobileOpen:narrow&&menu,toggleMenu:()=>this.setState(s=>({menu:!s.menu})),
       nav,pubMenu,mobileNav,is,hasPageHead:!!head&&!is.home,head:head||{crumbs:[]},
       route:route6,
       video:(()=>{const v=VIDEOS[this.state.vid]||VIDEOS[0];return{...v,playing:!!this.state.playing,idle:!this.state.playing,poster:yt(v.id)+'hqdefault.jpg',embed:'https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0&modestbranding=1',watch:'https://www.youtube.com/watch?v='+v.id}})(),
@@ -1060,11 +1164,11 @@ class Component extends DCLogic {
         return{no:'0'+(i+1),name:d.name,summary:d.summary,focus:d.focus,bar:{labour:'var(--red)',climate:'var(--green)',land:'var(--ink)'}[d.pillar],
           teams:[{label:'Research leads',people:ppl(d.leads,'Research lead',1)},{label:'Project members',people:ppl(d.members,'Project member',3)}],
           projects:ps,count:ps.length,empty:!ps.length}}),
-      pubFilters:PUBTYPES.map(([l,s])=>({label:l,selected:filt[1]===s,go:go(s==='all'?'/publications':'/publications/'+s)})),
+      pubFilters:PUBTYPES.map(([l,s])=>({label:l,selected:filt[1]===s,current:filt[1]===s?'page':'false',href:s==='all'?'#/publications':'#/publications/'+s})),
       pubCards:pubList.map(card),pubCount:pubList.length+(pubList.length===1?' publication':' publications'),
       eventGroups:[{label:'Upcoming',items:evs.filter(x=>x.upcoming).sort((a,b)=>a.date.localeCompare(b.date)).map(evRow)},{label:'Past',items:evs.filter(x=>!x.upcoming).sort((a,b)=>b.date.localeCompare(a.date)).map(evRow)}].map(g=>({...g,empty:!g.items.length})),
       essayRows:essayList.map(x=>({...card(x),photo:photoOf(x),photoLabel:photoOf(x)?'':'Field photo'})),
-      essayFilters:ESSAYTYPES.map(([l,s])=>({label:l,selected:essayFilt[1]===s,go:go(s==='all'?'/essays':'/essays/'+s)})),
+      essayFilters:ESSAYTYPES.map(([l,s])=>({label:l,selected:essayFilt[1]===s,current:essayFilt[1]===s?'page':'false',href:s==='all'?'#/essays':'#/essays/'+s})),
       essayCount:this.state.contentReady&&essayList.length?essayList.length+' '+(essayFilt[1]==='interviews'?'interview':essayFilt[1]==='essays'?'essay':'piece')+(essayList.length===1?'':'s'):'',
       essaysEmpty:!essayList.length,
       essaysEmptyText:!this.state.contentReady?'Loading…':this.state.contentError?'Interviews and essays could not be loaded. Please refresh the page.':'Nothing published here yet.',
