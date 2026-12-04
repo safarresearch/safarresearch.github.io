@@ -41,6 +41,32 @@
     .safar-prose code{font:var(--type-mono);font-size:.85em;background:var(--paper-2);padding:1px 5px}
     .safar-prose pre{background:var(--paper-2);padding:16px 20px;overflow:auto}
     .safar-prose pre code{background:none;padding:0}
+    /* Publication lists and citations (project pages and publication pages) */
+    .safar-pubs{display:flex;flex-direction:column;gap:18px;margin-top:34px;max-width:72ch;min-width:0}
+    .safar-pubs-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;border-bottom:1px solid var(--ink-200);padding-bottom:12px}
+    .safar-pubs-head h2{display:flex;align-items:center;gap:12px;margin:0;font-family:var(--font-display);font-weight:850;font-size:clamp(26px,3.4vw,34px);line-height:1;letter-spacing:-.02em;text-transform:uppercase}
+    .safar-pubs-dot{width:10px;height:10px;border-radius:50%;background:var(--green);flex-shrink:0}
+    .safar-pubs-actions{display:flex;align-items:center;flex-wrap:wrap;gap:0 16px}
+    .safar-pubs-count{font:var(--type-mono);font-size:13px;color:var(--fg-3)}
+    .safar-pubs-group h3{margin:10px 0 0;font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--fg-3)}
+    .safar-pubs ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+    .safar-pub{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:0 10px;padding:18px 0;border-bottom:1px solid var(--ink-200)}
+    .safar-pub-num{font:var(--type-mono);font-size:15px;color:var(--red);padding-top:4px}
+    .safar-pub-num.has-type{padding-top:25px}
+    .safar-pub-main{display:flex;flex-direction:column;gap:6px;min-width:0}
+    .safar-pub-type{font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--fg-3)}
+    .safar-pub-ref{margin:0;font:var(--type-body);text-wrap:pretty;overflow-wrap:anywhere}
+    .safar-pub-ref a{color:inherit}
+    .safar-pub-tools{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;margin-top:2px}
+    .safar-pub-label{font:var(--type-mono);font-size:12px;color:var(--fg-3)}
+    .safar-pub-sep{color:var(--ink-200)}
+    .safar-pub-btn{background:none;border:0;padding:4px 0;margin:0;font:var(--weight-bold) 12px/1 var(--font-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+    .safar-pub-btn:hover,.safar-pub-btn:focus-visible,.safar-pub-btn[aria-pressed="true"]{color:var(--red)}
+    .safar-pub-box{background:var(--paper-2);border-left:3px solid var(--green);padding:10px 16px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+    .safar-pub-box-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--fg-3)}
+    .safar-pub-box pre{margin:0;font:var(--type-mono);font-size:12.5px;line-height:1.55;white-space:pre;overflow-x:auto;padding-bottom:4px}
+    .safar-pub-box .safar-pub-ref{font-size:16px}
+    @media (max-width:520px){.safar-pub{grid-template-columns:minmax(0,1fr)}.safar-pub-num{padding-top:0}}
     /* Bigger hit areas for small text links: at least 24px tall, 44px on phones/touch */
     .tap{display:inline-flex;align-items:center;min-height:24px;padding-top:4px;padding-bottom:4px;box-sizing:border-box}
     @media (max-width:720px),(pointer:coarse){
@@ -579,7 +605,9 @@
             <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
               <sc-if value="{{ post.isPub }}" hint-placeholder-val="{{ false }}">
                 <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Button" variant="accent" size="lg" icon-left="download" href="{{ post.dlHref }}" hint-size="200px,56px">{{ post.dlLabel }}</x-import>
-                <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Button" variant="secondary" size="lg" icon-left="quote" hint-size="120px,56px">Cite</x-import>
+                <sc-if value="{{ post.hasCite }}" hint-placeholder-val="{{ true }}">
+                  <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Button" variant="secondary" size="lg" icon-left="quote" on-click="{{ post.scrollToCite }}" hint-size="120px,56px">Cite</x-import>
+                </sc-if>
               </sc-if>
               <sc-if value="{{ post.canRegister }}" hint-placeholder-val="{{ false }}">
                 <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Button" variant="accent" size="lg" on-click="{{ register }}" hint-size="220px,56px">Register interest</x-import>
@@ -588,6 +616,7 @@
                 <div style="border:1px solid var(--green);background:var(--green-100);padding:14px 18px;font:var(--type-ui)">Noted. We will send details closer to the date.</div>
               </sc-if>
             </div>
+            {{ post.pubsEl }}
           </article>
           <aside style="flex:1 1 280px;max-width:100%;display:flex;flex-direction:column;gap:28px">
             <div style="border-top:1px solid var(--ink-200)">
@@ -670,26 +699,194 @@ const TAGS=['participatory methods','climate justice','water','urban livelihoods
 const pillarOf=t=>t.includes('water')||t.includes('climate justice')?'climate':t.includes('informal work')||t.includes('urban livelihoods')?'labour':'land';
 const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const fmt=d=>{const x=new Date(d+'T00:00');return x.getDate()+' '+M[x.getMonth()]+' '+x.getFullYear()};
-const PROJECTS=[{"id": "unions-digital-labour-platforms", "title": "Unions & Digital Labour Platforms", "place": "Kolkata & New Delhi", "status": "Ongoing", "start": "2022-01-01", "tags": ["informal work", "digital futures", "urban livelihoods"], "summary": "How workers on location-based platforms and their unions use technology to organise and mobilise resistance.", "body": ["This sub-project analyses how workers on location-based digital labour platforms — auto-rickshaw and app-cab drivers, delivery riders and other gig workers — and their unions use technology to organise and mobilise resistance. It follows how traditional trade unions adapt digital tools, from secure messaging apps to social media, to build solidarity, launch collective actions, and negotiate for better pay, rights, and working conditions under algorithmic management.", "Journal articles: Thuppilikkat, Dhar, Raval & Chandra (2025), “Generative Politics and Labour Markets: Unions and Collective Life in a City in Crisis,” CHI ’25. Thuppilikkat, Dhar & Chandra (2024), “Union Makes Us Strong: Space, Technology, and On-Demand Ride-Sourcing Digital Labour Platforms,” Proceedings of the ACM on Human-Computer Interaction 8 (CSCW2), Article 463. Dhar & Thuppilikkat (2022), “Gendered Labour’s Positions of Vulnerabilities in Digital Labour Platforms and Strategies of Resistance: A Case Study of Women Workers’ Struggle in Urban Company, New Delhi,” Gender & Development 30 (3): 667–86.", "Book chapter: Dhar, Thuppilikkat & Bhattacharya (2025), “Transversal Unionism: Resisting and Navigating a Neoliberal City Through Identity and Labour Power,” in Migrant Labour in the Gig Economy (Springer), 231–261.", "Talks & presentations: papers at the International Network on Digital Labour conferences (Bologna 2025; Santiago 2024), the Workshop on Labour in the Global South (University of Toronto Scarborough, 2025), the BSA Work, Employment and Society Conference (Glasgow 2023), the Athens Historical Materialism Conference (2023) and the International Labour Process Conference (Glasgow 2023)."]},
- {"id": "environmental-hazards-digital-labour", "title": "Environmental Hazards & Digital Labour", "place": "Kolkata & New Delhi", "status": "Ongoing", "start": "2024-11-01", "tags": ["climate justice", "informal work", "digital futures"], "summary": "How environmental hazards and climate change intersect with platform work — and the disproportionate risks gig workers carry.", "body": ["This sub-project examines how environmental hazards and climate change intersect with work on digital labour platforms, focusing on the disproportionate impacts of risks such as air pollution and extreme weather on gig workers.", "Community engagement: free health camps for gig workers affected by high air pollution in New Delhi (28 November 2024) and by the Kolkata heatwave (21 May 2026).", "Publications: Thuppilikkat, Chung, Mahetaji, Singh, Tieanklin, Jaimes Rodriguez, Liu, Raval & Chandra (2025), “(Re)working for Sustainable Futures: Climate Change and Platform Economies,” ACM SIGCAS/SIGCHI Conference on Computing and Sustainable Societies, 848–852.", "Public scholarship: “Riding through the smog: A ‘roznamcha’ of ride-sourcing bike taxis” (comic strip, School of Cities, University of Toronto, 2024); “At Kolkata’s Cab Drivers’ Strike, Protesters Discuss the ‘Green Burden’ Borne by India’s Gig Workers” (The Wire, 2026).", "Talk: Chung, Thuppilikkat & Mahetaji, “Delivering ‘Broken Promises’ to Save the Planet: Climate Crisis, Breakdowns and Socio-Ecological Infrastructure in Platform Capitalism,” International Network on Digital Labour-8, Bologna, 2025."]},
- {"id": "solidarity-economies", "title": "Solidarity Economies", "place": "Kerala", "status": "Ongoing", "start": "2024-01-01", "tags": ["digital futures", "urban livelihoods", "gender"], "summary": "Exploring cooperative models and digital tools that foster economic and social solidarity.", "body": ["This research explores alternatives to the extractive logics of platform capitalism by centring solidarity economies. It examines historical and contemporary cooperative movements from the majority world — such as those in Kerala, India — to draw insights for designing worker-owned and democratically governed digital platforms. Drawing from alternative economic traditions rooted in equity, collective ownership, and participatory governance, the project reimagines socio-technical practices and labour relations to build more just digital ecosystems for workers.", "Digital Solidarity Economies: examines the potential of digital solidarity economies as alternatives to traditional, venture-capital-funded digital labour platforms.", "Cooperative Movements: draws on historical case studies, such as the cooperative movement in Kerala, to inform the design and governance of contemporary digital solidarity economies.", "Selected publications: “Kudumbashree’s Lunch Bell project and digital solidarity economy in Kerala, India” (Internet Policy Review 15(1)); “Short History of Cooperative Movement in Northern Malabar, Kerala” (Economic and Political Weekly 59(31)); “Lessons from Workers Governing Technologies” (Creative Labour Critical Futures, 2026); “Workers Governing Technologies: Shared Learning Across Contexts” (DigiLabour, 2026)."]}];
+const PROJECTS=[
+ {"id": "unions-digital-labour-platforms", "title": "Unions & Digital Labour Platforms", "place": "Kolkata & New Delhi", "status": "Ongoing", "start": "2022-01-01", "tags": ["informal work", "digital futures", "urban livelihoods"], "summary": "How workers on location-based platforms and their unions use technology to organise and mobilise resistance.", "body": ["This sub-project analyses how workers on location-based digital labour platforms — auto-rickshaw and app-cab drivers, delivery riders and other gig workers — and their unions use technology to organise and mobilise resistance. It follows how traditional trade unions adapt digital tools, from secure messaging apps to social media, to build solidarity, launch collective actions, and negotiate for better pay, rights, and working conditions under algorithmic management.", "Talks & presentations: papers at the International Network on Digital Labour conferences (Bologna 2025; Santiago 2024), the Workshop on Labour in the Global South (University of Toronto Scarborough, 2025), the BSA Work, Employment and Society Conference (Glasgow 2023), the Athens Historical Materialism Conference (2023) and the International Labour Process Conference (Glasgow 2023)."], "pubs": ["generative-politics", "union-makes-us-strong", "gendered-labour-urban-company", "transversal-unionism"]},
+ {"id": "environmental-hazards-digital-labour", "title": "Environmental Hazards & Digital Labour", "place": "Kolkata & New Delhi", "status": "Ongoing", "start": "2024-11-01", "tags": ["climate justice", "informal work", "digital futures"], "summary": "How environmental hazards and climate change intersect with platform work — and the disproportionate risks gig workers carry.", "body": ["This sub-project examines how environmental hazards and climate change intersect with work on digital labour platforms, focusing on the disproportionate impacts of risks such as air pollution and extreme weather on gig workers.", "Community engagement: free health camps for gig workers affected by high air pollution in New Delhi (28 November 2024) and by the Kolkata heatwave (21 May 2026).", "Talk: Chung, Thuppilikkat & Mahetaji, “Delivering ‘Broken Promises’ to Save the Planet: Climate Crisis, Breakdowns and Socio-Ecological Infrastructure in Platform Capitalism,” International Network on Digital Labour-8, Bologna, 2025."], "pubs": ["reworking-sustainable-futures", "riding-through-the-smog", "green-burden-the-wire"]},
+ {"id": "solidarity-economies", "title": "Solidarity Economies", "place": "Kerala", "status": "Ongoing", "start": "2024-01-01", "tags": ["digital futures", "urban livelihoods", "gender"], "summary": "Exploring cooperative models and digital tools that foster economic and social solidarity.", "body": ["This research explores alternatives to the extractive logics of platform capitalism by centring solidarity economies. It examines historical and contemporary cooperative movements from the majority world — such as those in Kerala, India — to draw insights for designing worker-owned and democratically governed digital platforms. Drawing from alternative economic traditions rooted in equity, collective ownership, and participatory governance, the project reimagines socio-technical practices and labour relations to build more just digital ecosystems for workers.", "Digital Solidarity Economies: examines the potential of digital solidarity economies as alternatives to traditional, venture-capital-funded digital labour platforms.", "Cooperative Movements: draws on historical case studies, such as the cooperative movement in Kerala, to inform the design and governance of contemporary digital solidarity economies."], "pubs": ["lunch-bell-kerala", "cooperative-movement-malabar", "lessons-workers-governing-technologies", "workers-governing-technologies-magazine"]}];
 const PODS=[
  {name:'Socio-Technical Resistance',pillar:'labour',focus:['Technology','Labour','Climate'],summary:'How workers and their unions resist, negotiate and reshape the platforms and technologies that organise their labour, their environment and their economies.',leads:[],members:[],projects:['unions-digital-labour-platforms', 'environmental-hazards-digital-labour', 'solidarity-economies']},
  {name:'AI Governance',pillar:'land',focus:['AI','Policy','Accountability'],summary:'Who decides how AI systems are built, deployed and held to account — and how affected communities can take part.',leads:[],members:[],projects:[]}];
 const PUBS=[
  {"id": "kolkata-civic-data", "type": "Data dashboard", "cat": "artifacts", "title": "Kolkata Civic Data: Air Pollution", "year": "2026", "date": "2026-11-15", "authors": "SAFAR", "venue": "kolkatacivicdata.github.io", "link": "https://kolkatacivicdata.github.io", "tags": ["climate justice", "digital futures"], "summary": "An open dashboard of daily air pollution across Kolkata’s seven monitoring stations, from 2020 to 2026.", "body": ["Kolkata Civic Data is an open dashboard that tracks air pollution across the city. It shows daily average PM2.5, PM10, NO, NO₂, ozone and PM2.5 AQI from seven monitoring stations — Victoria, Fort William, Rabindra Bharati, Bidhannagar, Jadavpur, Rabindra Sarobar and Ballygunge — for each year from 2020 to 2026.", "For each year it gives the annual average, the worst and cleanest days, monthly trends by station and a month-by-month breakdown, read against the CPCB national AQI breakpoints. Data source: West Bengal Pollution Control Board (WBPCB)."]},
  {"id": "safar-election-monitor-west-bengal", "type": "Data dashboard", "cat": "artifacts", "title": "SAFAR Election Monitor — West Bengal", "year": "2026", "date": "2026-11-01", "authors": "SAFAR", "venue": "safarelectionmonitor-westbengal.github.io", "link": "https://safarelectionmonitor-westbengal.github.io", "tags": ["digital futures", "participatory methods"], "summary": "An open, searchable record of West Bengal Legislative Assembly results, constituency by constituency.", "body": ["The SAFAR Election Monitor is an open dashboard of West Bengal Legislative Assembly election results. It covers all 294 seats, with party-wise seat and vote shares and a table of every constituency and district.", "Each constituency shows the winning candidate and party, their vote share and the winning margin, and opens to detailed results."]},
- {"id":"lunch-bell-kerala","type":"Journal article","cat":"books-and-articles","title":"Kudumbashree’s Lunch Bell project and digital solidarity economy in Kerala, India","year":"2026","date":"2026-06-01","authors":"Thuppilikkat, Chandra & Filal","venue":"Internet Policy Review 15(1)","link":"https://doi.org/10.14763/2026.1.2071","tags":["digital futures","gender","urban livelihoods"],"summary":"Kudumbashree’s Lunch Bell project and the digital solidarity economy in Kerala.","citation":"Thuppilikkat, Ashique Ali, Priyank Chandra and Fibin Filal. 2026. “Kudumbashree’s Lunch Bell project and digital solidarity economy in Kerala, India.” Internet Policy Review 15 (1). https://doi.org/10.14763/2026.1.2071"},
- {"id":"generative-politics","type":"Conference paper","cat":"books-and-articles","title":"Generative Politics and Labour Markets: Unions and Collective Life in a City in Crisis","year":"2025","date":"2025-04-01","authors":"Thuppilikkat, Dhar, Raval & Chandra","venue":"CHI ’25","link":"https://doi.org/10.1145/3706598.3713266","tags":["informal work","digital futures"],"summary":"Unions and collective life in a city in crisis.","citation":"Thuppilikkat, Ashique Ali, Dipsita Dhar, Noopur Raval and Priyank Chandra. 2025. “Generative Politics and Labour Markets: Unions and Collective Life in a City in Crisis.” In Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems (CHI ’25). https://doi.org/10.1145/3706598.3713266"},
- {"id":"transversal-unionism","type":"Book chapter","cat":"books-and-articles","title":"Transversal Unionism: Resisting and Navigating a Neoliberal City Through Identity and Labour Power","year":"2025","date":"2025-03-01","authors":"Dhar, Thuppilikkat & Bhattacharya","venue":"Migrant Labour in the Gig Economy (Springer), 231–261","link":"https://doi.org/10.1007/978-3-031-91262-7_9","tags":["informal work","urban livelihoods"],"summary":"Resisting and navigating a neoliberal city through identity and labour power.","citation":"Dhar, Dipsita, Ashique Ali Thuppilikkat and Soham Bhattacharya. 2025. “Transversal Unionism: Resisting and Navigating a Neoliberal City Through Identity and Labour Power.” In Migrant Labour in the Gig Economy: The Intersection of Migrant Labor, Platform Capitalism, and Resistance, edited by Francesco Della Puppa, Dipsita Dhar and Nicola Monttagna, 231–261. Springer. https://doi.org/10.1007/978-3-031-91262-7_9"},
- {"id":"migrant-labour-gig-economy","type":"Book","cat":"books-and-articles","title":"Migrant Labour in the Gig Economy: The Intersection of Migrant Labor, Platform Capitalism, and Resistance","year":"2025","date":"2025-02-01","authors":"Eds. Della Puppa, Dhar & Monttagna","venue":"Springer","link":"https://doi.org/10.1007/978-3-031-91262-7","tags":["informal work","digital futures"],"summary":"An edited volume on migrant labour, platform capitalism and resistance.","citation":"Della Puppa, Francesco, Dipsita Dhar and Nicola Monttagna, eds. 2025. Migrant Labour in the Gig Economy: The Intersection of Migrant Labor, Platform Capitalism, and Resistance. Springer."},
- {"id":"cooperative-movement-malabar","type":"Journal article","cat":"books-and-articles","title":"Short History of Cooperative Movement in Northern Malabar, Kerala","year":"2024","date":"2024-08-01","authors":"Thuppilikkat","venue":"Economic and Political Weekly 59 (31): 47–52","link":"https://www.epw.in/journal/2024/31/special-articles/short-history-cooperative-movement-northern.html","tags":["memory and archives","urban livelihoods"],"summary":"A short history of the cooperative movement in Northern Malabar, Kerala.","citation":"Thuppilikkat, Ashique Ali. 2024. “Short History of Cooperative Movement in Northern Malabar, Kerala.” Economic and Political Weekly 59 (31): 47–52."},
- {"id":"gendered-labour-urban-company","type":"Journal article","cat":"books-and-articles","title":"Gendered Labour’s Positions of Vulnerabilities in Digital Labour Platforms and Strategies of Resistance","year":"2022","date":"2022-11-01","authors":"Dhar & Thuppilikkat","venue":"Gender & Development 30 (3): 667–86","link":"https://doi.org/10.1080/13552074.2022.2127574","tags":["gender","digital futures","informal work"],"summary":"A case study of women workers’ struggle in Urban Company, New Delhi.","citation":"Dhar, Dipsita and Ashique Ali Thuppilikkat. 2022. “Gendered Labour’s Positions of Vulnerabilities in Digital Labour Platforms and Strategies of Resistance: A Case Study of Women Workers’ Struggle in Urban Company, New Delhi.” Gender & Development 30 (3): 667–86. https://doi.org/10.1080/13552074.2022.2127574"},
+ {"id":"lunch-bell-kerala","type":"Journal article","cat":"books-and-articles","title":"Kudumbashree’s Lunch Bell project and digital solidarity economy in Kerala, India","year":"2026","date":"2026-02-06","authors":"Thuppilikkat, Chandra & Filal","venue":"Internet Policy Review 15 (1)","link":"https://doi.org/10.14763/2026.1.2071","tags":["digital futures","gender","urban livelihoods"],"summary":"Kudumbashree’s Lunch Bell project and the digital solidarity economy in Kerala.",
+  "cite":{"kind":"article","authors":[["Thuppilikkat","Ashique Ali"],["Chandra","Priyank"],["Filal","Fibin"]],"container":"Internet Policy Review","volume":"15","issue":"1","doi":"10.14763/2026.1.2071"}},
+ {"id":"generative-politics","type":"Conference paper","cat":"books-and-articles","title":"Generative Politics and Labour Markets: Unions and Collective Life in a City in Crisis","year":"2025","date":"2025-04-25","authors":"Thuppilikkat, Dhar, Raval & Chandra","venue":"CHI ’25","link":"https://doi.org/10.1145/3706598.3713266","tags":["informal work","digital futures"],"summary":"Unions and collective life in a city in crisis.",
+  "cite":{"kind":"proceedings","authors":[["Thuppilikkat","Ashique Ali"],["Dhar","Dipsita"],["Raval","Noopur"],["Chandra","Priyank"]],"container":"Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems","series":"CHI ’25","pages":"1–18","place":"New York","publisher":"ACM","doi":"10.1145/3706598.3713266"}},
+ {"id":"reworking-sustainable-futures","type":"Workshop paper","cat":"books-and-articles","title":"(Re)working for Sustainable Futures: Climate Change and Platform Economies","year":"2025","date":"2025-07-21","authors":"Thuppilikkat, Chung, Mahetaji, Singh, Tieanklin, Jaimes Rodriguez, Liu, Raval & Chandra","venue":"COMPASS ’25, 848–852","link":"https://doi.org/10.1145/3715335.3737685","tags":["climate justice","informal work","digital futures"],"summary":"A workshop on how climate change reshapes platform economies and the work done through them.",
+  "cite":{"kind":"proceedings","authors":[["Thuppilikkat","Ashique Ali"],["Chung","Hiu-Fung"],["Mahetaji","Kaushar"],["Singh","Anubha"],["Tieanklin","Nussara"],["Jaimes Rodriguez","Isabella"],["Liu","Jen"],["Raval","Noopur"],["Chandra","Priyank"]],"container":"Proceedings of the ACM SIGCAS/SIGCHI Conference on Computing and Sustainable Societies","series":"COMPASS ’25","pages":"848–852","place":"New York","publisher":"ACM","doi":"10.1145/3715335.3737685"}},
+ {"id":"transversal-unionism","type":"Book chapter","cat":"books-and-articles","title":"Transversal Unionism: Resisting and Navigating a Neoliberal City Through Identity and Labour Power","year":"2025","date":"2025-10-28","authors":"Dhar, Thuppilikkat & Bhattacharya","venue":"Migrant Labour in the Gig Economy (Springer), 231–261","link":"https://doi.org/10.1007/978-3-031-91262-7_9","tags":["informal work","urban livelihoods"],"summary":"Resisting and navigating a neoliberal city through identity and labour power.",
+  "cite":{"kind":"chapter","authors":[["Dhar","Dipsita"],["Thuppilikkat","Ashique Ali"],["Bhattacharya","Soham"]],"editors":[["Della Puppa","Francesco"],["Dhar","Dipsita"],["Montagna","Nicola"]],"container":"Migrant Labour in the Gig Economy: The Intersection of Migrant Labour, Platform Capitalism, and Resistance","series":"Dynamics of Virtual Work","pages":"231–261","place":"Cham","publisher":"Springer","doi":"10.1007/978-3-031-91262-7_9"}},
+ {"id":"migrant-labour-gig-economy","type":"Book","cat":"books-and-articles","title":"Migrant Labour in the Gig Economy: The Intersection of Migrant Labour, Platform Capitalism, and Resistance","year":"2025","date":"2025-10-28","authors":"Eds. Della Puppa, Dhar & Montagna","venue":"Springer","link":"https://doi.org/10.1007/978-3-031-91262-7","tags":["informal work","digital futures"],"summary":"An edited volume on migrant labour, platform capitalism and resistance.",
+  "cite":{"kind":"book","editors":[["Della Puppa","Francesco"],["Dhar","Dipsita"],["Montagna","Nicola"]],"series":"Dynamics of Virtual Work","place":"Cham","publisher":"Springer","doi":"10.1007/978-3-031-91262-7"}},
+ {"id":"union-makes-us-strong","type":"Journal article","cat":"books-and-articles","title":"Union Makes Us Strong: Space, Technology, and On-Demand Ridesourcing Digital Labour Platforms","year":"2024","date":"2024-11-07","authors":"Thuppilikkat, Dhar & Chandra","venue":"Proceedings of the ACM on Human-Computer Interaction 8 (CSCW2)","link":"https://doi.org/10.1145/3687002","tags":["informal work","digital futures","urban livelihoods"],"summary":"How Kolkata’s app-cab drivers’ union used space and technology to organise against ride-sourcing platforms.",
+  "cite":{"kind":"article","authors":[["Thuppilikkat","Ashique Ali"],["Dhar","Dipsita"],["Chandra","Priyank"]],"container":"Proceedings of the ACM on Human-Computer Interaction","volume":"8","issue":"CSCW2","article":"463","numpages":"36","publisher":"ACM","place":"New York","doi":"10.1145/3687002"}},
+ {"id":"cooperative-movement-malabar","type":"Journal article","cat":"books-and-articles","title":"A Short History of the Cooperative Movement in Northern Malabar, Kerala","year":"2024","date":"2024-08-03","authors":"Thuppilikkat","venue":"Economic and Political Weekly 59 (31): 47–52","link":"https://www.epw.in/journal/2024/31/special-articles/short-history-cooperative-movement-northern.html","tags":["memory and archives","urban livelihoods"],"summary":"A short history of the cooperative movement in Northern Malabar, Kerala.",
+  "cite":{"kind":"article","authors":[["Thuppilikkat","Ashique Ali"]],"container":"Economic and Political Weekly","volume":"59","issue":"31","pages":"47–52","url":"https://www.epw.in/journal/2024/31/special-articles/short-history-cooperative-movement-northern.html"}},
+ {"id":"riding-through-the-smog","type":"Comic strip","cat":"zines-and-comics","title":"Riding through the smog: A ‘roznamcha’ of ride-sourcing bike taxis","year":"2024","date":"2024-03-01","authors":"Thuppilikkat, Dhar, Kadambari K. B. & Chandra","venue":"School of Cities, University of Toronto","link":"https://schoolofcities.utoronto.ca/wp-content/uploads/2024/04/ashique_school-of-cities-2023-24.pdf","tags":["climate justice","informal work"],"summary":"A comic strip that rides through Delhi’s smog with a bike-taxi worker on a ride-sourcing platform.",
+  "cite":{"kind":"comic","authors":[["Thuppilikkat","Ashique Ali"],["Dhar","Dipsita"],"Kadambari K. B.",["Chandra","Priyank"]],"place":"Toronto","publisher":"School of Cities, University of Toronto","url":"https://schoolofcities.utoronto.ca/wp-content/uploads/2024/04/ashique_school-of-cities-2023-24.pdf"}},
+ {"id":"gendered-labour-urban-company","type":"Journal article","cat":"books-and-articles","title":"Gendered Labour’s Positions of Vulnerabilities in Digital Labour Platforms and Strategies of Resistance","year":"2022","date":"2022-09-02","authors":"Dhar & Thuppilikkat","venue":"Gender & Development 30 (3): 667–686","link":"https://doi.org/10.1080/13552074.2022.2127574","tags":["gender","digital futures","informal work"],"summary":"A case study of women workers’ struggle in Urban Company, New Delhi.",
+  "cite":{"kind":"article","authors":[["Dhar","Dipsita"],["Thuppilikkat","Ashique Ali"]],"title":"Gendered Labour’s Positions of Vulnerabilities in Digital Labour Platforms and Strategies of Resistance: A Case Study of Women Workers’ Struggle in Urban Company, New Delhi","container":"Gender & Development","volume":"30","issue":"3","pages":"667–686","doi":"10.1080/13552074.2022.2127574"}},
+ {"id":"green-burden-the-wire","type":"Article","cat":"books-and-articles","title":"At Kolkata’s Cab Drivers’ Strike, Protesters Discuss the ‘Green Burden’ Borne by India’s Gig Workers","year":"2026","date":"2026-08-12","authors":"Thuppilikkat & Dhar","venue":"The Wire","link":"https://thewire.in/labour/at-kolkatas-cab-drivers-strike-protesters-discuss-the-green-burden-borne-by-indias-gig-workers","tags":["climate justice","informal work","digital futures"],"summary":"Reporting from the Kolkata app-cab drivers’ strike on fuel prices, EV leases and who pays for the green transition.",
+  "cite":{"kind":"news","authors":[["Thuppilikkat","Ashique Ali"],["Dhar","Dipsita"]],"container":"The Wire","url":"https://thewire.in/labour/at-kolkatas-cab-drivers-strike-protesters-discuss-the-green-burden-borne-by-indias-gig-workers"}},
+ {"id":"lessons-workers-governing-technologies","type":"Blog post","cat":"books-and-articles","title":"Lessons from Workers Governing Technologies","year":"2026","date":"2026-01-23","authors":"Thuppilikkat","venue":"Creative Labour & Critical Futures","link":"https://creativelabourcriticalfutures.ca/blog/lessons-from-workers-governing-technologies/","tags":["digital futures","informal work"],"summary":"What the Workers Governing Technologies workshop in Toronto showed about unions, co-operatives and worker-led tech governance.",
+  "cite":{"kind":"blog","authors":[["Thuppilikkat","Ashique Ali"]],"container":"Creative Labour & Critical Futures","url":"https://creativelabourcriticalfutures.ca/blog/lessons-from-workers-governing-technologies/"}},
+ {"id":"workers-governing-technologies-magazine","type":"Magazine","cat":"zines-and-comics","title":"Workers Governing Technologies: Shared Learning Across Contexts","year":"2026","date":"2026-10-01","authors":"Thuppilikkat, Mackley, Parke, Idiz & Grohmann","venue":"DigiLabour","link":"https://digilabour.com.br/workers-governing-technologies-shared-learning-across-contexts/","tags":["digital futures","informal work"],"summary":"A magazine of shared learning from unions, co-operatives and movements governing digital technologies across contexts.",
+  "cite":{"kind":"magazine","authors":[["Thuppilikkat","Ashique Ali"],["Mackley","Madison"],["Parke","Julia"],["Idiz","Daphne"],["Grohmann","Rafael"]],"publisher":"DigiLabour","note":"Graphic design and illustrations by Isobel Woodiwiss","url":"https://digilabour.com.br/workers-governing-technologies-shared-learning-across-contexts/"}},
  {id:'start-with-a-slogan',type:'Guidebook',cat:'reports',title:'Start with a Slogan',date:'',place:'Edinburgh & Kolkata',authors:'Workers’ Observatory, Cat’s Cradle & SAFAR',tags:['informal work','participatory methods'],summary:'A workbook on one technique for moving quickly from coming together to addressing problems through demands and slogans.',
   body:['When workers get together, they bring different problems to the table to do with their conditions, work, and boss. This workbook shares one technique of moving quickly from the stage of coming together to addressing problems via demands and slogans. Why so fast? And why turn a problem into a demand and slogan?',
   'When workers experience high precarity and high turnover of the workforce, in dispersed work conditions, having a group of workers together in a meeting cannot be taken for granted. The workers aren’t all working together in the same building. They can’t just meet on their lunch break. In some cases, they might even perceive each other as competitors. So, the first meeting is always an exceptional opportunity, and should move quickly through sharing problems to taking initiatives that reflect and capture the energy of the group.',
   'The authors of this guide have tried to find alternatives to spending early meetings engaged in lengthy strategic discussions, while recognising that early meetings should still contain elements of strategy. Strategy is absolutely necessary as any organisation develops, but in the first meeting it pays to focus on what people feel strongly about.',
   'The workbook is written by the Workers’ Observatory (WO), Cat’s Cradle, and SAFAR. WO and SAFAR have carried out workshops similar to this guidebook’s method, in Edinburgh and Kolkata, while Cat’s Cradle helps groups and organisations learn from their activity, using the philosophy of Paulo Freire.']}];
+// ── Citations ────────────────────────────────────────────────────────────────
+// A publication with a `cite` block gets a Chicago (author-date) reference and a BibTeX entry,
+// both generated from the same fields, so the two never disagree.
+//   kind: article | proceedings | chapter | book | comic | news | blog | magazine
+//   authors / editors: ["Family","Given"] pairs, or a plain string for a name to print as written
+//   title (optional, defaults to the publication's title), container (journal, proceedings, book,
+//   newspaper or blog), volume, issue, article, numpages, pages, series, place, publisher, note, doi, url
+// The year and date come from the publication's `date`. A project lists its publications in `pubs`.
+const MONTH_NAMES=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const BIB_MONTHS=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+const CITE_GROUPS=[['Journal articles',['article']],['Conference papers & workshops',['proceedings']],['Books & chapters',['book','chapter']],['Public scholarship',['comic','news','blog','magazine']]];
+const nameFwd=n=>typeof n==='string'?n:n[1]+' '+n[0];
+const nameInv=n=>typeof n==='string'?n:n[0]+', '+n[1];
+// Chicago: first name inverted, serial comma, "and" before the last; more than ten → first seven, et al.
+const chiNames=(ns,invertFirst)=>{
+  const many=ns.length>10;const list=(many?ns.slice(0,7):ns).map((n,i)=>i===0&&invertFirst?nameInv(n):nameFwd(n));
+  if(many)return list.join(', ')+', et al.';
+  if(list.length===1)return list[0];
+  if(list.length===2)return list[0]+(invertFirst?', and ':' and ')+list[1];
+  return list.slice(0,-1).join(', ')+', and '+list[list.length-1]};
+// Chicago 9.64: abbreviate the second number of a page range (667–86, 231–61, 101–8, 47–52)
+const chiPages=p=>{
+  const m=String(p||'').match(/^(\d+)\s*[-–]+\s*(\d+)$/);if(!m)return p||'';
+  const [a,b]=[m[1],m[2]],A=+a;
+  if(A<100||A%100===0||a.length!==b.length)return a+'–'+b;
+  let i=0;while(i<a.length-1&&a[i]===b[i])i++;
+  let tail=b.slice(i);if(A%100>=10&&tail.length<2)tail=b.slice(-2);
+  return a+'–'+tail};
+const endDot=s=>/[.?!]$/.test(s)?s:s+'.';
+const quoted=t=>'“'+t.replace(/[.,]$/,'')+(/[?!]$/.test(t)?'”':'.”');
+const citeLink=c=>c.doi?'https://doi.org/'+c.doi:(c.url||'');
+const citeDate=p=>{const [y,m,d]=(p.date||'').split('-').map(Number);return{y:y||p.year,m,d}};
+const fullDate=p=>{const {y,m,d}=citeDate(p);return m?MONTH_NAMES[m-1]+' '+(d?d+', ':'')+y:String(y)};
+
+// The Chicago reference as segments: plain strings, {i:'italic'} and {u:'link'}
+const chicagoParts=p=>{
+  const c=p.cite,title=c.title||p.title,y=citeDate(p).y,out=[];
+  const who=c.authors&&c.authors.length?chiNames(c.authors,true):chiNames(c.editors,true)+', '+(c.editors.length>1?'eds':'ed');
+  out.push(endDot(who)+' '+y+'. ');
+  const pub=[c.place,c.publisher].filter(Boolean).join(': ');
+  if(c.kind==='book'){out.push({i:title},'. ');if(c.series)out.push(c.series+'. ');if(pub)out.push(pub+'. ')}
+  else if(c.kind==='magazine'){out.push({i:title},'. ');if(c.note)out.push(endDot(c.note)+' ');if(pub)out.push(pub+'. ')}
+  else{
+    out.push(quoted(title)+' ');
+    if(c.kind==='article'){out.push({i:c.container});let s=c.volume?' '+c.volume:'';if(c.issue)s+=' ('+c.issue+')';
+      if(c.article)s+=': article '+c.article;else if(c.pages)s+=': '+chiPages(c.pages);out.push(s+'. ')}
+    else if(c.kind==='proceedings'){out.push('In ',{i:c.container},(c.pages?', '+chiPages(c.pages):'')+'. ');if(pub)out.push(pub+'. ')}
+    else if(c.kind==='chapter'){out.push('In ',{i:c.container},', edited by '+chiNames(c.editors,false)+(c.pages?', '+chiPages(c.pages):'')+'. ');if(c.series)out.push(c.series+'. ');if(pub)out.push(pub+'. ')}
+    else if(c.kind==='news'){out.push({i:c.container},', '+fullDate(p)+'. ')}
+    else if(c.kind==='blog'){out.push({i:c.container},' (blog), '+fullDate(p)+'. ')}
+    else if(c.kind==='comic'){out.push('Comic strip. ');if(pub)out.push(pub+'. ')}
+  }
+  const link=citeLink(c);if(link)out.push({u:link});
+  return out};
+const chicagoText=p=>chicagoParts(p).map(s=>typeof s==='string'?s:(s.i||s.u)).join('').trim();
+
+// BibTeX
+const texEscape=s=>String(s).replace(/\\/g,'\\textbackslash{}').replace(/([&%$#_])/g,'\\$1')
+  .replace(/[‘]/g,'`').replace(/[’]/g,"'").replace(/“/g,'``').replace(/”/g,"''").replace(/—/g,'---').replace(/–/g,'--');
+const bibNames=ns=>ns.map(n=>typeof n==='string'?'{'+n+'}':n[0]+', '+n[1]).join(' and ');
+const asciiWord=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const STOP=['a','an','the','on','of','in','at','for','to','and','re'];
+const bibKeyBase=p=>{const c=p.cite,first=(c.authors&&c.authors[0])||c.editors[0];
+  const fam=asciiWord(typeof first==='string'?first.split(' ')[0]:first[0]);
+  const word=((c.title||p.title).split(/[\s:()\-–]+/).map(asciiWord).find(w=>w&&!STOP.includes(w)))||'';
+  return fam+citeDate(p).y+word};
+const BIB_TYPE={article:'article',proceedings:'inproceedings',chapter:'incollection',book:'book',comic:'misc',news:'misc',blog:'misc',magazine:'misc'};
+const bibtexOf=(p,key)=>{
+  const c=p.cite,{y,m}=citeDate(p),f=[];
+  const add=(k,v,raw)=>{if(v)f.push([k,raw?v:'{'+texEscape(v)+'}'])};
+  if(c.authors&&c.authors.length)add('author',bibNames(c.authors));
+  if(c.editors&&c.editors.length&&(c.kind==='book'||c.kind==='chapter'))add('editor',bibNames(c.editors));
+  add('title',c.title||p.title);
+  if(c.kind==='article')add('journal',c.container);
+  if(c.kind==='proceedings'||c.kind==='chapter')add('booktitle',c.container);
+  if(['news','blog','comic','magazine'].includes(c.kind))add('howpublished',c.kind==='comic'?'Comic strip, '+c.publisher:c.kind==='blog'?c.container+' (blog)':(c.container||c.publisher));
+  add('series',c.series);add('volume',c.volume);add('number',c.issue);add('articleno',c.article);add('numpages',c.numpages);
+  if(c.pages)add('pages',c.pages);
+  if(['article','proceedings','chapter','book'].includes(c.kind)){add('publisher',c.publisher);add('address',c.place)}
+  add('year',String(y));if(m)add('month',BIB_MONTHS[m-1],true);
+  add('note',c.note);
+  if(c.doi)f.push(['doi','{'+c.doi+'}']);
+  const link=citeLink(c);if(link)f.push(['url','{'+link+'}']);
+  const w=Math.max(...f.map(x=>x[0].length));
+  return '@'+BIB_TYPE[c.kind]+'{'+key+',\n'+f.map(([k,v])=>'  '+k.padEnd(w)+' = '+v).join(',\n')+'\n}'};
+// One key per publication, unique across the site (a, b, … added on a clash)
+const BIBKEYS={};
+(()=>{const seen={};PUBS.filter(p=>p.cite).forEach(p=>{const b=bibKeyBase(p);seen[b]=(seen[b]||0)+1;
+  BIBKEYS[p.id]=seen[b]>1?b+String.fromCharCode(96+seen[b]):b})})();
+const bibtex=p=>bibtexOf(p,BIBKEYS[p.id]);
+
+// A project's publications, grouped by kind and numbered [1], [2], … in reading order (newest first in each group)
+const projectPubs=proj=>{
+  const list=(proj.pubs||[]).map(id=>PUBS.find(p=>p.id===id)).filter(p=>p&&p.cite);let n=0;
+  return CITE_GROUPS.map(([label,kinds])=>({label,items:list.filter(p=>kinds.includes(p.cite.kind)).sort((a,b)=>(b.date||'').localeCompare(a.date||''))}))
+    .filter(g=>g.items.length).map(g=>({...g,items:g.items.map(p=>({n:++n,p}))}))};
+
+const copyText=t=>{
+  const fallback=()=>{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()};
+  try{if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).catch(fallback)}catch(e){}
+  fallback();return Promise.resolve()};
+const h=React.createElement;
+function CopyButton({text,label}){
+  const [done,setDone]=React.useState(false);
+  return h('button',{type:'button',className:'safar-pub-btn tap',onClick:()=>copyText(text).then(()=>{setDone(true);setTimeout(()=>setDone(false),1600)})},
+    h('span',{'aria-live':'polite'},done?'Copied ✓':(label||'Copy')))}
+const ChicagoRef=({p})=>h('p',{className:'safar-pub-ref'},chicagoParts(p).map((s,i)=>typeof s==='string'?s:s.i?h('em',{key:i},s.i):h('a',{key:i,href:s.u,target:'_blank',rel:'noopener'},s.u)));
+function CitationBox({p,format}){
+  const text=format==='bibtex'?bibtex(p):chicagoText(p);
+  return h('div',{className:'safar-pub-box'},
+    h('div',{className:'safar-pub-box-head'},h('span',null,format==='bibtex'?'BibTeX':'Chicago (author-date)'),h(CopyButton,{text})),
+    format==='bibtex'?h('pre',null,text):h(ChicagoRef,{p}))}
+function PubEntry({n,p,showType}){
+  const [open,setOpen]=React.useState('');
+  const toggle=f=>()=>setOpen(open===f?'':f);
+  const link=citeLink(p.cite)||p.link;
+  return h('li',{className:'safar-pub'},
+    h('span',{className:'safar-pub-num'+(showType?' has-type':''),'aria-hidden':'true'},'['+n+']'),
+    h('div',{className:'safar-pub-main'},
+      showType?h('span',{className:'safar-pub-type'},p.type):null,
+      h(ChicagoRef,{p}),
+      h('div',{className:'safar-pub-tools'},
+        h('span',{className:'safar-pub-label'},'Cite'),
+        h('button',{type:'button',className:'safar-pub-btn tap','aria-pressed':open==='chicago',onClick:toggle('chicago')},'Chicago'),
+        h('button',{type:'button',className:'safar-pub-btn tap','aria-pressed':open==='bibtex',onClick:toggle('bibtex')},'BibTeX'),
+        h('span',{className:'safar-pub-sep','aria-hidden':'true'},'·'),
+        h('a',{className:'safar-pub-btn tap',href:'#/post/'+p.id},'Details'),
+        link?h('a',{className:'safar-pub-btn tap',href:link,target:'_blank',rel:'noopener'},'Read ↗'):null),
+      open?h(CitationBox,{p,format:open}):null))}
+function ProjectPublications({project}){
+  const groups=projectPubs(project);if(!groups.length)return null;
+  const all=groups.flatMap(g=>g.items),bib=all.map(({p})=>bibtex(p)).join('\n\n')+'\n';
+  const download=()=>{const url=URL.createObjectURL(new Blob([bib],{type:'application/x-bibtex;charset=utf-8'}));
+    const a=document.createElement('a');a.href=url;a.download='safar-'+project.id+'.bib';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+  return h('section',{className:'safar-pubs','aria-labelledby':'project-pubs'},
+    h('div',{className:'safar-pubs-head'},
+      h('h2',{id:'project-pubs'},h('span',{className:'safar-pubs-dot'}),'Publications'),
+      h('div',{className:'safar-pubs-actions'},
+        h('span',{className:'safar-pubs-count'},all.length+(all.length===1?' item':' items')),
+        h(CopyButton,{text:bib,label:'Copy all BibTeX'}),
+        h('button',{type:'button',className:'safar-pub-btn tap',onClick:download},'Download .bib'))),
+    groups.map(g=>h('div',{key:g.label,className:'safar-pubs-group'},
+      h('h3',null,g.label),
+      h('ol',{start:g.items[0].n},g.items.map(({n,p})=>h(PubEntry,{key:p.id,n,p,showType:new Set(g.items.map(x=>x.p.type)).size>1}))))))}
+function CiteThis({p}){
+  return h('section',{className:'safar-pubs',id:'cite-this','aria-labelledby':'cite-this-h'},
+    h('div',{className:'safar-pubs-head'},h('h2',{id:'cite-this-h'},h('span',{className:'safar-pubs-dot'}),'Cite this')),
+    h(CitationBox,{p,format:'chicago'}),h(CitationBox,{p,format:'bibtex'}))}
 // Interviews & Essays are not listed here: they are the files in content/essays and content/interviews,
 // listed in data/content-index.json (rebuilt automatically by .github/workflows/content-index.yml). See PUBLISHING.md.
 let ESSAYS=[];
@@ -798,7 +995,7 @@ class Component extends DCLogic {
     const tagName=page==='tag'?(TAGS.find(t=>slug(t)===arg)||arg.replace(/-/g,' ')):'';
     const tagged=ALL.filter(x=>x.tags.includes(tagName)).sort((a,b)=>b.date.localeCompare(a.date));
     if(page==='tag')head={title:'#'+tagName,summary:tagged.length+(tagged.length===1?' post':' posts')+' tagged “'+tagName+'” across research, publications, essays and events.',crumbs:[{label:'SAFAR',href:'#/'},{label:'Tag',href:'#/tag/'+arg}]};
-    let postV={body:[],facts:[],tags:[],related:[],html:null,photo:'',photoLabel:''};
+    let postV={body:[],facts:[],tags:[],related:[],html:null,photo:'',photoLabel:'',pubsEl:null,hasCite:false};
     if(post){
       const sec=NAV.find(n=>n[1]===post.kind);
       head={title:post.title,summary:post.excerpt,crumbs:[{label:'SAFAR',href:'#/'},{label:sec[0],href:'#/'+sec[1]}]};
@@ -809,9 +1006,11 @@ class Component extends DCLogic {
         html:b&&b.state==='ready'?React.createElement('div',{className:'safar-prose',dangerouslySetInnerHTML:{__html:b.html}}):null,
         photo:photoOf(post),photoLabel:photoOf(post)?'':'Feature photo · greyscale field photography',
         body:isEssay?(b.state==='ready'?[]:b.state==='error'?[post.excerpt,'The full text could not be loaded. Please refresh the page to try again.']:['Loading…']):
-        post.raw.body||(post.raw.citation?[post.excerpt,post.raw.citation]:null)||[post.excerpt,'This is sample content from the website draft. The full text, photographs, partner credits and downloads will be added before launch.'],
+        post.raw.body||(post.raw.cite?[post.excerpt]:null)||[post.excerpt,'This is sample content from the website draft. The full text, photographs, partner credits and downloads will be added before launch.'],
         facts:post.facts.map(([k,v])=>({k,v})),
         tags:post.tags.map(t=>({label:t,go:go('/tag/'+slug(t))})),hasTags:post.tags.length>0,
+        pubsEl:post.kind==='research'?React.createElement(ProjectPublications,{key:'pubs-'+post.id,project:post.raw}):post.raw.cite?React.createElement(CiteThis,{key:'cite-'+post.id,p:post.raw}):null,
+        hasCite:!!post.raw.cite,scrollToCite:()=>{const el=document.getElementById('cite-this');if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},
         isPub:post.kind==='publications',dlLabel:post.raw.link?(post.raw.type==='Book'?'View the book':post.raw.cat==='artifacts'?'Open the artifact ↗':'Read the publication'):post.raw.type==='Video'?'Watch film':'Download PDF',dlHref:post.raw.link||'#',
         canRegister:post.kind==='events'&&post.upcoming&&!reg[post.id],registered:!!reg[post.id],
         related:ALL.filter(x=>x.id!==post.id&&(t0?x.tags.includes(t0):x.kind===post.kind)).slice(0,3).map(card),
