@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
+<script src="./scripts/safar-content.js"></script>
 </head>
 <body>
 <x-dc>
@@ -21,6 +22,25 @@
     html,body{margin:0;background:var(--paper);color:var(--ink)}
     a{color:var(--ink);text-underline-offset:4px}
     a:hover{color:var(--red)}
+    /* Interviews & Essays article text (rendered from the files in /content) */
+    .safar-prose{display:flex;flex-direction:column;gap:22px;max-width:68ch;min-width:0}
+    .safar-prose>*{margin:0}
+    .safar-prose p,.safar-prose li{font:var(--type-body);text-wrap:pretty;overflow-wrap:anywhere}
+    .safar-prose h2{margin-top:18px;font-family:var(--font-display);font-weight:850;font-size:clamp(24px,3vw,32px);line-height:1.05;letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance}
+    .safar-prose h3{margin-top:10px;font:var(--type-h3);text-wrap:balance}
+    .safar-prose h4,.safar-prose h5,.safar-prose h6{font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase}
+    .safar-prose strong{font-weight:var(--weight-bold)}
+    .safar-prose ul,.safar-prose ol{padding-left:1.25em;display:flex;flex-direction:column;gap:8px}
+    .safar-prose li>ul,.safar-prose li>ol{margin-top:8px}
+    .safar-prose blockquote{margin:0;border-left:4px solid var(--red);padding:2px 0 2px 24px;display:flex;flex-direction:column;gap:16px}
+    .safar-prose blockquote p{font:var(--type-lede);font-size:clamp(19px,2.2vw,22px);color:var(--fg-2)}
+    .safar-prose figure{display:flex;flex-direction:column;gap:10px}
+    .safar-prose img{display:block;max-width:100%;height:auto}
+    .safar-prose figcaption{font:var(--type-mono);font-size:13px;color:var(--fg-3)}
+    .safar-prose hr{width:100%;border:0;border-top:1px solid var(--ink-200)}
+    .safar-prose code{font:var(--type-mono);font-size:.85em;background:var(--paper-2);padding:1px 5px}
+    .safar-prose pre{background:var(--paper-2);padding:16px 20px;overflow:auto}
+    .safar-prose pre code{background:none;padding:0}
   </style>
 </helmet>
 
@@ -427,9 +447,18 @@
     <!-- ESSAYS -->
     <sc-if value="{{ is.essays }}" hint-placeholder-val="{{ false }}">
       <div style="max-width:1280px;margin:0 auto;padding:56px clamp(20px,5vw,64px) 96px;display:flex;flex-direction:column;gap:24px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <sc-for list="{{ essayFilters }}" as="f" hint-placeholder-count="3">
+            <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Tag" on-click="{{ f.go }}" selected="{{ f.selected }}" hint-size="auto,32px">{{ f.label }}</x-import>
+          </sc-for>
+        </div>
+        <div style="font:var(--type-mono);font-size:13px;color:var(--fg-3)">{{ essayCount }}</div>
+        <sc-if value="{{ essaysEmpty }}" hint-placeholder-val="{{ false }}">
+          <p style="margin:0;padding:24px 0;border-top:1px solid var(--ink-200);font:var(--type-mono);color:var(--fg-3)">{{ essaysEmptyText }}</p>
+        </sc-if>
         <sc-for list="{{ essayRows }}" as="r" hint-placeholder-count="4">
           <a href="{{ r.href }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;border-top:1px solid var(--ink-200);padding-top:24px;text-decoration:none;color:var(--ink);transition:color 160ms cubic-bezier(.2,0,0,1)" style-hover="color:var(--red)">
-            <div style="min-height:200px;background:var(--paper-3);display:flex;align-items:flex-end;padding:14px;font:var(--type-mono);font-size:12px;color:var(--fg-3)">Field photo</div>
+            <div style="min-height:200px;background:var(--paper-3) {{ r.photo }} center/cover no-repeat;display:flex;align-items:flex-end;padding:14px;font:var(--type-mono);font-size:12px;color:var(--fg-3)">{{ r.photoLabel }}</div>
             <div style="display:flex;flex-direction:column;gap:12px;padding:24px 24px 24px 0">
               <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--red)">{{ r.kicker }}</span>
               <span style="font:var(--type-h3);font-size:28px">{{ r.title }}</span>
@@ -537,9 +566,10 @@
     <!-- POST -->
     <sc-if value="{{ is.post }}" hint-placeholder-val="{{ false }}">
       <div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,64px) 96px">
-        <div style="aspect-ratio:21/8;min-height:220px;background:var(--paper-3);margin-top:40px;display:flex;align-items:flex-end;padding:16px;box-sizing:border-box;font:var(--type-mono);font-size:12px;color:var(--fg-3)">Feature photo · greyscale field photography</div>
+        <div style="aspect-ratio:21/8;min-height:220px;background:var(--paper-3) {{ post.photo }} center/cover no-repeat;margin-top:40px;display:flex;align-items:flex-end;padding:16px;box-sizing:border-box;font:var(--type-mono);font-size:12px;color:var(--fg-3)">{{ post.photoLabel }}</div>
         <div style="display:flex;flex-wrap:wrap;gap:64px;align-items:flex-start;margin-top:56px">
           <article style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:22px">
+            {{ post.html }}
             <sc-for list="{{ post.body }}" as="p" hint-placeholder-count="3">
               <p style="margin:0;font:var(--type-body);max-width:68ch;text-wrap:pretty">{{ p }}</p>
             </sc-for>
@@ -565,6 +595,7 @@
                 </div>
               </sc-for>
             </div>
+            <sc-if value="{{ post.hasTags }}" hint-placeholder-val="{{ true }}">
             <div style="display:flex;flex-direction:column;gap:12px">
               <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase">Tags</span>
               <div style="display:flex;flex-wrap:wrap;gap:8px">
@@ -573,6 +604,7 @@
                 </sc-for>
               </div>
             </div>
+            </sc-if>
           </aside>
         </div>
         <section style="margin-top:88px">
@@ -655,11 +687,10 @@ const PUBS=[
   'When workers experience high precarity and high turnover of the workforce, in dispersed work conditions, having a group of workers together in a meeting cannot be taken for granted. The workers aren’t all working together in the same building. They can’t just meet on their lunch break. In some cases, they might even perceive each other as competitors. So, the first meeting is always an exceptional opportunity, and should move quickly through sharing problems to taking initiatives that reflect and capture the energy of the group.',
   'The authors of this guide have tried to find alternatives to spending early meetings engaged in lengthy strategic discussions, while recognising that early meetings should still contain elements of strategy. Strategy is absolutely necessary as any organisation develops, but in the first meeting it pays to focus on what people feel strongly about.',
   'The workbook is written by the Workers’ Observatory (WO), Cat’s Cradle, and SAFAR. WO and SAFAR have carried out workshops similar to this guidebook’s method, in Edinburgh and Kolkata, while Cat’s Cradle helps groups and organisations learn from their activity, using the philosophy of Paulo Freire.']}];
-const ESSAYS=[
- {id:'tap-runs-at-four',genre:'Interview',title:'“The tap runs at four in the morning”',date:'2026-10-14',place:'Tiljala',tags:['water','gender'],summary:'A water diarist on queues, sleep and what changed when the ward office saw the data.'},
- {id:'evidence-on-a-footpath',genre:'Essay',title:'What counts as evidence on a footpath',date:'2026-09-03',place:'Gariahat',tags:['informal work','participatory methods'],summary:'On counting, trust and the hawker’s ledger.'},
- {id:'a-day-at-the-bheri',genre:'Field notes',title:'A day at the bheri',date:'2026-08-21',place:'East Kolkata Wetlands',tags:['water','urban livelihoods'],summary:'Notes from a fishpond as the land around it is sold.'},
- {id:'riders-reading-data',genre:'Interview',title:'Riders on reading their own data',date:'2026-07-09',place:'Sector V',tags:['digital futures','informal work'],summary:'Three riders on what their heat logs showed them.'}];
+// Interviews & Essays are not listed here: they are the files in content/essays and content/interviews,
+// listed in data/content-index.json (rebuilt automatically by .github/workflows/content-index.yml). See PUBLISHING.md.
+let ESSAYS=[];
+const setEssays=items=>{ESSAYS=items.map(x=>({id:x.id,category:x.category,genre:x.genre||(x.category==='interview'?'Interview':'Essay'),title:x.title,author:x.author||'',date:x.date,place:x.place||'',tags:x.tags||[],summary:x.description||'',image:x.image||'',minutes:x.minutes||0,file:x.file,format:x.format}));buildAll()};
 const EVENTS=[
  {id:'health-camp-kolkata',title:'Health Camp — Kolkata',date:'2026-05-21',time:'All day',venue:'Kolkata',status:'Past',tags:['climate justice','informal work'],summary:'Health camp organised for platform gig workers in Kolkata during the heatwave.',body:['A free health camp for platform gig workers affected by the Kolkata heatwave, held on 21 May 2026.','Organised as part of the Environmental Hazards & Digital Labour project, which examines the disproportionate risks that air pollution and extreme weather place on gig workers.']},
  {id:'health-camp-delhi',title:'Health Camp — Delhi',date:'2024-11-28',time:'All day',venue:'New Delhi',status:'Past',tags:['climate justice','informal work'],summary:'Health camp organised for platform gig workers in Delhi during high air pollution.',body:['A free health camp for platform gig workers affected by high air pollution in New Delhi, held on 28 November 2024.','Organised as part of the Environmental Hazards & Digital Labour project, which examines the disproportionate risks that air pollution and extreme weather place on gig workers.']}];
@@ -671,12 +702,15 @@ const VIDEOS=[
 const yt=id=>'https://i.ytimg.com/vi/'+id+'/';
 const TODAY='2026-11-23';
 const PUBTYPES=[['All','all'],['Reports & Guidebooks','reports'],['Zines & Comics','zines-and-comics'],['Books & Journal Articles','books-and-articles'],['Artifacts','artifacts'],['Videos','videos']];
-const ALL=[
+let ALL=[];
+const buildAll=()=>{ALL=[
  ...PROJECTS.map(p=>({id:p.id,kind:'research',section:'Research',title:p.title,kicker:'Research project · '+p.status,excerpt:p.summary,meta:p.place,tags:p.tags,date:p.start,facts:[['Type','Research project'],['Pod',(PODS.find(d=>d.projects.includes(p.id))||{}).name||'—'],['Status',p.status],['Place',p.place],['Started',fmt(p.start).replace(/^\d+ /,'')]],raw:p})),
  ...PUBS.map(p=>({id:p.id,kind:'publications',section:'Publications',title:p.title,kicker:p.type,excerpt:p.summary,meta:p.year?p.authors+' · '+p.year:(p.authors||(p.date?fmt(p.date)+' · '+p.place:p.place)),tags:p.tags,date:p.date||'9999',facts:[['Type',p.type],...(p.year?[['Year',p.year]]:p.date?[['Date',fmt(p.date)]]:[]),...(p.authors?[['Authors',p.authors]]:[]),...(p.venue?[['Published in',p.venue]]:[]),...(p.place?[['Place',p.place]]:[])],raw:p})),
- ...ESSAYS.map(p=>({id:p.id,kind:'essays',section:'Interviews & Essays',title:p.title,kicker:p.genre,excerpt:p.summary,meta:fmt(p.date)+' · '+p.place,tags:p.tags,date:p.date,facts:[['Genre',p.genre],['Date',fmt(p.date)],['Place',p.place]],raw:p})),
+ ...ESSAYS.map(p=>({id:p.id,kind:'essays',section:'Interviews & Essays',title:p.title,kicker:p.genre,excerpt:p.summary,meta:[fmt(p.date),p.author,p.place].filter(Boolean).join(' · '),tags:p.tags,date:p.date,facts:[['Genre',p.genre],['Author',p.author],['Date',fmt(p.date)],['Place',p.place],['Reading time',p.minutes?p.minutes+' min':'']].filter(f=>f[1]),raw:p})),
  ...EVENTS.map(p=>({id:p.id,kind:'events',section:'Events',title:p.title,kicker:'Event · '+p.status,excerpt:p.summary,meta:fmt(p.date)+' · '+p.venue,tags:p.tags,date:p.date,upcoming:p.date>=TODAY,facts:[['Date',fmt(p.date)],['Time',p.time],['Venue',p.venue],['Status',p.status]],raw:p}))
-].map(x=>({...x,href:'#/post/'+x.id,pillar:pillarOf(x.tags)}));
+].map(x=>({...x,href:'#/post/'+x.id,pillar:pillarOf(x.tags)}))};
+buildAll();
+const ESSAYTYPES=[['All','all'],['Interviews','interviews'],['Essays','essays']];
 const card=x=>({href:x.href,kicker:x.kicker,title:x.title,excerpt:x.excerpt,meta:x.meta,pillar:x.pillar});
 const parseHash=hs=>{const h=(hs||'').replace(/^#\/?/,'').split('/');return{page:h[0]||'home',arg:h[1]||''}};
 const parse=()=>parseHash(location.hash);
@@ -712,7 +746,19 @@ const PEOPLE=[
 
 class Component extends DCLogic {
   state={route:parse(),w:window.innerWidth,vid:0,playing:false,menu:false,pubOpen:false,joined:false,subscribed:false,reg:{}};
+  bodies={};
+  loadBody(p){
+    const id=p.id;
+    if(this.bodies[id])return this.bodies[id];
+    this.bodies[id]={state:'loading'};
+    const done=b=>{this.bodies[id]=b;this.setState(s=>({bodyVer:(s.bodyVer||0)+1}))};
+    if(typeof SafarContent==='undefined'){this.bodies[id]={state:'error'};return this.bodies[id]}
+    SafarContent.loadArticle(p.raw).then(r=>done({state:'ready',html:r.html})).catch(e=>{console.error(e);done({state:'error'})});
+    return this.bodies[id];
+  }
   componentDidMount(){
+    if(typeof SafarContent==='undefined'){this.setState({contentReady:true,contentError:true})}
+    else SafarContent.loadIndex().then(items=>{setEssays(items);this.setState({contentReady:true})}).catch(e=>{console.error(e);this.setState({contentReady:true,contentError:true})});
     this.h=()=>{this.setState({route:parse(),menu:false,pubOpen:false});window.scrollTo(0,0)};
     this.r=()=>this.setState({w:window.innerWidth});
     this.s=()=>this.setState({rot:window.scrollY*0.25});
@@ -742,22 +788,35 @@ class Component extends DCLogic {
     if(HEADS[page]){head={title:HEADS[page][0],summary:HEADS[page][1],crumbs:[{label:'SAFAR',href:'#/'}]};}
     const filt=PUBTYPES.find(p=>p[1]===arg)||PUBTYPES[0];
     if(page==='publications'&&filt[1]!=='all'){head.title=filt[0];head.crumbs.push({label:'Publications',href:'#/publications'});}
+    const essayFilt=(page==='essays'&&ESSAYTYPES.find(e=>e[1]===arg))||ESSAYTYPES[0];
+    if(page==='essays'&&essayFilt[1]!=='all'){head.title=essayFilt[0];head.crumbs.push({label:'Interviews & Essays',href:'#/essays'});}
+    const essayList=ALL.filter(x=>x.kind==='essays'&&(essayFilt[1]==='all'||x.raw.category+'s'===essayFilt[1])).sort((a,b)=>b.date.localeCompare(a.date));
+    const photoOf=x=>x.raw&&x.raw.image?'url("'+encodeURI(x.raw.image)+'")':'';
     const tagName=page==='tag'?(TAGS.find(t=>slug(t)===arg)||arg.replace(/-/g,' ')):'';
     const tagged=ALL.filter(x=>x.tags.includes(tagName)).sort((a,b)=>b.date.localeCompare(a.date));
     if(page==='tag')head={title:'#'+tagName,summary:tagged.length+(tagged.length===1?' post':' posts')+' tagged “'+tagName+'” across research, publications, essays and events.',crumbs:[{label:'SAFAR',href:'#/'},{label:'Tag',href:'#/tag/'+arg}]};
-    let postV={body:[],facts:[],tags:[],related:[]};
+    let postV={body:[],facts:[],tags:[],related:[],html:null,photo:'',photoLabel:''};
     if(post){
       const sec=NAV.find(n=>n[1]===post.kind);
       head={title:post.title,summary:post.excerpt,crumbs:[{label:'SAFAR',href:'#/'},{label:sec[0],href:'#/'+sec[1]}]};
       const t0=post.tags[0];
+      const isEssay=post.kind==='essays';
+      const b=isEssay?this.loadBody(post):null;
       postV={
-        body:post.raw.body||(post.raw.citation?[post.excerpt,post.raw.citation]:null)||[post.excerpt,'This is sample content from the website draft. The full text, photographs, partner credits and downloads will be added before launch.'],
+        html:b&&b.state==='ready'?React.createElement('div',{className:'safar-prose',dangerouslySetInnerHTML:{__html:b.html}}):null,
+        photo:photoOf(post),photoLabel:photoOf(post)?'':'Feature photo · greyscale field photography',
+        body:isEssay?(b.state==='ready'?[]:b.state==='error'?[post.excerpt,'The full text could not be loaded. Please refresh the page to try again.']:['Loading…']):
+        post.raw.body||(post.raw.citation?[post.excerpt,post.raw.citation]:null)||[post.excerpt,'This is sample content from the website draft. The full text, photographs, partner credits and downloads will be added before launch.'],
         facts:post.facts.map(([k,v])=>({k,v})),
-        tags:post.tags.map(t=>({label:t,go:go('/tag/'+slug(t))})),
+        tags:post.tags.map(t=>({label:t,go:go('/tag/'+slug(t))})),hasTags:post.tags.length>0,
         isPub:post.kind==='publications',dlLabel:post.raw.link?(post.raw.type==='Book'?'View the book':post.raw.cat==='artifacts'?'Open the artifact ↗':'Read the publication'):post.raw.type==='Video'?'Watch film':'Download PDF',dlHref:post.raw.link||'#',
         canRegister:post.kind==='events'&&post.upcoming&&!reg[post.id],registered:!!reg[post.id],
-        related:ALL.filter(x=>x.id!==post.id&&x.tags.includes(t0)).slice(0,3).map(card),
-        relatedHref:'#/tag/'+slug(t0),relatedLabel:'More on #'+t0+' →'};
+        related:ALL.filter(x=>x.id!==post.id&&(t0?x.tags.includes(t0):x.kind===post.kind)).slice(0,3).map(card),
+        relatedHref:t0?'#/tag/'+slug(t0):'#/'+post.kind,relatedLabel:t0?'More on #'+t0+' →':'See all →'};
+    }
+    if(page==='post'&&!post){
+      const ready=this.state.contentReady;
+      head={title:ready?'Page not found':'Loading…',summary:ready?'This piece may have been moved or removed.':'',crumbs:[{label:'SAFAR',href:'#/'},{label:'Interviews & Essays',href:'#/essays'}]};
     }
     if(page!=='home'&&page!=='post'&&!head&&page!=='tag'){}
     const is={home:!head||page==='home',about:page==='about',people:page==='people',research:page==='research',publications:page==='publications',events:page==='events',essays:page==='essays',community:page==='community',tag:page==='tag',post:!!post};
@@ -777,7 +836,7 @@ class Component extends DCLogic {
       videoList:VIDEOS.map((v,i)=>({...v,thumb:yt(v.id)+'mqdefault.jpg',state:i===this.state.vid?'Now showing':'Play',stateColor:i===this.state.vid?'var(--red)':'var(--fg-3)',pick:()=>this.setState({vid:i,playing:true})})),
       homeProjects:projItems.filter(x=>x.raw.status==='Ongoing').slice(0,3).map(card),
       homeReports:ALL.filter(x=>x.kind==='publications'&&x.raw.cat==='reports').slice(0,3).map(card),
-      homeEssays:ALL.filter(x=>x.kind==='essays').slice(0,3).map(card),
+      homeEssays:ALL.filter(x=>x.kind==='essays').sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3).map(card),
       socials:[{label:'Instagram',href:'https://www.instagram.com/safarresearch/',ig:true,yt:false,li:false},{label:'YouTube',href:'https://www.youtube.com/@SafarResearch',ig:false,yt:true,li:false},{label:'LinkedIn',href:'https://www.linkedin.com/company/safar-foundation',ig:false,yt:false,li:true}],
       cycle:[['Listen','Start from what communities name as the problem.'],['Co-design','Shape questions and methods together.'],['Gather','Co-researchers collect the evidence.'],['Reflect','Read the findings together, in the neighbourhood.'],['Act','Take them to the people who decide.']].map(([l,t],i)=>({label:l,text:t,no:'0'+(i+1)})),
       principles:[['Research with, not on','Co-researchers shape the questions and own the findings.'],['Knowledge goes home','Every finding returns first to the community it came from.'],['Consent is ongoing','People can step back or change what is shared at any stage.'],['Action is an outcome','A project is measured by what changes, not only what is published.']].map(([t,x],i)=>({title:t,text:x,no:'0'+(i+1)})),
@@ -802,7 +861,11 @@ class Component extends DCLogic {
       pubFilters:PUBTYPES.map(([l,s])=>({label:l,selected:filt[1]===s,go:go(s==='all'?'/publications':'/publications/'+s)})),
       pubCards:pubList.map(card),pubCount:pubList.length+(pubList.length===1?' publication':' publications'),
       eventGroups:[{label:'Upcoming',items:evs.filter(x=>x.upcoming).sort((a,b)=>a.date.localeCompare(b.date)).map(evRow)},{label:'Past',items:evs.filter(x=>!x.upcoming).sort((a,b)=>b.date.localeCompare(a.date)).map(evRow)}].map(g=>({...g,empty:!g.items.length})),
-      essayRows:ALL.filter(x=>x.kind==='essays').sort((a,b)=>b.date.localeCompare(a.date)).map(card),
+      essayRows:essayList.map(x=>({...card(x),photo:photoOf(x),photoLabel:photoOf(x)?'':'Field photo'})),
+      essayFilters:ESSAYTYPES.map(([l,s])=>({label:l,selected:essayFilt[1]===s,go:go(s==='all'?'/essays':'/essays/'+s)})),
+      essayCount:this.state.contentReady&&essayList.length?essayList.length+' '+(essayFilt[1]==='interviews'?'interview':essayFilt[1]==='essays'?'essay':'piece')+(essayList.length===1?'':'s'):'',
+      essaysEmpty:!essayList.length,
+      essaysEmptyText:!this.state.contentReady?'Loading…':this.state.contentError?'Interviews and essays could not be loaded. Please refresh the page.':'Nothing published here yet.',
       partners:[['Community organisations',[{name:'The Workers’ Observatory, Edinburgh',logo:'uploads/pasted-1795457100636-0.png',href:'https://workersobservatory.org/',text:'An Edinburgh-based project to monitor new forms of work in the city and develop tools and tactics to challenge unfair working conditions.'}]],['Universities & research centres',[{name:'STREET Lab',logo:'uploads/pasted-1795456997859-0.png',href:'https://www.streetlab.tech/',text:'Socio-Technical ResistancE and Ethical Technologies Lab — an interdisciplinary research collective at the Faculty of Information, University of Toronto.'}]],['Artists & media',[{name:'DesiData',logo:'uploads/pasted-1795458181404-0.png',href:'https://desidata.github.io',text:'India through maps — a data-mapping project telling stories about the country through its numbers.'}]]].map(([g,items])=>({group:g,items:items.map(i=>({...i,logoBg:'url("'+i.logo+'")'})),slots:items.length?[]:[1,2,3]})),
       iam:['Community member','Researcher or student','Organisation','Funder','Other'],
       formWidth:{maxWidth:720},

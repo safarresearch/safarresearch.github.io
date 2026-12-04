@@ -1,0 +1,62 @@
+# Keeps the Interviews & Essays section in step with the files in /content.
+#
+# Whenever a file in content/ is added, changed or deleted on the main branch,
+# this rebuilds data/content-index.json (the list of published pieces) and
+# commits it. GitHub Pages then republishes the site as usual.
+#
+# Nothing here needs editing to publish a piece — see PUBLISHING.md.
+name: Update content index
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/**'
+      - 'scripts/safar-content.js'
+      - 'scripts/build-content-index.js'
+      - '.github/workflows/content-index.yml'
+  workflow_dispatch: # lets you re-run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: content-index
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history, so undated files get the date they were first added
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Build the list of essays and interviews
+        run: node scripts/build-content-index.js
+
+      - name: Commit the updated list
+        run: |
+          if git diff --quiet -- data/content-index.json && ! git ls-files --others --exclude-standard data | grep -q .; then
+            echo "Content index already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/content-index.json
+          git commit -m "Update Interviews & Essays index"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Someone else pushed at the same time; rebuilding on top of their change (attempt $attempt)…"
+            git fetch origin main
+            git reset --hard origin/main
+            node scripts/build-content-index.js
+            git diff --quiet -- data/content-index.json && exit 0
+            git add data/content-index.json
+            git commit -m "Update Interviews & Essays index"
+          done
+          exit 1
