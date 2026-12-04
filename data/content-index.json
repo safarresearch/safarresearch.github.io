@@ -1,0 +1,82 @@
+{
+  "note": "Generated automatically from the files in /content by scripts/build-content-index.js. Do not edit by hand — your changes would be overwritten.",
+  "count": 4,
+  "items": [
+    {
+      "id": "tap-runs-at-four",
+      "category": "interview",
+      "genre": "Interview",
+      "title": "“The tap runs at four in the morning”",
+      "author": "SAFAR",
+      "date": "2026-10-14",
+      "description": "A water diarist on queues, sleep and what changed when the ward office saw the data.",
+      "place": "Tiljala",
+      "tags": [
+        "water",
+        "gender"
+      ],
+      "image": "",
+      "words": 37,
+      "minutes": 1,
+      "file": "content/interviews/tap-runs-at-four.md",
+      "format": "markdown"
+    },
+    {
+      "id": "evidence-on-a-footpath",
+      "category": "essay",
+      "genre": "Essay",
+      "title": "What counts as evidence on a footpath",
+      "author": "SAFAR",
+      "date": "2026-09-03",
+      "description": "On counting, trust and the hawker’s ledger.",
+      "place": "Gariahat",
+      "tags": [
+        "informal work",
+        "participatory methods"
+      ],
+      "image": "",
+      "words": 28,
+      "minutes": 1,
+      "file": "content/essays/evidence-on-a-footpath.md",
+      "format": "markdown"
+    },
+    {
+      "id": "a-day-at-the-bheri",
+      "category": "essay",
+      "genre": "Field notes",
+      "title": "A day at the bheri",
+      "author": "SAFAR",
+      "date": "2026-08-21",
+      "description": "Notes from a fishpond as the land around it is sold.",
+      "place": "East Kolkata Wetlands",
+      "tags": [
+        "water",
+        "urban livelihoods"
+      ],
+      "image": "",
+      "words": 32,
+      "minutes": 1,
+      "file": "content/essays/a-day-at-the-bheri.txt",
+      "format": "text"
+    },
+    {
+      "id": "riders-reading-data",
+      "category": "interview",
+      "genre": "Interview",
+      "title": "Riders on reading their own data",
+      "author": "SAFAR",
+      "date": "2026-07-09",
+      "description": "Three riders on what their heat logs showed them.",
+      "place": "Sector V",
+      "tags": [
+        "digital futures",
+        "informal work"
+      ],
+      "image": "",
+      "words": 30,
+      "minutes": 1,
+      "file": "content/interviews/riders-reading-data.md",
+      "format": "markdown"
+    }
+  ]
+}
