@@ -602,7 +602,6 @@
             <sc-for list="{{ post.body }}" as="p" hint-placeholder-count="3">
               <p style="margin:0;font:var(--type-body);max-width:68ch;text-wrap:pretty">{{ p }}</p>
             </sc-for>
-            {{ post.pubsEl }}
             <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
               <sc-if value="{{ post.isPub }}" hint-placeholder-val="{{ false }}">
                 <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Button" variant="accent" size="lg" icon-left="download" href="{{ post.dlHref }}" hint-size="200px,56px">{{ post.dlLabel }}</x-import>
@@ -617,6 +616,7 @@
                 <div style="border:1px solid var(--green);background:var(--green-100);padding:14px 18px;font:var(--type-ui)">Noted. We will send details closer to the date.</div>
               </sc-if>
             </div>
+            {{ post.pubsEl }}
           </article>
           <aside style="flex:1 1 280px;max-width:100%;display:flex;flex-direction:column;gap:28px">
             <div style="border-top:1px solid var(--ink-200)">
