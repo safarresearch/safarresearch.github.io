@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -41,6 +41,18 @@
     .safar-prose code{font:var(--type-mono);font-size:.85em;background:var(--paper-2);padding:1px 5px}
     .safar-prose pre{background:var(--paper-2);padding:16px 20px;overflow:auto}
     .safar-prose pre code{background:none;padding:0}
+    /* Bigger hit areas for small text links: at least 24px tall, 44px on phones/touch */
+    .tap{display:inline-flex;align-items:center;min-height:24px;padding-top:4px;padding-bottom:4px;box-sizing:border-box}
+    @media (max-width:720px),(pointer:coarse){
+      .tap{min-height:44px}
+      .tap-list{gap:0 !important}
+      .tap-tags{gap:0 14px !important}
+    }
+    /* Home banner buttons: side by side, same height; full-width stack on small phones */
+    .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch}
+    .hero-outline-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--control-h-lg);padding:0 28px;font:var(--weight-bold) 17px/1 var(--font-ui);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:var(--paper);background:transparent;border:2px solid var(--paper);box-sizing:border-box;transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+    .hero-outline-btn:hover,.hero-outline-btn:focus-visible{background:var(--paper);color:var(--ink)}
+    @media (max-width:520px){.hero-ctas>*{flex:1 1 100%}}
   </style>
 </helmet>
 
@@ -87,21 +99,12 @@
     <!-- HOME -->
     <sc-if value="{{ is.home }}" hint-placeholder-val="{{ true }}">
       <section style="background:var(--ink);color:var(--paper)">
-        <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,112px) clamp(20px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px;align-items:end">
-          <div style="display:flex;flex-direction:column;gap:28px">
-            
-            <div style="font-weight:850;font-size:clamp(28px,3.6vw,44px);line-height:.95;letter-spacing:-.02em;text-transform:uppercase">Shared Futures with Action Research</div><div style="display:flex;align-items:baseline;gap:20px;flex-wrap:wrap">
-              
-              
-            </div>
-            
-          </div>
-          <div style="display:flex;flex-direction:column;gap:28px;border-left:1px solid var(--ink-700);padding-left:28px">
-            
-            <p style="margin:0;font:var(--type-lede);color:var(--paper);max-width:46ch;text-wrap:pretty">We are an action-research collective in Kolkata. We do research with the people closest to a problem — residents, workers, artisans — and take what we learn back into the neighbourhoods, unions and offices where decisions are made.</p><div style="display:flex;gap:12px;flex-wrap:wrap">
-              <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Button" variant="accent" size="lg" href="#/about" hint-size="180px,56px">About SAFAR</x-import>
-              <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Button" variant="inverse" size="lg" href="#/research" icon-right="arrow-right" hint-size="220px,56px">See our research</x-import>
-            </div>
+        <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,112px) clamp(20px,5vw,64px);display:flex;flex-direction:column;align-items:flex-start;gap:28px">
+          <div style="font-weight:850;font-size:clamp(28px,3.6vw,44px);line-height:.95;letter-spacing:-.02em;text-transform:uppercase">Shared Futures with Action Research</div>
+          <p style="margin:0;font:var(--type-lede);color:var(--paper);max-width:46ch;text-wrap:pretty">We are an action-research collective in Kolkata. We do research with the people closest to a problem — residents, workers, artisans — and take what we learn back into the neighbourhoods, unions and offices where decisions are made.</p>
+          <div class="hero-ctas">
+            <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Button" variant="accent" size="lg" href="#/about" hint-size="180px,56px">About SAFAR</x-import>
+            <a class="hero-outline-btn" href="#/research">See our research<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
           </div>
         </div>
       </section>
@@ -109,7 +112,7 @@
       <section style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,88px) clamp(20px,5vw,64px) 0">
         <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--ink-200);padding-bottom:12px;margin-bottom:28px">
           <h2 style="display:flex;align-items:center;gap:14px;margin:0;font-family:var(--font-display);font-weight:850;font-size:clamp(28px,4vw,40px);line-height:1;letter-spacing:-.02em;text-transform:uppercase"><span style="width:10px;height:10px;border-radius:50%;background:var(--red);flex-shrink:0"></span>Watch</h2>
-          <a href="https://www.youtube.com/@SafarResearch/videos" target="_blank" rel="noopener" style="font:var(--weight-bold) 14px/1 var(--font-ui);text-transform:uppercase;letter-spacing:.04em">All videos on YouTube ↗</a>
+          <a class="tap" href="https://www.youtube.com/@SafarResearch/videos" target="_blank" rel="noopener" style="font:var(--weight-bold) 14px/1 var(--font-ui);text-transform:uppercase;letter-spacing:.04em">All videos on YouTube ↗</a>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
           <div style="flex:2 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px">
@@ -127,7 +130,7 @@
               <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--red)">Video · {{ video.len }}</span>
               <span style="font:var(--type-h3);text-wrap:balance">{{ video.title }}</span>
               <span style="font:var(--weight-regular) 16px/1.5 var(--font-serif);color:var(--fg-2);max-width:62ch">{{ video.text }}</span>
-              <a href="{{ video.watch }}" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:4px;font:var(--weight-bold) 13px/1 var(--font-ui);text-transform:uppercase;letter-spacing:.04em">Watch on YouTube ↗</a>
+              <a class="tap" href="{{ video.watch }}" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:4px;font:var(--weight-bold) 13px/1 var(--font-ui);text-transform:uppercase;letter-spacing:.04em">Watch on YouTube ↗</a>
             </div>
           </div>
           <div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column">
@@ -148,7 +151,7 @@
       <section style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,88px) clamp(20px,5vw,64px) 0">
         <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--ink-200);padding-bottom:12px;margin-bottom:28px">
           <h2 style="display:flex;align-items:center;gap:14px;margin:0;font-family:var(--font-display);font-weight:850;font-size:clamp(28px,4vw,40px);line-height:1;letter-spacing:-.02em;text-transform:uppercase"><span style="width:10px;height:10px;border-radius:50%;background:var(--green);flex-shrink:0"></span>Current research</h2>
-          <a href="#/research" style="font:var(--weight-bold) 14px/1 var(--font-ui);text-transform:uppercase;letter-spacing:.04em">See all research projects →</a>
+          <a class="tap" href="#/research" style="font:var(--weight-bold) 14px/1 var(--font-ui);text-transform:uppercase;letter-spacing:.04em">See all research projects →</a>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px">
           <sc-for list="{{ homeProjects }}" as="c" hint-placeholder-count="3">
@@ -160,7 +163,7 @@
       <section style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,88px) clamp(20px,5vw,64px)">
         <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--ink-200);padding-bottom:12px;margin-bottom:28px">
           <h2 style="display:flex;align-items:center;gap:14px;margin:0;font-family:var(--font-display);font-weight:850;font-size:clamp(28px,4vw,40px);line-height:1;letter-spacing:-.02em;text-transform:uppercase"><span style="width:10px;height:10px;border-radius:50%;background:var(--green);flex-shrink:0"></span>Reports &amp; guidebooks</h2>
-          <a href="#/publications/reports" style="font:var(--weight-bold) 14px/1 var(--font-ui);text-transform:uppercase;letter-spacing:.04em">See all reports &amp; guidebooks →</a>
+          <a class="tap" href="#/publications/reports" style="font:var(--weight-bold) 14px/1 var(--font-ui);text-transform:uppercase;letter-spacing:.04em">See all reports &amp; guidebooks →</a>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px">
           <sc-for list="{{ homeReports }}" as="c" hint-placeholder-count="3">
@@ -183,7 +186,7 @@
       <section style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,88px) clamp(20px,5vw,64px) clamp(56px,7vw,88px)">
         <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--ink-200);padding-bottom:12px;margin-bottom:28px">
           <h2 style="display:flex;align-items:center;gap:14px;margin:0;font-family:var(--font-display);font-weight:850;font-size:clamp(28px,4vw,40px);line-height:1;letter-spacing:-.02em;text-transform:uppercase"><span style="width:10px;height:10px;border-radius:50%;background:var(--green);flex-shrink:0"></span>Interviews and essays</h2>
-          <a href="#/essays" style="font:var(--weight-bold) 14px/1 var(--font-ui);text-transform:uppercase;letter-spacing:.04em">See all →</a>
+          <a class="tap" href="#/essays" style="font:var(--weight-bold) 14px/1 var(--font-ui);text-transform:uppercase;letter-spacing:.04em">See all →</a>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px">
           <sc-for list="{{ homeEssays }}" as="c" hint-placeholder-count="3">
@@ -630,32 +633,32 @@
           <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--ink-400)">Who we are</span>
           <span style="font:var(--weight-regular) 15px/1.5 var(--font-serif);color:var(--ink-200)">Shared Futures with Action Research — an action-research collective working with communities across Kolkata.</span>
           <span style="font:var(--type-mono);font-size:13px;color:var(--ink-300)">Address to be added, Kolkata</span>
-          <a href="mailto:hello@safar.org" style="font:var(--type-mono);font-size:13px;color:var(--paper)">Contact email to be added</a>
+          <a class="tap" href="mailto:hello@safar.org" style="font:var(--type-mono);font-size:13px;color:var(--paper)">Contact email to be added</a>
         </div>
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--ink-400)">Quick links</span>
+        <div class="tap-list" style="display:flex;flex-direction:column;gap:2px">
+          <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--ink-400);margin-bottom:8px">Quick links</span>
           <sc-for list="{{ nav }}" as="n" hint-placeholder-count="7">
-            <a href="{{ n.href }}" style="font:var(--type-small);color:var(--paper);text-decoration:none" style-hover="color:var(--red)">{{ n.label }}</a>
+            <a class="tap" href="{{ n.href }}" style="font:var(--type-small);color:var(--paper);text-decoration:none" style-hover="color:var(--red)">{{ n.label }}</a>
           </sc-for>
         </div>
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--ink-400)">Follow SAFAR</span>
+        <div class="tap-list" style="display:flex;flex-direction:column;gap:2px">
+          <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--ink-400);margin-bottom:8px">Follow SAFAR</span>
           <sc-for list="{{ socials }}" as="s" hint-placeholder-count="3">
-            <a href="{{ s.href }}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;font:var(--type-small);color:var(--paper);text-decoration:none" style-hover="color:var(--red)"><sc-if value="{{ s.ig }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"></rect><circle cx="12" cy="12" r="4.3"></circle><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"></circle></svg></sc-if><sc-if value="{{ s.yt }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path fill-rule="evenodd" d="M5.5 4.5h13a4.5 4.5 0 0 1 4.5 4.5v6a4.5 4.5 0 0 1-4.5 4.5h-13A4.5 4.5 0 0 1 1 15V9a4.5 4.5 0 0 1 4.5-4.5zM9.75 8.5v7l6-3.5z"></path></svg></sc-if><sc-if value="{{ s.li }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path fill-rule="evenodd" d="M4.5 2h15A2.5 2.5 0 0 1 22 4.5v15a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 19.5v-15A2.5 2.5 0 0 1 4.5 2zM7 5.3a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zM5.7 10v8.3h2.6V10zm4.4 0v8.3h2.6v-4.4c0-1.2.5-2 1.5-2s1.4.7 1.4 2v4.4h2.6v-4.9c0-2.4-1-3.6-3-3.6-1.2 0-2.1.6-2.5 1.3V10z"></path></svg></sc-if>{{ s.label }}</a>
+            <a class="tap" href="{{ s.href }}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;font:var(--type-small);color:var(--paper);text-decoration:none" style-hover="color:var(--red)"><sc-if value="{{ s.ig }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"></rect><circle cx="12" cy="12" r="4.3"></circle><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"></circle></svg></sc-if><sc-if value="{{ s.yt }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path fill-rule="evenodd" d="M5.5 4.5h13a4.5 4.5 0 0 1 4.5 4.5v6a4.5 4.5 0 0 1-4.5 4.5h-13A4.5 4.5 0 0 1 1 15V9a4.5 4.5 0 0 1 4.5-4.5zM9.75 8.5v7l6-3.5z"></path></svg></sc-if><sc-if value="{{ s.li }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path fill-rule="evenodd" d="M4.5 2h15A2.5 2.5 0 0 1 22 4.5v15a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 19.5v-15A2.5 2.5 0 0 1 4.5 2zM7 5.3a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zM5.7 10v8.3h2.6V10zm4.4 0v8.3h2.6v-4.4c0-1.2.5-2 1.5-2s1.4.7 1.4 2v4.4h2.6v-4.9c0-2.4-1-3.6-3-3.6-1.2 0-2.1.6-2.5 1.3V10z"></path></svg></sc-if>{{ s.label }}</a>
           </sc-for>
         </div>
         <div style="display:flex;flex-direction:column;gap:10px">
           <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--ink-400)">Browse by tag</span>
-          <div style="display:flex;flex-wrap:wrap;gap:6px 14px">
+          <div class="tap-tags" style="display:flex;flex-wrap:wrap;gap:0 14px">
             <sc-for list="{{ tagLinks }}" as="t" hint-placeholder-count="9">
-              <a href="{{ t.href }}" style="font:var(--type-mono);font-size:13px;color:var(--paper);text-decoration:none" style-hover="color:var(--red)">#{{ t.label }}</a>
+              <a class="tap" href="{{ t.href }}" style="font:var(--type-mono);font-size:13px;color:var(--paper);text-decoration:none" style-hover="color:var(--red)">#{{ t.label }}</a>
             </sc-for>
           </div>
         </div>
       </div>
       <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--ink-700);padding-top:20px;font:var(--type-small);color:var(--ink-400)">
         <span>© 2026 SAFAR — Shared Futures with Action Research, Kolkata</span>
-        <button onClick="{{ toTop }}" style="background:none;border:0;padding:0;color:var(--paper);font:var(--weight-bold) 13px/1 var(--font-ui);letter-spacing:.04em;text-transform:uppercase;cursor:pointer;text-decoration:underline;text-underline-offset:4px">Go to top ↑</button>
+        <button class="tap" onClick="{{ toTop }}" style="background:none;border:0;padding:4px 0;color:var(--paper);font:var(--weight-bold) 13px/1 var(--font-ui);letter-spacing:.04em;text-transform:uppercase;cursor:pointer;text-decoration:underline;text-underline-offset:4px">Go to top ↑</button>
       </div>
     </div>
   </footer>
