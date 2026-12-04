@@ -1,0 +1,27 @@
+:root{
+--font-display:'Archivo',ui-sans-serif,system-ui,sans-serif;
+--font-ui:'Archivo',ui-sans-serif,system-ui,sans-serif;
+--font-serif:'Source Serif 4',Georgia,serif;
+--font-mono:'IBM Plex Mono',ui-monospace,monospace;
+--weight-regular:400;--weight-medium:500;--weight-semibold:600;--weight-bold:700;--weight-black:850;
+--width-condensed:80%;--width-normal:100%;--width-expanded:112%;
+/* Scale (px) */
+--fs-12:12px;--fs-14:14px;--fs-16:16px;--fs-18:18px;--fs-20:20px;--fs-24:24px;--fs-32:32px;--fs-40:40px;--fs-56:56px;--fs-72:72px;--fs-96:96px;--fs-128:128px;
+--lh-tight:0.92; /* @kind font */
+--lh-snug:1.1; /* @kind font */
+--lh-ui:1.35; /* @kind font */
+--lh-body:1.55; /* @kind font */
+
+--tracking-display:-0.02em;--tracking-kicker:0.08em;--tracking-body:0;
+/* Semantic roles */
+--type-display:var(--weight-black) var(--fs-96)/var(--lh-tight) var(--font-display);
+--type-h1:var(--weight-black) var(--fs-56)/var(--lh-tight) var(--font-display);
+--type-h2:var(--weight-bold) var(--fs-40)/var(--lh-snug) var(--font-display);
+--type-h3:var(--weight-bold) var(--fs-24)/var(--lh-snug) var(--font-display);
+--type-lede:var(--weight-regular) var(--fs-24)/1.4 var(--font-serif);
+--type-body:var(--weight-regular) var(--fs-18)/var(--lh-body) var(--font-serif);
+--type-ui:var(--weight-medium) var(--fs-16)/var(--lh-ui) var(--font-ui);
+--type-small:var(--weight-regular) var(--fs-14)/var(--lh-ui) var(--font-ui);
+--type-kicker:var(--weight-bold) var(--fs-12)/1 var(--font-ui);
+--type-mono:var(--weight-regular) var(--fs-14)/1.5 var(--font-mono);
+}

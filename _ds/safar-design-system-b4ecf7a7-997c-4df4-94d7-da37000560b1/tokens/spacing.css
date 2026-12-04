@@ -1,0 +1,15 @@
+:root{
+--space-0:0;--space-1:2px;--space-2:4px;--space-3:8px;--space-4:12px;--space-5:16px;--space-6:24px;--space-7:32px;--space-8:48px;--space-9:64px;--space-10:96px;--space-11:128px;
+--gutter:24px;--page-margin:clamp(20px,5vw,64px);--measure:68ch;--container:1280px;
+--radius-0:0;--radius-1:2px;--radius-full:999px;
+--border-1:1px solid var(--border-strong);--border-2:2px solid var(--border-strong);--border-hair:1px solid var(--border-default);
+--shadow-none:none;--shadow-hard-sm:3px 3px 0 var(--ink);--shadow-hard:6px 6px 0 var(--ink);
+--focus-outline:2px solid var(--focus-ring);--focus-offset:2px;
+--ease-out:cubic-bezier(.2,0,0,1); /* @kind other */
+--ease-in-out:cubic-bezier(.6,0,.2,1); /* @kind other */
+--dur-fast:120ms; /* @kind other */
+--dur-base:200ms; /* @kind other */
+--dur-slow:360ms; /* @kind other */
+
+--control-h-sm:32px;--control-h-md:44px;--control-h-lg:56px;
+}

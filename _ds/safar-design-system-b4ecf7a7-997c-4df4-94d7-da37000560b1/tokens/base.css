@@ -1,0 +1,6 @@
+html{background:var(--bg-page);color:var(--fg-1)}
+body{margin:0;font:var(--type-body);-webkit-font-smoothing:antialiased}
+a{color:var(--text-link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--text-link-hover);text-decoration-thickness:2px}
+::selection{background:var(--red);color:var(--white)}
+:focus-visible{outline:var(--focus-outline);outline-offset:var(--focus-offset)}

@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/safar-design-system-b4ecf7a7-997c-4df4-94d7-da37000560b1/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/safar-design-system-b4ecf7a7-997c-4df4-94d7-da37000560b1/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/safar-design-system-b4ecf7a7-997c-4df4-94d7-da37000560b1/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/safar-design-system-b4ecf7a7-997c-4df4-94d7-da37000560b1/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/safar-design-system-b4ecf7a7-997c-4df4-94d7-da37000560b1/tokens/base.css">
+  <link rel="stylesheet" href="_ds/safar-design-system-b4ecf7a7-997c-4df4-94d7-da37000560b1/styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@700;900&amp;display=swap">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="_ds/safar-design-system-b4ecf7a7-997c-4df4-94d7-da37000560b1/_ds_bundle.js"></script>
+  <style>
+    html,body{margin:0;background:var(--paper);color:var(--ink)}
+    a{color:var(--ink);text-underline-offset:4px}
+    a:hover{color:var(--red)}
+  </style>
+</helmet>
+
+<div style="min-height:100vh;display:flex;flex-direction:column;background:var(--paper);font-family:var(--font-ui)">
+
+  <sc-if value="{{ showDraftBar }}" hint-placeholder-val="{{ true }}">
+  <div style="background:var(--red);color:var(--white);font:var(--weight-bold) 13px/1.3 var(--font-ui);letter-spacing:.04em;text-transform:uppercase;padding:8px clamp(20px,5vw,64px);text-align:center">Draft site · all projects, publications, events and essays are sample content</div>
+  </sc-if>
+
+  <header style="position:sticky;top:0;z-index:50;background:var(--ink);color:var(--paper)">
+    <div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,64px);height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+      <a href="#/" style="display:flex;align-items:center"><img src="assets/logo-white.png" alt="SAFAR" style="height:26px;display:block"></a>
+      <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+        <nav style="display:flex;align-items:stretch;gap:22px;height:72px">
+          <sc-for list="{{ nav }}" as="n" hint-placeholder-count="7">
+            <div onMouseEnter="{{ n.enter }}" onMouseLeave="{{ n.leave }}" style="position:relative;display:flex;align-items:center">
+              <a href="{{ n.href }}" style="display:flex;align-items:center;gap:4px;height:100%;color:var(--paper);text-decoration:none;font:var(--weight-bold) 13px/1 var(--font-ui);letter-spacing:.04em;text-transform:uppercase;border-bottom:2px solid {{ n.bar }};border-top:2px solid transparent;box-sizing:border-box" style-hover="color:var(--red)">{{ n.label }}<span style="font-size:10px">{{ n.caret }}</span></a>
+              <sc-if value="{{ n.open }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;top:72px;left:-16px;min-width:220px;background:var(--ink);border:1px solid var(--ink-700);display:flex;flex-direction:column;padding:8px 0">
+                  <sc-for list="{{ pubMenu }}" as="m" hint-placeholder-count="7">
+                    <a href="{{ m.href }}" style="padding:10px 16px;color:var(--paper);text-decoration:none;font:var(--weight-medium) 15px/1.2 var(--font-ui)" style-hover="background:var(--red);color:var(--white)">{{ m.label }}</a>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </nav>
+      </sc-if>
+      <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ toggleMenu }}" style="display:flex;align-items:center;gap:8px;background:transparent;color:var(--paper);border:1px solid var(--paper);height:40px;padding:0 14px;font:var(--weight-bold) 13px/1 var(--font-ui);letter-spacing:.08em;text-transform:uppercase;cursor:pointer">{{ menuLabel }}</button>
+      </sc-if>
+    </div>
+    <sc-if value="{{ mobileOpen }}" hint-placeholder-val="{{ false }}">
+      <nav style="border-top:1px solid var(--ink-700);padding:8px clamp(20px,5vw,64px) 20px;display:flex;flex-direction:column">
+        <sc-for list="{{ mobileNav }}" as="n" hint-placeholder-count="13">
+          <a href="{{ n.href }}" style="padding:12px 0 12px {{ n.indent }};color:var(--paper);text-decoration:none;border-bottom:1px solid var(--ink-800);font:var(--weight-bold) {{ n.size }}/1.2 var(--font-ui);text-transform:uppercase;letter-spacing:.04em">{{ n.label }}</a>
+        </sc-for>
+      </nav>
+    </sc-if>
+  </header>
+
+  <main style="flex:1">
+
+    <!-- HOME -->
+    <sc-if value="{{ is.home }}" hint-placeholder-val="{{ true }}">
+      <section style="background:var(--ink);color:var(--paper)">
+        <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,112px) clamp(20px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px;align-items:end">
+          <div style="display:flex;flex-direction:column;gap:28px">
+            
+            <div style="font-weight:850;font-size:clamp(28px,3.6vw,44px);line-height:.95;letter-spacing:-.02em;text-transform:uppercase">Shared Futures with Action Research</div><div style="display:flex;align-items:baseline;gap:20px;flex-wrap:wrap">
+              
+              
+            </div>
+            
+          </div>
+          <div style="display:flex;flex-direction:column;gap:28px;border-left:1px solid var(--ink-700);padding-left:28px">
+            
+            <p style="margin:0;font:var(--type-lede);color:var(--paper);max-width:46ch;text-wrap:pretty">We are an action-research collective in Kolkata. We do research with the people closest to a problem — residents, workers, artisans — and take what we learn back into the neighbourhoods, unions and offices where decisions are made.</p><div style="display:flex;gap:12px;flex-wrap:wrap">
+              <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Button" variant="accent" size="lg" href="#/about" hint-size="180px,56px">About SAFAR</x-import>
+              <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Button" variant="inverse" size="lg" href="#/research" icon-right="arrow-right" hint-size="220px,56px">See our research</x-import>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,88px) clamp(20px,5vw,64px) 0">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--ink-200);padding-bottom:12px;margin-bottom:28px">
+          <h2 style="display:flex;align-items:center;gap:14px;margin:0;font-family:var(--font-display);font-weight:850;font-size:clamp(28px,4vw,40px);line-height:1;letter-spacing:-.02em;text-transform:uppercase"><span style="width:10px;height:10px;border-radius:50%;background:var(--red);flex-shrink:0"></span>Watch</h2>
+          <a href="https://www.youtube.com/@SafarResearch/videos" target="_blank" rel="noopener" style="font:var(--weight-bold) 14px/1 var(--font-ui);text-transform:uppercase;letter-spacing:.04em">All videos on YouTube ↗</a>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+          <div style="flex:2 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px">
+            <div style="position:relative;aspect-ratio:16/9;background:var(--ink);overflow:hidden">
+              <sc-if value="{{ video.playing }}" hint-placeholder-val="{{ false }}">
+                <iframe src="{{ video.embed }}" title="{{ video.title }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+              </sc-if>
+              <sc-if value="{{ video.idle }}" hint-placeholder-val="{{ true }}">
+                <button onClick="{{ playVideo }}" aria-label="Play {{ video.title }}" style="position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;cursor:pointer;background:var(--ink) url('{{ video.poster }}') center/cover no-repeat" style-hover="opacity:.92">
+                  <span style="position:absolute;left:24px;bottom:24px;display:flex;align-items:center;gap:12px;background:var(--red);color:var(--white);padding:14px 20px 14px 16px;font:var(--weight-bold) 14px/1 var(--font-ui);letter-spacing:.04em;text-transform:uppercase"><span aria-hidden="true" style="width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:13px solid var(--white)"></span>Play · {{ video.len }}</span>
+                </button>
+              </sc-if>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--red)">Video · {{ video.len }}</span>
+              <span style="font:var(--type-h3);text-wrap:balance">{{ video.title }}</span>
+              <span style="font:var(--weight-regular) 16px/1.5 var(--font-serif);color:var(--fg-2);max-width:62ch">{{ video.text }}</span>
+              <a href="{{ video.watch }}" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:4px;font:var(--weight-bold) 13px/1 var(--font-ui);text-transform:uppercase;letter-spacing:.04em">Watch on YouTube ↗</a>
+            </div>
+          </div>
+          <div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column">
+            <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;padding-bottom:10px;border-bottom:1px solid var(--ink-200)">More videos</span>
+            <sc-for list="{{ videoList }}" as="v" hint-placeholder-count="3">
+              <button onClick="{{ v.pick }}" aria-label="Show {{ v.title }}" style="display:flex;gap:16px;align-items:flex-start;width:100%;padding:16px 0;border:0;border-bottom:1px solid var(--ink-200);background:none;cursor:pointer;text-align:left;color:var(--ink)" style-hover="color:var(--red)">
+                <span style="position:relative;flex:0 0 132px;aspect-ratio:16/9;background:var(--paper-3) url('{{ v.thumb }}') center/cover no-repeat"><span style="position:absolute;right:6px;bottom:6px;background:var(--ink);color:var(--white);padding:3px 6px;font:var(--type-mono);font-size:11px;line-height:1">{{ v.len }}</span></span>
+                <span style="display:flex;flex-direction:column;gap:6px;min-width:0">
+                  <span style="font:var(--weight-bold) 16px/1.25 var(--font-ui);text-wrap:pretty">{{ v.title }}</span>
+                  <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:{{ v.stateColor }}">{{ v.state }}</span>
+                </span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <section style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,88px) clamp(20px,5vw,64px) 0">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--ink-200);padding-bottom:12px;margin-bottom:28px">
+          <h2 style="display:flex;align-items:center;gap:14px;margin:0;font-family:var(--font-display);font-weight:850;font-size:clamp(28px,4vw,40px);line-height:1;letter-spacing:-.02em;text-transform:uppercase"><span style="width:10px;height:10px;border-radius:50%;background:var(--green);flex-shrink:0"></span>From the field</h2>
+          <span style="font:var(--type-mono);font-size:13px;color:var(--fg-3)">Stills from our films</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:24px">
+          <sc-for list="{{ fieldPhotos }}" as="f" hint-placeholder-count="6">
+            <figure style="margin:0;display:flex;flex-direction:column;gap:10px">
+              <div role="img" aria-label="{{ f.alt }}" style="aspect-ratio:4/3;background:var(--paper-3) url('{{ f.src }}') center/cover no-repeat"></div>
+              <figcaption style="font:var(--type-mono);font-size:12px;color:var(--fg-3)">{{ f.caption }}</figcaption>
+            </figure>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,88px) clamp(20px,5vw,64px) 0">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--ink-200);padding-bottom:12px;margin-bottom:28px">
+          <h2 style="display:flex;align-items:center;gap:14px;margin:0;font-family:var(--font-display);font-weight:850;font-size:clamp(28px,4vw,40px);line-height:1;letter-spacing:-.02em;text-transform:uppercase"><span style="width:10px;height:10px;border-radius:50%;background:var(--green);flex-shrink:0"></span>Current research</h2>
+          <a href="#/research" style="font:var(--weight-bold) 14px/1 var(--font-ui);text-transform:uppercase;letter-spacing:.04em">See all research projects →</a>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px">
+          <sc-for list="{{ homeProjects }}" as="c" hint-placeholder-count="3">
+            <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Card" variant="flat" href="{{ c.href }}" kicker="{{ c.kicker }}" title="{{ c.title }}" excerpt="{{ c.excerpt }}" meta="{{ c.meta }}" pillar="{{ c.pillar }}" hint-size="100%,260px"></x-import>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,88px) clamp(20px,5vw,64px)">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--ink-200);padding-bottom:12px;margin-bottom:28px">
+          <h2 style="display:flex;align-items:center;gap:14px;margin:0;font-family:var(--font-display);font-weight:850;font-size:clamp(28px,4vw,40px);line-height:1;letter-spacing:-.02em;text-transform:uppercase"><span style="width:10px;height:10px;border-radius:50%;background:var(--green);flex-shrink:0"></span>Reports &amp; guidebooks</h2>
+          <a href="#/publications/reports" style="font:var(--weight-bold) 14px/1 var(--font-ui);text-transform:uppercase;letter-spacing:.04em">See all reports &amp; guidebooks →</a>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px">
+          <sc-for list="{{ homeReports }}" as="c" hint-placeholder-count="3">
+            <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Card" variant="flat" href="{{ c.href }}" kicker="{{ c.kicker }}" title="{{ c.title }}" excerpt="{{ c.excerpt }}" meta="{{ c.meta }}" pillar="{{ c.pillar }}" hint-size="100%,260px"></x-import>
+          </sc-for>
+        </div>
+      </section>
+
+      <section style="background:var(--ink);color:var(--white)">
+        <div style="max-width:1280px;margin:0 auto;padding:48px clamp(20px,5vw,64px);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
+          <div style="font-weight:850;font-size:clamp(28px,4vw,44px);line-height:.95;letter-spacing:-.02em;text-transform:uppercase">Follow us on social media</div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <sc-for list="{{ socials }}" as="s" hint-placeholder-count="3">
+              <a href="{{ s.href }}" target="_blank" rel="noopener" style="display:flex;align-items:center;height:48px;padding:0 20px;border:1px solid var(--white);color:var(--white);text-decoration:none;font:var(--weight-bold) 14px/1 var(--font-ui);letter-spacing:.04em;text-transform:uppercase" style-hover="background:var(--red);border-color:var(--red);color:var(--white)">{{ s.label }}</a>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <section style="max-width:1280px;margin:0 auto;padding:clamp(56px,7vw,88px) clamp(20px,5vw,64px) clamp(56px,7vw,88px)">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--ink-200);padding-bottom:12px;margin-bottom:28px">
+          <h2 style="display:flex;align-items:center;gap:14px;margin:0;font-family:var(--font-display);font-weight:850;font-size:clamp(28px,4vw,40px);line-height:1;letter-spacing:-.02em;text-transform:uppercase"><span style="width:10px;height:10px;border-radius:50%;background:var(--green);flex-shrink:0"></span>Interviews and essays</h2>
+          <a href="#/essays" style="font:var(--weight-bold) 14px/1 var(--font-ui);text-transform:uppercase;letter-spacing:.04em">See all →</a>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px">
+          <sc-for list="{{ homeEssays }}" as="c" hint-placeholder-count="3">
+            <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Card" variant="flat" href="{{ c.href }}" kicker="{{ c.kicker }}" title="{{ c.title }}" excerpt="{{ c.excerpt }}" meta="{{ c.meta }}" hint-size="100%,240px"></x-import>
+          </sc-for>
+        </div>
+      </section>
+
+    </sc-if>
+
+    <!-- PAGE HEADER (all inner pages) -->
+    <sc-if value="{{ hasPageHead }}" hint-placeholder-val="{{ false }}">
+      <section style="border-bottom:1px solid var(--ink-200)">
+        <div style="max-width:1280px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,5vw,64px) 40px;display:flex;flex-direction:column;gap:20px">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;font:var(--type-mono);font-size:13px;color:var(--fg-3)">
+            <sc-for list="{{ head.crumbs }}" as="b" hint-placeholder-count="2">
+              <span style="display:flex;gap:8px"><a href="{{ b.href }}" style="color:var(--fg-3)">{{ b.label }}</a><span>/</span></span>
+            </sc-for>
+          </div>
+          <h1 style="margin:0;font-family:var(--font-display);font-weight:850;font-size:{{ titleSize }};line-height:.92;letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance">{{ head.title }}</h1>
+          <p style="margin:0;font:var(--type-lede);color:var(--fg-2);max-width:52ch;text-wrap:pretty">{{ head.summary }}</p>
+        </div>
+      </section>
+    </sc-if>
+
+    <!-- ABOUT -->
+    <sc-if value="{{ is.about }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:1280px;margin:0 auto;padding:56px clamp(20px,5vw,64px) 96px;display:flex;flex-wrap:wrap;gap:64px;align-items:flex-start">
+        <div style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:72px">
+          <section style="display:flex;flex-direction:column;gap:20px">
+            <h2 style="display:flex;align-items:center;gap:14px;margin:0;padding-bottom:12px;border-bottom:1px solid var(--ink-200);font-family:var(--font-display);font-weight:850;font-size:clamp(28px,4vw,40px);line-height:1;letter-spacing:-.02em;text-transform:uppercase"><span style="width:10px;height:10px;border-radius:50%;background:var(--green);flex-shrink:0"></span>Who we are</h2>
+            <p style="margin:0;font:var(--type-body);max-width:68ch;text-wrap:pretty">SAFAR is an action-research collective based in Kolkata. We work alongside residents, informal workers, artisans and young people to study the problems that shape their lives — water, heat, work, land — and to act on what we find.</p>
+            <p style="margin:0;font:var(--type-body);max-width:68ch;text-wrap:pretty">Our co-researchers design questions, gather evidence and decide how it is used. The outputs are reports and articles, but also comics, data tools, films, public readings and demands taken to ward offices, unions and courts.</p>
+          </section>
+          <section style="display:flex;flex-direction:column;gap:20px">
+            <h2 style="display:flex;align-items:center;gap:14px;margin:0;padding-bottom:12px;border-bottom:1px solid var(--ink-200);font-family:var(--font-display);font-weight:850;font-size:clamp(28px,4vw,40px);line-height:1;letter-spacing:-.02em;text-transform:uppercase"><span style="width:10px;height:10px;border-radius:50%;background:var(--green);flex-shrink:0"></span>Why “SAFAR”</h2>
+            <p style="margin:0;font:var(--type-body);max-width:68ch;text-wrap:pretty"><em>Safar</em> (সফর) means a journey. Research, for us, is a journey taken together: it starts in a neighbourhood, travels through evidence and argument, and returns home changed. “Shared futures” names where it is going — a city whose future is decided with the people who build and sustain it.</p>
+            <blockquote style="margin:8px 0 0;padding:8px 0 8px 28px;border-left:2px solid var(--green);font-family:var(--font-display);font-weight:850;font-size:clamp(26px,3.4vw,40px);line-height:1;letter-spacing:-.02em;text-transform:uppercase;max-width:22ch">Research with workers, not about them.</blockquote>
+          </section>
+          <section style="display:flex;flex-direction:column;gap:28px">
+            <h2 style="display:flex;align-items:center;gap:14px;margin:0;padding-bottom:12px;border-bottom:1px solid var(--ink-200);font-family:var(--font-display);font-weight:850;font-size:clamp(28px,4vw,40px);line-height:1;letter-spacing:-.02em;text-transform:uppercase"><span style="width:10px;height:10px;border-radius:50%;background:var(--green);flex-shrink:0"></span>How we work</h2>
+            <div style="overflow-x:auto">
+              <div style="position:relative;min-width:600px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))">
+                <div style="position:absolute;left:10%;right:10%;top:5px;height:1px;background:var(--ink-200)"></div>
+                <sc-for list="{{ cycle }}" as="s" hint-placeholder-count="5">
+                  <div style="position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:0 8px">
+                    <span style="width:12px;height:12px;border-radius:50%;background:var(--green)"></span>
+                    <span style="font:var(--type-mono);font-size:12px;color:var(--fg-3);margin-top:6px">{{ s.no }}</span>
+                    <span style="font:var(--weight-bold) 20px/1.1 var(--font-ui);text-transform:uppercase">{{ s.label }}</span>
+                    <span style="font:var(--type-small);color:var(--fg-2);text-wrap:pretty">{{ s.text }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="font:var(--type-mono);font-size:13px;color:var(--green)">↺ Act returns to Listen — each cycle starts the next.</div>
+          </section>
+          <section style="display:flex;flex-direction:column;gap:20px">
+            <h2 style="display:flex;align-items:center;gap:14px;margin:0;padding-bottom:12px;border-bottom:1px solid var(--ink-200);font-family:var(--font-display);font-weight:850;font-size:clamp(28px,4vw,40px);line-height:1;letter-spacing:-.02em;text-transform:uppercase"><span style="width:10px;height:10px;border-radius:50%;background:var(--green);flex-shrink:0"></span>Our principles</h2>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px">
+              <sc-for list="{{ principles }}" as="p" hint-placeholder-count="4">
+                <div style="border-top:1px solid var(--ink-200);padding:20px 0 0;display:flex;flex-direction:column;gap:10px">
+                  <span style="font:var(--type-mono);font-size:12px;color:var(--red)">{{ p.no }}</span>
+                  <span style="font:var(--type-h3)">{{ p.title }}</span>
+                  <span style="font:var(--weight-regular) 16px/1.5 var(--font-serif);color:var(--fg-2)">{{ p.text }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+        </div>
+        <aside style="flex:1 1 280px;max-width:100%;display:flex;flex-direction:column;gap:40px;position:sticky;top:96px">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;padding-bottom:10px;border-bottom:1px solid var(--ink-200)">Where we work</div>
+            <sc-for list="{{ neighbourhoods }}" as="n" hint-placeholder-count="6">
+              <a href="{{ n.href }}" style="display:flex;align-items:center;gap:10px;font:var(--type-ui);text-decoration:none"><span style="width:12px;height:12px;border-radius:50%;border:3px solid var(--green);box-sizing:border-box"></span>{{ n.place }}</a>
+            </sc-for>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;padding-bottom:10px;border-bottom:1px solid var(--ink-200)">Themes</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{ tagLinks }}" as="t" hint-placeholder-count="9">
+                <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Tag" on-click="{{ t.go }}" hint-size="auto,32px">{{ t.label }}</x-import>
+              </sc-for>
+            </div>
+          </div>
+          <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Button" variant="primary" size="lg" href="#/community" full-width="{{ true }}" hint-size="100%,56px">Work with us</x-import>
+        </aside>
+      </div>
+    </sc-if>
+
+    <!-- PEOPLE -->
+    <sc-if value="{{ is.people }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:1280px;margin:0 auto;padding:56px clamp(20px,5vw,64px) 96px;display:flex;flex-direction:column;gap:72px">
+        <section style="display:flex;flex-direction:column;gap:28px">
+          <h2 style="display:flex;align-items:center;gap:14px;margin:0;padding-bottom:12px;border-bottom:1px solid var(--ink-200);font-family:var(--font-display);font-weight:850;font-size:clamp(28px,4vw,40px);line-height:1;letter-spacing:-.02em;text-transform:uppercase"><span style="width:10px;height:10px;border-radius:50%;background:var(--green);flex-shrink:0"></span>Coordinating team</h2>
+          <div style="position:relative;width:min(100%,760px);aspect-ratio:1/1;margin:24px auto">
+            <div style="position:absolute;inset:12%;border-radius:50%;border:1px solid var(--ink-200);box-sizing:border-box"></div>
+            <div style="position:absolute;inset:0;transform:rotate({{ rot }});transition:transform 160ms cubic-bezier(.2,0,0,1)">
+              <sc-for list="{{ circle }}" as="c" hint-placeholder-count="7">
+                <div onClick="{{ c.open }}" role="button" style-hover="color:var(--red)" style="cursor:pointer;position:absolute;left:{{ c.x }};top:{{ c.y }};transform:translate(-50%,-50%) rotate({{ unrot }});transition:transform 160ms cubic-bezier(.2,0,0,1);display:flex;flex-direction:column;align-items:center;gap:8px;width:clamp(120px,22vw,190px)">
+                  <div style="width:clamp(72px,13vw,128px);aspect-ratio:1/1;border-radius:50%;background:var(--paper-3) {{ c.photo }} {{ c.pos }} no-repeat;box-sizing:border-box"></div>
+                  <span style="background:var(--paper);padding:2px 6px;font:var(--weight-bold) clamp(13px,1.6vw,17px)/1.15 var(--font-ui);text-align:center;text-wrap:balance">{{ c.name }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </section>
+        <section style="display:flex;flex-direction:column;gap:28px">
+          <h2 style="display:flex;align-items:center;gap:14px;margin:0;padding-bottom:12px;border-bottom:1px solid var(--ink-200);font-family:var(--font-display);font-weight:850;font-size:clamp(28px,4vw,40px);line-height:1;letter-spacing:-.02em;text-transform:uppercase"><span style="width:10px;height:10px;border-radius:50%;background:var(--green);flex-shrink:0"></span>Researchers &amp; fellows</h2>
+          <div style="display:flex;flex-direction:column">
+            <sc-for list="{{ fellows }}" as="f" hint-placeholder-count="4">
+              <div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid var(--ink-200)">
+                <div onClick="{{ f.open }}" role="button" style="cursor:pointer;display:flex;gap:20px;align-items:flex-start;flex:1 1 320px;min-width:0" style-hover="color:var(--red)">
+                  <div style="width:64px;height:64px;border-radius:50%;background:var(--paper-3) {{ f.photo }} center 25%/cover no-repeat;flex-shrink:0"></div>
+                  <div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+                    <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--red)">{{ f.role }}</span>
+                    <span style="font:var(--weight-bold) 20px/1.2 var(--font-ui)">{{ f.name }}</span>
+                    <span style="font:var(--weight-regular) 16px/1.5 var(--font-serif);color:var(--fg-2);max-width:60ch;text-wrap:pretty">{{ f.text }}</span>
+                  </div>
+                </div>
+                <div style="flex:0 1 300px;display:flex;flex-direction:column;gap:8px;padding-left:84px;box-sizing:border-box;min-width:0">
+                  <sc-for list="{{ f.projects }}" as="p" hint-placeholder-count="2">
+                    <a href="{{ p.href }}" style="display:flex;align-items:center;gap:8px;font:var(--type-small);color:var(--ink);text-decoration:none" style-hover="color:var(--red)"><span style="width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0"></span>{{ p.title }}</a>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+        <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Dialog" open="{{ bio.open }}" kicker="{{ bio.kicker }}" title="{{ bio.name }}" on-close="{{ closeBio }}" hint-size="0px,0px">
+          <div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap">
+            <div style="width:min(100%,200px);aspect-ratio:1/1;border-radius:50%;background:var(--paper-3) {{ bio.photo }} {{ bio.pos }} no-repeat;box-sizing:border-box;flex-shrink:0"></div>
+            <div style="flex:1 1 260px;display:flex;flex-direction:column;gap:16px">
+              <p style="margin:0;text-wrap:pretty">{{ bio.text }}</p>
+              <sc-if value="{{ bio.hasSite }}" hint-placeholder-val="{{ false }}">
+                <a href="{{ bio.site }}" target="_blank" rel="noopener" style="align-self:flex-start;font:var(--weight-bold) 14px/1 var(--font-ui);text-transform:uppercase;letter-spacing:.04em">Visit website ↗</a>
+              </sc-if>
+            </div>
+          </div>
+        </x-import>
+        <sc-for list="{{ people }}" as="g" hint-placeholder-count="3">
+          <section style="display:flex;flex-direction:column;gap:28px">
+            <h2 style="display:flex;align-items:center;gap:14px;margin:0;padding-bottom:12px;border-bottom:1px solid var(--ink-200);font-family:var(--font-display);font-weight:850;font-size:clamp(28px,4vw,40px);line-height:1;letter-spacing:-.02em;text-transform:uppercase"><span style="width:10px;height:10px;border-radius:50%;background:var(--green);flex-shrink:0"></span>{{ g.group }}</h2>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:24px">
+              <sc-for list="{{ g.members }}" as="m" hint-placeholder-count="4">
+                <div style="display:flex;flex-direction:column;gap:10px">
+                  <div style="aspect-ratio:4/5;background:var(--paper-3);display:flex;align-items:flex-end;padding:12px;box-sizing:border-box;font:var(--type-mono);font-size:12px;color:var(--fg-3)">Photo</div>
+                  <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--red);margin-top:4px">{{ m.role }}</span>
+                  <span style="font:var(--weight-bold) 20px/1.15 var(--font-ui)">{{ m.name }}</span>
+                  <span style="font:var(--weight-regular) 16px/1.45 var(--font-serif);color:var(--fg-2)">{{ m.text }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- RESEARCH -->
+    <sc-if value="{{ is.research }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:1280px;margin:0 auto;padding:56px clamp(20px,5vw,64px) 96px;display:flex;flex-direction:column;gap:72px">
+        <sc-for list="{{ pods }}" as="pod" hint-placeholder-count="2">
+          <section style="border-top:1px solid var(--ink-200)">
+            
+            <div style="padding:40px 0 0;display:flex;flex-direction:column;gap:48px">
+              <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--ink-200);padding-bottom:28px">
+                <div style="flex:1 1 520px;display:flex;flex-direction:column;gap:16px">
+                  <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--red)">Research pod {{ pod.no }}</span>
+                  <h2 style="margin:0;font-family:var(--font-display);font-weight:850;font-size:clamp(36px,5vw,64px);line-height:.92;letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance">{{ pod.name }}</h2>
+                  <p style="margin:0;font:var(--weight-regular) 20px/1.45 var(--font-serif);color:var(--fg-2);max-width:56ch;text-wrap:pretty">{{ pod.summary }}</p>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px">
+                  <sc-for list="{{ pod.focus }}" as="f" hint-placeholder-count="3">
+                    <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Tag" hint-size="auto,32px">{{ f }}</x-import>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
+                <div style="flex:1 1 260px;display:flex;flex-direction:column;gap:32px">
+                  <sc-for list="{{ pod.teams }}" as="t" hint-placeholder-count="2">
+                    <div style="display:flex;flex-direction:column">
+                      <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;padding-bottom:10px;border-bottom:1px solid var(--ink-200)">{{ t.label }}</span>
+                      <sc-for list="{{ t.people }}" as="m" hint-placeholder-count="2">
+                        <div style="display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--ink-200)">
+                          <div style="width:48px;height:48px;border-radius:50%;background:var(--paper-3) {{ m.photo }} {{ m.pos }};box-sizing:border-box;flex-shrink:0"></div>
+                          <div style="display:flex;flex-direction:column;gap:4px">
+                            <span style="font:var(--weight-bold) 16px/1.2 var(--font-ui)">{{ m.name }}</span>
+                            <span style="font:var(--type-mono);font-size:12px;color:var(--fg-3)">{{ m.role }}</span>
+                          </div>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </sc-for>
+                </div>
+                <div style="flex:2 1 480px;min-width:0;display:flex;flex-direction:column">
+                  <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;padding-bottom:10px;border-bottom:1px solid var(--ink-200)">Projects · {{ pod.count }}</span>
+                  <sc-for list="{{ pod.projects }}" as="r" hint-placeholder-count="3">
+                    <a href="{{ r.href }}" style="display:flex;flex-direction:column;gap:8px;padding:20px 0;border-bottom:1px solid var(--ink-200);text-decoration:none;color:var(--ink)" style-hover="color:var(--red)">
+                      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+                        <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Badge" tone="{{ r.badgeTone }}" dot="{{ true }}" hint-size="80px,22px">{{ r.badge }}</x-import>
+                        <span style="font:var(--type-mono);font-size:12px;color:var(--fg-3)">{{ r.meta }}</span>
+                      </div>
+                      <span style="font:var(--type-h3)">{{ r.title }} →</span>
+                      <span style="font:var(--weight-regular) 16px/1.5 var(--font-serif);color:var(--fg-2);max-width:60ch">{{ r.excerpt }}</span>
+                    </a>
+                  </sc-for>
+                  <sc-if value="{{ pod.empty }}" hint-placeholder-val="{{ false }}">
+                    <div style="padding:20px 0;font:var(--type-mono);color:var(--fg-3)">Projects to be announced.</div>
+                  </sc-if>
+                </div>
+              </div>
+            </div>
+          </section>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- PUBLICATIONS -->
+    <sc-if value="{{ is.publications }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:1280px;margin:0 auto;padding:40px clamp(20px,5vw,64px) 96px;display:flex;flex-direction:column;gap:36px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <sc-for list="{{ pubFilters }}" as="f" hint-placeholder-count="7">
+            <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Tag" on-click="{{ f.go }}" selected="{{ f.selected }}" hint-size="auto,32px">{{ f.label }}</x-import>
+          </sc-for>
+        </div>
+        <div style="font:var(--type-mono);font-size:13px;color:var(--fg-3)">{{ pubCount }}</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px">
+          <sc-for list="{{ pubCards }}" as="c" hint-placeholder-count="6">
+            <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Card" variant="flat" href="{{ c.href }}" kicker="{{ c.kicker }}" title="{{ c.title }}" excerpt="{{ c.excerpt }}" meta="{{ c.meta }}" pillar="{{ c.pillar }}" hint-size="100%,260px"></x-import>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- EVENTS -->
+    <sc-if value="{{ is.events }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:1280px;margin:0 auto;padding:56px clamp(20px,5vw,64px) 96px;display:flex;flex-direction:column;gap:72px">
+        <sc-for list="{{ eventGroups }}" as="g" hint-placeholder-count="2">
+          <section style="display:flex;flex-direction:column">
+            <h2 style="display:flex;align-items:center;gap:14px;margin:0 0 8px;padding-bottom:12px;border-bottom:1px solid var(--ink-200);font-family:var(--font-display);font-weight:850;font-size:clamp(28px,4vw,40px);line-height:1;letter-spacing:-.02em;text-transform:uppercase"><span style="width:10px;height:10px;border-radius:50%;background:var(--green);flex-shrink:0"></span>{{ g.label }}</h2>
+            <sc-for list="{{ g.items }}" as="e" hint-placeholder-count="3">
+              <a href="{{ e.href }}" style="display:flex;gap:28px;align-items:center;flex-wrap:wrap;padding:24px 0;border-bottom:1px solid var(--ink-300);text-decoration:none;color:var(--ink)" style-hover="color:var(--red)">
+                <div style="width:96px;flex-shrink:0;display:flex;flex-direction:column;align-items:flex-start;padding:0;color:var(--ink)">
+                  <span style="font-weight:850;font-size:40px;line-height:1;letter-spacing:-.02em">{{ e.day }}</span>
+                  <span style="font:var(--type-mono);font-size:12px">{{ e.mon }}</span>
+                </div>
+                <div style="flex:1 1 320px;display:flex;flex-direction:column;gap:8px">
+                  <span style="font:var(--type-h3)">{{ e.title }}</span>
+                  <span style="font:var(--type-mono);font-size:13px;color:var(--fg-3)">{{ e.meta }}</span>
+                </div>
+                <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Badge" tone="{{ e.tone }}" dot="{{ true }}" hint-size="140px,22px">{{ e.status }}</x-import>
+              </a>
+            </sc-for>
+            <sc-if value="{{ g.empty }}" hint-placeholder-val="{{ false }}">
+              <p style="margin:0;padding:24px 0;font:var(--type-mono);color:var(--fg-3)">No upcoming events right now. New events are announced here and in the newsletter.</p>
+            </sc-if>
+          </section>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- ESSAYS -->
+    <sc-if value="{{ is.essays }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:1280px;margin:0 auto;padding:56px clamp(20px,5vw,64px) 96px;display:flex;flex-direction:column;gap:24px">
+        <sc-for list="{{ essayRows }}" as="r" hint-placeholder-count="4">
+          <a href="{{ r.href }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px;border-top:1px solid var(--ink-200);padding-top:24px;text-decoration:none;color:var(--ink);transition:color 160ms cubic-bezier(.2,0,0,1)" style-hover="color:var(--red)">
+            <div style="min-height:200px;background:var(--paper-3);display:flex;align-items:flex-end;padding:14px;font:var(--type-mono);font-size:12px;color:var(--fg-3)">Field photo</div>
+            <div style="display:flex;flex-direction:column;gap:12px;padding:24px 24px 24px 0">
+              <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--red)">{{ r.kicker }}</span>
+              <span style="font:var(--type-h3);font-size:28px">{{ r.title }}</span>
+              <span style="font:var(--type-mono);font-size:13px;color:var(--fg-3)">{{ r.meta }}</span>
+              <span style="font:var(--weight-regular) 17px/1.5 var(--font-serif);color:var(--fg-2);max-width:60ch">{{ r.excerpt }}</span>
+              <span style="font:var(--weight-bold) 14px/1 var(--font-ui);text-transform:uppercase;letter-spacing:.04em;text-decoration:underline;text-underline-offset:4px;margin-top:auto">Read more →</span>
+            </div>
+          </a>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <!-- COMMUNITY -->
+    <sc-if value="{{ is.community }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:1280px;margin:0 auto;padding:56px clamp(20px,5vw,64px) 96px;display:flex;flex-wrap:wrap;gap:64px;align-items:flex-start">
+        <div style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:72px">
+          <section style="display:flex;flex-direction:column;gap:28px">
+            <h2 style="display:flex;align-items:center;gap:14px;margin:0;padding-bottom:12px;border-bottom:1px solid var(--ink-200);font-family:var(--font-display);font-weight:850;font-size:clamp(28px,4vw,40px);line-height:1;letter-spacing:-.02em;text-transform:uppercase"><span style="width:10px;height:10px;border-radius:50%;background:var(--green);flex-shrink:0"></span>Partners</h2>
+            <sc-for list="{{ partners }}" as="p" hint-placeholder-count="3">
+              <div style="display:flex;flex-direction:column;gap:14px">
+                <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase">{{ p.group }}</span>
+                <sc-for list="{{ p.items }}" as="it" hint-placeholder-count="0">
+                  <a href="{{ it.href }}" target="_blank" rel="noopener" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--ink-200);padding:24px 0 0;text-decoration:none;color:var(--ink);transition:color 160ms cubic-bezier(.2,0,0,1)" style-hover="color:var(--red)">
+                    <div role="img" aria-label="{{ it.name }}" style="width:180px;max-width:100%;aspect-ratio:3/1;background:{{ it.logoBg }} left center/contain no-repeat;flex-shrink:0"></div>
+                    <div style="flex:1 1 260px;display:flex;flex-direction:column;gap:8px">
+                      <span style="font:var(--type-h3)">{{ it.name }}</span>
+                      <span style="font:var(--weight-regular) 16px/1.5 var(--font-serif);color:var(--fg-2)">{{ it.text }}</span>
+                      <span style="font:var(--weight-bold) 13px/1 var(--font-ui);text-transform:uppercase;letter-spacing:.04em;text-decoration:underline;text-underline-offset:4px">Visit website ↗</span>
+                    </div>
+                  </a>
+                </sc-for>
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px">
+                  <sc-for list="{{ p.slots }}" as="x" hint-placeholder-count="3">
+                    <div style="height:88px;border:1px solid var(--ink-300);display:flex;align-items:center;justify-content:center;font:var(--type-mono);font-size:12px;color:var(--fg-3)">Logo</div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-for>
+          </section>
+          <section style="display:flex;flex-direction:column;gap:24px">
+            <h2 style="display:flex;align-items:center;gap:14px;margin:0;padding-bottom:12px;border-bottom:1px solid var(--ink-200);font-family:var(--font-display);font-weight:850;font-size:clamp(28px,4vw,40px);line-height:1;letter-spacing:-.02em;text-transform:uppercase"><span style="width:10px;height:10px;border-radius:50%;background:var(--green);flex-shrink:0"></span>Join the network</h2>
+            <sc-if value="{{ joinOpen }}" hint-placeholder-val="{{ true }}">
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;max-width:720px">
+                <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Input" label="Name" placeholder="Your name" hint-size="100%,72px"></x-import>
+                <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Input" label="Email" type="email" placeholder="you@example.org" hint-size="100%,72px"></x-import>
+                <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Select" label="I am" placeholder="Choose one" options="{{ iam }}" hint-size="100%,72px"></x-import>
+              </div>
+              <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Input" label="Message" multiline="{{ true }}" rows="5" placeholder="Tell us how you would like to take part" style="{{ formWidth }}" hint-size="100%,160px"></x-import>
+              <div><x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Button" variant="accent" size="lg" on-click="{{ join }}" hint-size="180px,56px">Send</x-import></div>
+            </sc-if>
+            <sc-if value="{{ joined }}" hint-placeholder-val="{{ false }}">
+              <div style="border:1px solid var(--green);background:var(--green-100);padding:20px;font:var(--type-ui);max-width:720px">Thank you. We read every message and will write back.</div>
+            </sc-if>
+          </section>
+        </div>
+        <aside style="flex:1 1 280px;max-width:100%;display:flex;flex-direction:column;gap:32px">
+          <div style="background:var(--ink);color:var(--paper);padding:24px;display:flex;flex-direction:column;gap:16px">
+            <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--ink-300)">Newsletter</span>
+            <span style="font-weight:850;font-size:28px;line-height:.95;letter-spacing:-.02em;text-transform:uppercase">New research, once a month</span>
+            <sc-if value="{{ subOpen }}" hint-placeholder-val="{{ true }}">
+              <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Input" type="email" placeholder="Email address" icon="mail" hint-size="100%,48px"></x-import>
+              <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Button" variant="inverse" on-click="{{ subscribe }}" full-width="{{ true }}" hint-size="100%,48px">Subscribe</x-import>
+            </sc-if>
+            <sc-if value="{{ subscribed }}" hint-placeholder-val="{{ false }}">
+              <span style="font:var(--type-ui);color:var(--paper)">Subscribed. Watch your inbox.</span>
+            </sc-if>
+          </div>
+          <div style="border-top:1px solid var(--ink-200);padding:24px 0 0;display:flex;flex-direction:column;gap:12px">
+            <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--red)">Fellowships and volunteering</span>
+            <span style="font:var(--weight-regular) 16px/1.5 var(--font-serif);color:var(--fg-2)">We take on fellows and volunteers when a project needs them. Calls are posted on the Join Us page and in the newsletter.</span>
+            <a href="#/community" style="font:var(--weight-bold) 14px/1 var(--font-ui);text-transform:uppercase;letter-spacing:.04em">See open calls →</a>
+          </div>
+        </aside>
+      </div>
+    </sc-if>
+
+    <!-- TAG ARCHIVE -->
+    <sc-if value="{{ is.tag }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:1280px;margin:0 auto;padding:56px clamp(20px,5vw,64px) 96px;display:flex;flex-wrap:wrap;gap:64px;align-items:flex-start">
+        <div style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px">
+          <sc-for list="{{ tagRows }}" as="r" hint-placeholder-count="4">
+            <a href="{{ r.href }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;border-top:1px solid var(--ink-200);padding-top:24px;text-decoration:none;color:var(--ink);transition:color 160ms cubic-bezier(.2,0,0,1)" style-hover="color:var(--red)">
+              <div style="min-height:160px;background:var(--paper-3);display:flex;align-items:flex-end;padding:14px;font:var(--type-mono);font-size:12px;color:var(--fg-3)">Field photo</div>
+              <div style="display:flex;flex-direction:column;gap:10px;padding:20px 20px 20px 0">
+                <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--red)">{{ r.kicker }}</span>
+                <span style="font:var(--type-h3)">{{ r.title }}</span>
+                <span style="font:var(--type-mono);font-size:13px;color:var(--fg-3)">{{ r.meta }}</span>
+                <span style="font:var(--weight-regular) 16px/1.5 var(--font-serif);color:var(--fg-2)">{{ r.excerpt }}</span>
+                <span style="font:var(--weight-bold) 14px/1 var(--font-ui);text-transform:uppercase;letter-spacing:.04em;text-decoration:underline;text-underline-offset:4px">Read more →</span>
+              </div>
+            </a>
+          </sc-for>
+        </div>
+        <aside style="flex:1 1 260px;max-width:100%;display:flex;flex-direction:column;gap:12px">
+          <div style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;padding-bottom:10px;border-bottom:1px solid var(--ink-200)">Other tags</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <sc-for list="{{ otherTags }}" as="t" hint-placeholder-count="8">
+              <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Tag" on-click="{{ t.go }}" hint-size="auto,32px">{{ t.label }}</x-import>
+            </sc-for>
+          </div>
+        </aside>
+      </div>
+    </sc-if>
+
+    <!-- POST -->
+    <sc-if value="{{ is.post }}" hint-placeholder-val="{{ false }}">
+      <div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,64px) 96px">
+        <div style="aspect-ratio:21/8;min-height:220px;background:var(--paper-3);margin-top:40px;display:flex;align-items:flex-end;padding:16px;box-sizing:border-box;font:var(--type-mono);font-size:12px;color:var(--fg-3)">Feature photo · greyscale field photography</div>
+        <div style="display:flex;flex-wrap:wrap;gap:64px;align-items:flex-start;margin-top:56px">
+          <article style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:22px">
+            <sc-for list="{{ post.body }}" as="p" hint-placeholder-count="3">
+              <p style="margin:0;font:var(--type-body);max-width:68ch;text-wrap:pretty">{{ p }}</p>
+            </sc-for>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+              <sc-if value="{{ post.isPub }}" hint-placeholder-val="{{ false }}">
+                <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Button" variant="accent" size="lg" icon-left="download" href="{{ post.dlHref }}" hint-size="200px,56px">{{ post.dlLabel }}</x-import>
+                <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Button" variant="secondary" size="lg" icon-left="quote" hint-size="120px,56px">Cite</x-import>
+              </sc-if>
+              <sc-if value="{{ post.canRegister }}" hint-placeholder-val="{{ false }}">
+                <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Button" variant="accent" size="lg" on-click="{{ register }}" hint-size="220px,56px">Register interest</x-import>
+              </sc-if>
+              <sc-if value="{{ post.registered }}" hint-placeholder-val="{{ false }}">
+                <div style="border:1px solid var(--green);background:var(--green-100);padding:14px 18px;font:var(--type-ui)">Noted. We will send details closer to the date.</div>
+              </sc-if>
+            </div>
+          </article>
+          <aside style="flex:1 1 280px;max-width:100%;display:flex;flex-direction:column;gap:28px">
+            <div style="border-top:1px solid var(--ink-200)">
+              <sc-for list="{{ post.facts }}" as="f" hint-placeholder-count="3">
+                <div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--ink-200)">
+                  <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--fg-3)">{{ f.k }}</span>
+                  <span style="font:var(--type-mono);font-size:14px;text-align:right">{{ f.v }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase">Tags</span>
+              <div style="display:flex;flex-wrap:wrap;gap:8px">
+                <sc-for list="{{ post.tags }}" as="t" hint-placeholder-count="3">
+                  <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Tag" on-click="{{ t.go }}" hint-size="auto,32px">{{ t.label }}</x-import>
+                </sc-for>
+              </div>
+            </div>
+          </aside>
+        </div>
+        <section style="margin-top:88px">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--ink-200);padding-bottom:12px;margin-bottom:28px">
+            <h2 style="display:flex;align-items:center;gap:14px;margin:0;font-family:var(--font-display);font-weight:850;font-size:clamp(28px,4vw,40px);line-height:1;letter-spacing:-.02em;text-transform:uppercase"><span style="width:10px;height:10px;border-radius:50%;background:var(--green);flex-shrink:0"></span>Related</h2>
+            <a href="{{ post.relatedHref }}" style="font:var(--weight-bold) 14px/1 var(--font-ui);text-transform:uppercase;letter-spacing:.04em">{{ post.relatedLabel }}</a>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px">
+            <sc-for list="{{ post.related }}" as="c" hint-placeholder-count="3">
+              <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Card" variant="flat" href="{{ c.href }}" kicker="{{ c.kicker }}" title="{{ c.title }}" excerpt="{{ c.excerpt }}" meta="{{ c.meta }}" pillar="{{ c.pillar }}" hint-size="100%,240px"></x-import>
+            </sc-for>
+          </div>
+        </section>
+      </div>
+    </sc-if>
+  </main>
+
+  <footer style="background:var(--ink);color:var(--paper)">
+    <div style="max-width:1280px;margin:0 auto;padding:72px clamp(20px,5vw,64px) 32px;display:flex;flex-direction:column;gap:56px">
+      <img src="assets/logo-white.png" alt="SAFAR" style="width:min(100%,360px);display:block">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:40px">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--ink-400)">Who we are</span>
+          <span style="font:var(--weight-regular) 15px/1.5 var(--font-serif);color:var(--ink-200)">Shared Futures with Action Research — an action-research collective working with communities across Kolkata.</span>
+          <span style="font:var(--type-mono);font-size:13px;color:var(--ink-300)">Address to be added, Kolkata</span>
+          <a href="mailto:hello@safar.org" style="font:var(--type-mono);font-size:13px;color:var(--paper)">Contact email to be added</a>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--ink-400)">Quick links</span>
+          <sc-for list="{{ nav }}" as="n" hint-placeholder-count="7">
+            <a href="{{ n.href }}" style="font:var(--type-small);color:var(--paper);text-decoration:none" style-hover="color:var(--red)">{{ n.label }}</a>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--ink-400)">Follow SAFAR</span>
+          <sc-for list="{{ socials }}" as="s" hint-placeholder-count="3">
+            <a href="{{ s.href }}" target="_blank" rel="noopener" style="font:var(--type-small);color:var(--paper);text-decoration:none" style-hover="color:var(--red)">{{ s.label }}</a>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--ink-400)">Browse by tag</span>
+          <div style="display:flex;flex-wrap:wrap;gap:6px 14px">
+            <sc-for list="{{ tagLinks }}" as="t" hint-placeholder-count="9">
+              <a href="{{ t.href }}" style="font:var(--type-mono);font-size:13px;color:var(--paper);text-decoration:none" style-hover="color:var(--red)">#{{ t.label }}</a>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--ink-700);padding-top:20px;font:var(--type-small);color:var(--ink-400)">
+        <span>© 2026 SAFAR — Shared Futures with Action Research, Kolkata</span>
+        <button onClick="{{ toTop }}" style="background:none;border:0;padding:0;color:var(--paper);font:var(--weight-bold) 13px/1 var(--font-ui);letter-spacing:.04em;text-transform:uppercase;cursor:pointer;text-decoration:underline;text-underline-offset:4px">Go to top ↑</button>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;heroLogoWidth&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:320,&quot;min&quot;:160,&quot;max&quot;:560,&quot;step&quot;:20,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Size&quot;},&quot;pageTitleSize&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Small&quot;,&quot;Medium&quot;,&quot;Large&quot;],&quot;default&quot;:&quot;Medium&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Size&quot;},&quot;showDraftBar&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Content&quot;}}">
+const slug=s=>s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const TAGS=['participatory methods','climate justice','water','urban livelihoods','informal work','gender','youth','digital futures','memory and archives'];
+const pillarOf=t=>t.includes('water')||t.includes('climate justice')?'climate':t.includes('informal work')||t.includes('urban livelihoods')?'labour':'land';
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt=d=>{const x=new Date(d+'T00:00');return x.getDate()+' '+M[x.getMonth()]+' '+x.getFullYear()};
+const PROJECTS=[{"id": "unions-digital-labour-platforms", "title": "Unions & Digital Labour Platforms", "place": "Kolkata & New Delhi", "status": "Ongoing", "start": "2022-01-01", "tags": ["informal work", "digital futures", "urban livelihoods"], "summary": "How workers on location-based platforms and their unions use technology to organise and mobilise resistance.", "body": ["This sub-project analyses how workers on location-based digital labour platforms — auto-rickshaw and app-cab drivers, delivery riders and other gig workers — and their unions use technology to organise and mobilise resistance. It follows how traditional trade unions adapt digital tools, from secure messaging apps to social media, to build solidarity, launch collective actions, and negotiate for better pay, rights, and working conditions under algorithmic management.", "Journal articles: Thuppilikkat, Dhar, Raval & Chandra (2025), “Generative Politics and Labour Markets: Unions and Collective Life in a City in Crisis,” CHI ’25. Thuppilikkat, Dhar & Chandra (2024), “Union Makes Us Strong: Space, Technology, and On-Demand Ride-Sourcing Digital Labour Platforms,” Proceedings of the ACM on Human-Computer Interaction 8 (CSCW2), Article 463. Dhar & Thuppilikkat (2022), “Gendered Labour’s Positions of Vulnerabilities in Digital Labour Platforms and Strategies of Resistance: A Case Study of Women Workers’ Struggle in Urban Company, New Delhi,” Gender & Development 30 (3): 667–86.", "Book chapter: Dhar, Thuppilikkat & Bhattacharya (2025), “Transversal Unionism: Resisting and Navigating a Neoliberal City Through Identity and Labour Power,” in Migrant Labour in the Gig Economy (Springer), 231–261.", "Talks & presentations: papers at the International Network on Digital Labour conferences (Bologna 2025; Santiago 2024), the Workshop on Labour in the Global South (University of Toronto Scarborough, 2025), the BSA Work, Employment and Society Conference (Glasgow 2023), the Athens Historical Materialism Conference (2023) and the International Labour Process Conference (Glasgow 2023)."]},
+ {"id": "environmental-hazards-digital-labour", "title": "Environmental Hazards & Digital Labour", "place": "Kolkata & New Delhi", "status": "Ongoing", "start": "2024-11-01", "tags": ["climate justice", "informal work", "digital futures"], "summary": "How environmental hazards and climate change intersect with platform work — and the disproportionate risks gig workers carry.", "body": ["This sub-project examines how environmental hazards and climate change intersect with work on digital labour platforms, focusing on the disproportionate impacts of risks such as air pollution and extreme weather on gig workers.", "Community engagement: free health camps for gig workers affected by high air pollution in New Delhi (28 November 2024) and by the Kolkata heatwave (21 May 2026).", "Publications: Thuppilikkat, Chung, Mahetaji, Singh, Tieanklin, Jaimes Rodriguez, Liu, Raval & Chandra (2025), “(Re)working for Sustainable Futures: Climate Change and Platform Economies,” ACM SIGCAS/SIGCHI Conference on Computing and Sustainable Societies, 848–852.", "Public scholarship: “Riding through the smog: A ‘roznamcha’ of ride-sourcing bike taxis” (comic strip, School of Cities, University of Toronto, 2024); “At Kolkata’s Cab Drivers’ Strike, Protesters Discuss the ‘Green Burden’ Borne by India’s Gig Workers” (The Wire, 2026).", "Talk: Chung, Thuppilikkat & Mahetaji, “Delivering ‘Broken Promises’ to Save the Planet: Climate Crisis, Breakdowns and Socio-Ecological Infrastructure in Platform Capitalism,” International Network on Digital Labour-8, Bologna, 2025."]},
+ {"id": "solidarity-economies", "title": "Solidarity Economies", "place": "Kerala", "status": "Ongoing", "start": "2024-01-01", "tags": ["digital futures", "urban livelihoods", "gender"], "summary": "Exploring cooperative models and digital tools that foster economic and social solidarity.", "body": ["This research explores alternatives to the extractive logics of platform capitalism by centring solidarity economies. It examines historical and contemporary cooperative movements from the majority world — such as those in Kerala, India — to draw insights for designing worker-owned and democratically governed digital platforms. Drawing from alternative economic traditions rooted in equity, collective ownership, and participatory governance, the project reimagines socio-technical practices and labour relations to build more just digital ecosystems for workers.", "Digital Solidarity Economies: examines the potential of digital solidarity economies as alternatives to traditional, venture-capital-funded digital labour platforms.", "Cooperative Movements: draws on historical case studies, such as the cooperative movement in Kerala, to inform the design and governance of contemporary digital solidarity economies.", "Selected publications: “Kudumbashree’s Lunch Bell project and digital solidarity economy in Kerala, India” (Internet Policy Review 15(1)); “Short History of Cooperative Movement in Northern Malabar, Kerala” (Economic and Political Weekly 59(31)); “Lessons from Workers Governing Technologies” (Creative Labour Critical Futures, 2026); “Workers Governing Technologies: Shared Learning Across Contexts” (DigiLabour, 2026)."]}];
+const PODS=[
+ {name:'Socio-Technical Resistance',pillar:'labour',focus:['Technology','Labour','Climate'],summary:'How workers and their unions resist, negotiate and reshape the platforms and technologies that organise their labour, their environment and their economies.',leads:[],members:[],projects:['unions-digital-labour-platforms', 'environmental-hazards-digital-labour', 'solidarity-economies']},
+ {name:'AI Governance',pillar:'land',focus:['AI','Policy','Accountability'],summary:'Who decides how AI systems are built, deployed and held to account — and how affected communities can take part.',leads:[],members:[],projects:[]}];
+const PUBS=[
+ {"id": "kolkata-civic-data", "type": "Data dashboard", "cat": "artifacts", "title": "Kolkata Civic Data: Air Pollution", "year": "2026", "date": "2026-11-15", "authors": "SAFAR", "venue": "kolkatacivicdata.github.io", "link": "https://kolkatacivicdata.github.io", "tags": ["climate justice", "digital futures"], "summary": "An open dashboard of daily air pollution across Kolkata’s seven monitoring stations, from 2020 to 2026.", "body": ["Kolkata Civic Data is an open dashboard that tracks air pollution across the city. It shows daily average PM2.5, PM10, NO, NO₂, ozone and PM2.5 AQI from seven monitoring stations — Victoria, Fort William, Rabindra Bharati, Bidhannagar, Jadavpur, Rabindra Sarobar and Ballygunge — for each year from 2020 to 2026.", "For each year it gives the annual average, the worst and cleanest days, monthly trends by station and a month-by-month breakdown, read against the CPCB national AQI breakpoints. Data source: West Bengal Pollution Control Board (WBPCB)."]},
+ {"id": "safar-election-monitor-west-bengal", "type": "Data dashboard", "cat": "artifacts", "title": "SAFAR Election Monitor — West Bengal", "year": "2026", "date": "2026-11-01", "authors": "SAFAR", "venue": "safarelectionmonitor-westbengal.github.io", "link": "https://safarelectionmonitor-westbengal.github.io", "tags": ["digital futures", "participatory methods"], "summary": "An open, searchable record of West Bengal Legislative Assembly results, constituency by constituency.", "body": ["The SAFAR Election Monitor is an open dashboard of West Bengal Legislative Assembly election results. It covers all 294 seats, with party-wise seat and vote shares and a table of every constituency and district.", "Each constituency shows the winning candidate and party, their vote share and the winning margin, and opens to detailed results."]},
+ {"id":"lunch-bell-kerala","type":"Journal article","cat":"books-and-articles","title":"Kudumbashree’s Lunch Bell project and digital solidarity economy in Kerala, India","year":"2026","date":"2026-06-01","authors":"Thuppilikkat, Chandra & Filal","venue":"Internet Policy Review 15(1)","link":"https://doi.org/10.14763/2026.1.2071","tags":["digital futures","gender","urban livelihoods"],"summary":"Kudumbashree’s Lunch Bell project and the digital solidarity economy in Kerala.","citation":"Thuppilikkat, Ashique Ali, Priyank Chandra and Fibin Filal. 2026. “Kudumbashree’s Lunch Bell project and digital solidarity economy in Kerala, India.” Internet Policy Review 15 (1). https://doi.org/10.14763/2026.1.2071"},
+ {"id":"generative-politics","type":"Conference paper","cat":"books-and-articles","title":"Generative Politics and Labour Markets: Unions and Collective Life in a City in Crisis","year":"2025","date":"2025-04-01","authors":"Thuppilikkat, Dhar, Raval & Chandra","venue":"CHI ’25","link":"https://doi.org/10.1145/3706598.3713266","tags":["informal work","digital futures"],"summary":"Unions and collective life in a city in crisis.","citation":"Thuppilikkat, Ashique Ali, Dipsita Dhar, Noopur Raval and Priyank Chandra. 2025. “Generative Politics and Labour Markets: Unions and Collective Life in a City in Crisis.” In Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems (CHI ’25). https://doi.org/10.1145/3706598.3713266"},
+ {"id":"transversal-unionism","type":"Book chapter","cat":"books-and-articles","title":"Transversal Unionism: Resisting and Navigating a Neoliberal City Through Identity and Labour Power","year":"2025","date":"2025-03-01","authors":"Dhar, Thuppilikkat & Bhattacharya","venue":"Migrant Labour in the Gig Economy (Springer), 231–261","link":"https://doi.org/10.1007/978-3-031-91262-7_9","tags":["informal work","urban livelihoods"],"summary":"Resisting and navigating a neoliberal city through identity and labour power.","citation":"Dhar, Dipsita, Ashique Ali Thuppilikkat and Soham Bhattacharya. 2025. “Transversal Unionism: Resisting and Navigating a Neoliberal City Through Identity and Labour Power.” In Migrant Labour in the Gig Economy: The Intersection of Migrant Labor, Platform Capitalism, and Resistance, edited by Francesco Della Puppa, Dipsita Dhar and Nicola Monttagna, 231–261. Springer. https://doi.org/10.1007/978-3-031-91262-7_9"},
+ {"id":"migrant-labour-gig-economy","type":"Book","cat":"books-and-articles","title":"Migrant Labour in the Gig Economy: The Intersection of Migrant Labor, Platform Capitalism, and Resistance","year":"2025","date":"2025-02-01","authors":"Eds. Della Puppa, Dhar & Monttagna","venue":"Springer","link":"https://doi.org/10.1007/978-3-031-91262-7","tags":["informal work","digital futures"],"summary":"An edited volume on migrant labour, platform capitalism and resistance.","citation":"Della Puppa, Francesco, Dipsita Dhar and Nicola Monttagna, eds. 2025. Migrant Labour in the Gig Economy: The Intersection of Migrant Labor, Platform Capitalism, and Resistance. Springer."},
+ {"id":"cooperative-movement-malabar","type":"Journal article","cat":"books-and-articles","title":"Short History of Cooperative Movement in Northern Malabar, Kerala","year":"2024","date":"2024-08-01","authors":"Thuppilikkat","venue":"Economic and Political Weekly 59 (31): 47–52","link":"https://www.epw.in/journal/2024/31/special-articles/short-history-cooperative-movement-northern.html","tags":["memory and archives","urban livelihoods"],"summary":"A short history of the cooperative movement in Northern Malabar, Kerala.","citation":"Thuppilikkat, Ashique Ali. 2024. “Short History of Cooperative Movement in Northern Malabar, Kerala.” Economic and Political Weekly 59 (31): 47–52."},
+ {"id":"gendered-labour-urban-company","type":"Journal article","cat":"books-and-articles","title":"Gendered Labour’s Positions of Vulnerabilities in Digital Labour Platforms and Strategies of Resistance","year":"2022","date":"2022-11-01","authors":"Dhar & Thuppilikkat","venue":"Gender & Development 30 (3): 667–86","link":"https://doi.org/10.1080/13552074.2022.2127574","tags":["gender","digital futures","informal work"],"summary":"A case study of women workers’ struggle in Urban Company, New Delhi.","citation":"Dhar, Dipsita and Ashique Ali Thuppilikkat. 2022. “Gendered Labour’s Positions of Vulnerabilities in Digital Labour Platforms and Strategies of Resistance: A Case Study of Women Workers’ Struggle in Urban Company, New Delhi.” Gender & Development 30 (3): 667–86. https://doi.org/10.1080/13552074.2022.2127574"},
+ {id:'start-with-a-slogan',type:'Guidebook',cat:'reports',title:'Start with a Slogan',date:'',place:'Edinburgh & Kolkata',authors:'Workers’ Observatory, Cat’s Cradle & SAFAR',tags:['informal work','participatory methods'],summary:'A workbook on one technique for moving quickly from coming together to addressing problems through demands and slogans.',
+  body:['When workers get together, they bring different problems to the table to do with their conditions, work, and boss. This workbook shares one technique of moving quickly from the stage of coming together to addressing problems via demands and slogans. Why so fast? And why turn a problem into a demand and slogan?',
+  'When workers experience high precarity and high turnover of the workforce, in dispersed work conditions, having a group of workers together in a meeting cannot be taken for granted. The workers aren’t all working together in the same building. They can’t just meet on their lunch break. In some cases, they might even perceive each other as competitors. So, the first meeting is always an exceptional opportunity, and should move quickly through sharing problems to taking initiatives that reflect and capture the energy of the group.',
+  'The authors of this guide have tried to find alternatives to spending early meetings engaged in lengthy strategic discussions, while recognising that early meetings should still contain elements of strategy. Strategy is absolutely necessary as any organisation develops, but in the first meeting it pays to focus on what people feel strongly about.',
+  'The workbook is written by the Workers’ Observatory (WO), Cat’s Cradle, and SAFAR. WO and SAFAR have carried out workshops similar to this guidebook’s method, in Edinburgh and Kolkata, while Cat’s Cradle helps groups and organisations learn from their activity, using the philosophy of Paulo Freire.']}];
+const ESSAYS=[
+ {id:'tap-runs-at-four',genre:'Interview',title:'“The tap runs at four in the morning”',date:'2026-10-14',place:'Tiljala',tags:['water','gender'],summary:'A water diarist on queues, sleep and what changed when the ward office saw the data.'},
+ {id:'evidence-on-a-footpath',genre:'Essay',title:'What counts as evidence on a footpath',date:'2026-09-03',place:'Gariahat',tags:['informal work','participatory methods'],summary:'On counting, trust and the hawker’s ledger.'},
+ {id:'a-day-at-the-bheri',genre:'Field notes',title:'A day at the bheri',date:'2026-08-21',place:'East Kolkata Wetlands',tags:['water','urban livelihoods'],summary:'Notes from a fishpond as the land around it is sold.'},
+ {id:'riders-reading-data',genre:'Interview',title:'Riders on reading their own data',date:'2026-07-09',place:'Sector V',tags:['digital futures','informal work'],summary:'Three riders on what their heat logs showed them.'}];
+const EVENTS=[
+ {id:'health-camp-kolkata',title:'Health Camp — Kolkata',date:'2026-05-21',time:'All day',venue:'Kolkata',status:'Past',tags:['climate justice','informal work'],summary:'Health camp organised for platform gig workers in Kolkata during the heatwave.',body:['A free health camp for platform gig workers affected by the Kolkata heatwave, held on 21 May 2026.','Organised as part of the Environmental Hazards & Digital Labour project, which examines the disproportionate risks that air pollution and extreme weather place on gig workers.']},
+ {id:'health-camp-delhi',title:'Health Camp — Delhi',date:'2024-11-28',time:'All day',venue:'New Delhi',status:'Past',tags:['climate justice','informal work'],summary:'Health camp organised for platform gig workers in Delhi during high air pollution.',body:['A free health camp for platform gig workers affected by high air pollution in New Delhi, held on 28 November 2024.','Organised as part of the Environmental Hazards & Digital Labour project, which examines the disproportionate risks that air pollution and extreme weather place on gig workers.']}];
+const VIDEOS=[
+ {id:'mXn7Dx86gQw',len:'9:44',title:'Manasi | A Journey of a Single Mother in the Gig Economy',text:'Manasi’s story of raising a child alone while working on a gig platform.'},
+ {id:'efbT3mEgjN0',len:'5:36',title:'Three Young Women Challenge Each Other to Find a Decent Washroom in Kolkata in Under 10 Minutes!',text:'Three young women race the clock to find a usable public washroom in the city.'},
+ {id:'gmBSj62GCZo',len:'0:22',title:'Workers Are Organizing! ✊',text:'A short call from workers who are organising.'},
+ {id:'wSUAa4BuQyI',len:'0:18',title:'Built by many, Owned by few !',text:'A short on who builds the platform economy, and who owns it.'}];
+const yt=id=>'https://i.ytimg.com/vi/'+id+'/';
+// field photos: stills from our films for now; replace src with your own photos (e.g. 'uploads/your-photo.jpg')
+const FIELD=[['mXn7Dx86gQw','hq1','Manasi'],['efbT3mEgjN0','hq1','Finding a washroom in Kolkata'],['mXn7Dx86gQw','hq2','Manasi'],['efbT3mEgjN0','hq2','Finding a washroom in Kolkata'],['mXn7Dx86gQw','hq3','Manasi'],['efbT3mEgjN0','hq3','Finding a washroom in Kolkata']].map(([id,f,t])=>({src:yt(id)+f+'.jpg',alt:'Still from the film '+t,caption:'From the film “'+t+'”'}));
+const TODAY='2026-11-23';
+const PUBTYPES=[['All','all'],['Reports & Guidebooks','reports'],['Zines & Comics','zines-and-comics'],['Books & Journal Articles','books-and-articles'],['Artifacts','artifacts'],['Videos','videos']];
+const ALL=[
+ ...PROJECTS.map(p=>({id:p.id,kind:'research',section:'Research',title:p.title,kicker:'Research project · '+p.status,excerpt:p.summary,meta:p.place,tags:p.tags,date:p.start,facts:[['Type','Research project'],['Pod',(PODS.find(d=>d.projects.includes(p.id))||{}).name||'—'],['Status',p.status],['Place',p.place],['Started',fmt(p.start).replace(/^\d+ /,'')]],raw:p})),
+ ...PUBS.map(p=>({id:p.id,kind:'publications',section:'Publications',title:p.title,kicker:p.type,excerpt:p.summary,meta:p.year?p.authors+' · '+p.year:(p.authors||(p.date?fmt(p.date)+' · '+p.place:p.place)),tags:p.tags,date:p.date||'9999',facts:[['Type',p.type],...(p.year?[['Year',p.year]]:p.date?[['Date',fmt(p.date)]]:[]),...(p.authors?[['Authors',p.authors]]:[]),...(p.venue?[['Published in',p.venue]]:[]),...(p.place?[['Place',p.place]]:[])],raw:p})),
+ ...ESSAYS.map(p=>({id:p.id,kind:'essays',section:'Interviews & Essays',title:p.title,kicker:p.genre,excerpt:p.summary,meta:fmt(p.date)+' · '+p.place,tags:p.tags,date:p.date,facts:[['Genre',p.genre],['Date',fmt(p.date)],['Place',p.place]],raw:p})),
+ ...EVENTS.map(p=>({id:p.id,kind:'events',section:'Events',title:p.title,kicker:'Event · '+p.status,excerpt:p.summary,meta:fmt(p.date)+' · '+p.venue,tags:p.tags,date:p.date,upcoming:p.date>=TODAY,facts:[['Date',fmt(p.date)],['Time',p.time],['Venue',p.venue],['Status',p.status]],raw:p}))
+].map(x=>({...x,href:'#/post/'+x.id,pillar:pillarOf(x.tags)}));
+const card=x=>({href:x.href,kicker:x.kicker,title:x.title,excerpt:x.excerpt,meta:x.meta,pillar:x.pillar});
+const parseHash=hs=>{const h=(hs||'').replace(/^#\/?/,'').split('/');return{page:h[0]||'home',arg:h[1]||''}};
+const parse=()=>parseHash(location.hash);
+const HEADS={
+ about:['About','An action-research collective in Kolkata, working with communities on water, work, heat and land.'],
+ people:['People','The team, fellows, community co-researchers and advisors who make the research.'],
+ research:['Research','Our work is organised in research pods. Each pod has research leads, project members and its own set of projects.'],
+ publications:['Publications','Reports, comics, books, articles, artifacts and films made with our co-researchers.'],
+ events:['Events','Readings, workshops and walks. Most are free and open to all.'],
+ essays:['Interviews & Essays','Reflections, conversations and field notes from the research.'],
+ community:['Community & Network','Partners, co-researchers and supporters. Join us.']};
+const NAV=[['About','about'],['People','people'],['Research','research'],['Publications','publications'],['Events','events'],['Interviews & Essays','essays'],['Community & Network','community']];
+const TEAM=['Ashique Ali Thuppilikkat','Aditya Nayak','Aditi Vashishta','Arun Kumar','Soham Bhattacharya','Debodeep Banerjee','Dipsita Dhar'];
+const FELLOWS=[
+ {role:'Visual Researcher',name:'Yadhu Krishnan P. Ayyallur',text:'Yadhu makes photographs and ethnographic videos on labour, counterculture and resistance.',links:['unions-digital-labour-platforms','environmental-hazards-digital-labour','solidarity-economies']},
+ {role:'Research Fellow, Platform Labour',text:'Works on Unions & Digital Labour Platforms and Environmental Hazards & Digital Labour.',links:['unions-digital-labour-platforms','environmental-hazards-digital-labour']},
+ {role:'Research Fellow, Climate & Labour',text:'Works on Environmental Hazards & Digital Labour and Solidarity Economies.',links:['environmental-hazards-digital-labour','solidarity-economies']},
+ {role:'Mapping & Data Associate',text:'Maps, data tools and spatial analysis across projects.',links:['unions-digital-labour-platforms','solidarity-economies']}];
+const NET_PROJ=['unions-digital-labour-platforms','environmental-hazards-digital-labour','solidarity-economies'];
+const netX=i=>(100/NET_PROJ.length)*(i+0.5);
+const POS={'Arun Kumar':'50% 18%/170% auto','Aditi Vashishta':'50% 25%/140% auto','Soham Bhattacharya':'52% 20%/150% auto','Dipsita Dhar':'53% 11%/260% auto'};
+const PHOTOS={'Arun Kumar':'uploads/pasted-1795456288521-0.png','Aditi Vashishta':'uploads/pasted-1795456220445-0.png','Soham Bhattacharya':'uploads/DSC_2740-01-E.jpeg.webp','Dipsita Dhar':'uploads/WhatsApp Image 2026-11-23 at 23.07.52.jpeg','Aditya Nayak':'uploads/FIMS.jpg','Ashique Ali Thuppilikkat':'uploads/profile.jpeg'};
+const SITES={'Debodeep Banerjee':'https://debodeep94.github.io/index.html','Aditya Nayak':'https://adityanayak-info.github.io','Ashique Ali Thuppilikkat':'https://ashiquealit.github.io'};
+const BIOS={'Debodeep Banerjee':'Debodeep is a PhD researcher in Artificial Intelligence at the University of Trento and the University of Pisa. He works at the intersection of human-centred AI, machine learning and decision-making.',
+'Aditya Nayak':'Aditya is a PhD student at the University of Pittsburgh and an HCI researcher. He uses participatory design methods to build community-centred capacity for responsible technology development and deployment.',
+'Ashique Ali Thuppilikkat':'Ashique is a PhD candidate at the Faculty of Information, University of Toronto, and a researcher at STREET Lab. His work focuses on the role of technology in worker resistance and unionisation amid the platformisation of urban life — how digital tools can help unions and workers on location-based labour platforms organise against algorithmic management and environmental hazards.',
+'Aditi Vashishta':'Aditi is a PhD student at Western University in London, Ontario, Canada, and a Human–Computer Interaction (HCI) researcher working on wellness technologies. She uses anthropological methods to study problems of information science and social computing.'};
+const PEOPLE=[
+ ['Coordinating team',[['Founder & Director','Leads SAFAR’s research agenda and partnerships.'],['Research Coordinator','Keeps projects, methods and ethics on track.'],['Community Engagement Lead','Builds and holds relationships in each neighbourhood.'],['Communications & Archives','Edits publications and keeps the archive.']]],
+ ['Researchers & fellows',[['Research Fellow, Climate & Labour','Works on Environmental Hazards & Digital Labour and Solidarity Economies.'],['Research Fellow, Platform Labour','Works on Unions & Digital Labour Platforms and Environmental Hazards & Digital Labour.'],['Visual Researcher','Photography, film and comics with co-researchers.'],['Mapping & Data Associate','Maps, data tools and the route map.']]],
+ ['Community co-researchers',[['Union co-researchers','App-cab, auto-rickshaw and delivery workers and their unions in Kolkata and Delhi.'],['Rider researchers','Gig workers documenting heat, air pollution and pay.'],['Cooperative researchers','Members of cooperatives and solidarity enterprises in Kerala.']]],
+ ['Advisory circle',[['Advisor','Assistant Professor, Department of Computer Science, University of Pittsburgh.','Aakash Gautam'],['Advisor','Assistant Professor, Faculty of Information, University of Toronto, Canada.','Priyank Chandra']]]];
+
+class Component extends DCLogic {
+  state={route:parse(),w:window.innerWidth,vid:0,playing:false,menu:false,pubOpen:false,joined:false,subscribed:false,reg:{}};
+  componentDidMount(){
+    this.h=()=>{this.setState({route:parse(),menu:false,pubOpen:false});window.scrollTo(0,0)};
+    this.r=()=>this.setState({w:window.innerWidth});
+    this.s=()=>this.setState({rot:window.scrollY*0.25});
+    this.nav=hs=>{try{history.replaceState(null,'',hs)}catch(e){}this.setState({route:parseHash(hs),menu:false,pubOpen:false});try{window.scrollTo(0,0)}catch(e){}};
+    this.c=e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const path=e.composedPath?e.composedPath():[e.target];let a=null;for(const n of path){if(n&&n.nodeType===1&&n.localName==='a'&&n.hasAttribute('href')){a=n;break}}if(!a||a.isContentEditable)return;const hs=(a.getAttribute('href')||'').trim();if(!/^#\/?/.test(hs)||hs==='#')return;if(hs.charAt(1)!=='/'&&document.getElementById(hs.slice(1)))return;e.preventDefault();this.nav(hs)};
+    window.addEventListener('click',this.c,true);
+    window.addEventListener('hashchange',this.h);window.addEventListener('resize',this.r);window.addEventListener('scroll',this.s,{passive:true});
+  }
+  componentWillUnmount(){window.removeEventListener('click',this.c,true);window.removeEventListener('hashchange',this.h);window.removeEventListener('resize',this.r);window.removeEventListener('scroll',this.s)}
+  renderVals(){
+    const {route,w,menu,pubOpen,reg}=this.state;
+    const page=route.page, arg=route.arg;
+    const go=h=>()=>{this.nav('#'+h)};
+    const post=page==='post'?ALL.find(x=>x.id===arg):null;
+    const activeKey=post?post.kind:page;
+    const narrow=w<1180;
+    const pubMenu=PUBTYPES.map(([l,s])=>({label:l==='All'?'All publications':l,href:s==='all'?'#/publications':'#/publications/'+s}));
+    const nav=NAV.map(([l,k])=>({label:l,href:'#/'+k,bar:activeKey===k?'var(--green)':'transparent',caret:k==='publications'?'▾':'',open:k==='publications'&&pubOpen,
+      enter:k==='publications'?()=>this.setState({pubOpen:true}):undefined,leave:k==='publications'?()=>this.setState({pubOpen:false}):undefined}));
+    const mobileNav=[];NAV.forEach(([l,k])=>{mobileNav.push({label:l,href:'#/'+k,indent:'0',size:'18px'});if(k==='publications')pubMenu.slice(1).forEach(m=>mobileNav.push({label:m.label,href:m.href,indent:'20px',size:'14px'}))});
+    const tagLinks=TAGS.map(t=>({label:t,href:'#/tag/'+slug(t),go:go('/tag/'+slug(t))}));
+    const route6=PROJECTS.map((p,i)=>({title:p.title,place:p.place,href:'#/post/'+p.id,no:'Stop 0'+(i+1),fill:p.status==='Completed'?'var(--green)':'var(--paper)'}));
+    const projItems=ALL.filter(x=>x.kind==='research');
+    const row=x=>({...card(x),badge:x.raw.status,badgeTone:x.raw.status==='Completed'?'ink':'success',kicker:x.tags.join(' · ')});
+
+    let head=null;
+    if(HEADS[page]){head={title:HEADS[page][0],summary:HEADS[page][1],crumbs:[{label:'SAFAR',href:'#/'}]};}
+    const filt=PUBTYPES.find(p=>p[1]===arg)||PUBTYPES[0];
+    if(page==='publications'&&filt[1]!=='all'){head.title=filt[0];head.crumbs.push({label:'Publications',href:'#/publications'});}
+    const tagName=page==='tag'?(TAGS.find(t=>slug(t)===arg)||arg.replace(/-/g,' ')):'';
+    const tagged=ALL.filter(x=>x.tags.includes(tagName)).sort((a,b)=>b.date.localeCompare(a.date));
+    if(page==='tag')head={title:'#'+tagName,summary:tagged.length+(tagged.length===1?' post':' posts')+' tagged “'+tagName+'” across research, publications, essays and events.',crumbs:[{label:'SAFAR',href:'#/'},{label:'Tag',href:'#/tag/'+arg}]};
+    let postV={body:[],facts:[],tags:[],related:[]};
+    if(post){
+      const sec=NAV.find(n=>n[1]===post.kind);
+      head={title:post.title,summary:post.excerpt,crumbs:[{label:'SAFAR',href:'#/'},{label:sec[0],href:'#/'+sec[1]}]};
+      const t0=post.tags[0];
+      postV={
+        body:post.raw.body||(post.raw.citation?[post.excerpt,post.raw.citation]:null)||[post.excerpt,'This is sample content from the website draft. The full text, photographs, partner credits and downloads will be added before launch.'],
+        facts:post.facts.map(([k,v])=>({k,v})),
+        tags:post.tags.map(t=>({label:t,go:go('/tag/'+slug(t))})),
+        isPub:post.kind==='publications',dlLabel:post.raw.link?(post.raw.type==='Book'?'View the book':post.raw.cat==='artifacts'?'Open the artifact ↗':'Read the publication'):post.raw.type==='Video'?'Watch film':'Download PDF',dlHref:post.raw.link||'#',
+        canRegister:post.kind==='events'&&post.upcoming&&!reg[post.id],registered:!!reg[post.id],
+        related:ALL.filter(x=>x.id!==post.id&&x.tags.includes(t0)).slice(0,3).map(card),
+        relatedHref:'#/tag/'+slug(t0),relatedLabel:'More on #'+t0+' →'};
+    }
+    if(page!=='home'&&page!=='post'&&!head&&page!=='tag'){}
+    const is={home:!head||page==='home',about:page==='about',people:page==='people',research:page==='research',publications:page==='publications',events:page==='events',essays:page==='essays',community:page==='community',tag:page==='tag',post:!!post};
+    const pubList=ALL.filter(x=>x.kind==='publications'&&(filt[1]==='all'||x.raw.cat===filt[1])).sort((a,b)=>b.date.localeCompare(a.date));
+    const evs=ALL.filter(x=>x.kind==='events');
+    const evRow=x=>({href:x.href,title:x.title,day:String(new Date(x.date+'T00:00').getDate()).padStart(2,'0'),mon:fmt(x.date).replace(/^\d+ /,''),meta:x.raw.time+' · '+x.raw.venue,status:x.raw.status,tone:x.upcoming?'success':'neutral'});
+    const P=this.props;
+    return {
+      heroLogoPx:(P.heroLogoWidth??320)+'px',
+      titleSize:{Small:'clamp(36px,5vw,56px)',Medium:'clamp(40px,6.5vw,72px)',Large:'clamp(44px,8vw,96px)'}[P.pageTitleSize??'Medium'],
+      showDraftBar:P.showDraftBar??true,
+      wide:!narrow,narrow,menuLabel:menu?'Close':'Menu',mobileOpen:narrow&&menu,toggleMenu:()=>this.setState(s=>({menu:!s.menu})),
+      nav,pubMenu,mobileNav,is,hasPageHead:!!head&&!is.home,head:head||{crumbs:[]},
+      route:route6,
+      video:(()=>{const v=VIDEOS[this.state.vid]||VIDEOS[0];return{...v,playing:!!this.state.playing,idle:!this.state.playing,poster:yt(v.id)+'hqdefault.jpg',embed:'https://www.youtube-nocookie.com/embed/'+v.id+'?autoplay=1&rel=0&modestbranding=1',watch:'https://www.youtube.com/watch?v='+v.id}})(),
+      playVideo:()=>this.setState({playing:true}),
+      videoList:VIDEOS.map((v,i)=>({...v,thumb:yt(v.id)+'mqdefault.jpg',state:i===this.state.vid?'Now showing':'Play',stateColor:i===this.state.vid?'var(--red)':'var(--fg-3)',pick:()=>this.setState({vid:i,playing:true})})),
+      fieldPhotos:FIELD,
+      homeProjects:projItems.filter(x=>x.raw.status==='Ongoing').slice(0,3).map(card),
+      homeReports:ALL.filter(x=>x.kind==='publications'&&x.raw.cat==='reports').slice(0,3).map(card),
+      homeEssays:ALL.filter(x=>x.kind==='essays').slice(0,3).map(card),
+      socials:[{label:'Instagram',href:'https://www.instagram.com/safarresearch/'},{label:'YouTube',href:'https://www.youtube.com/@SafarResearch'},{label:'LinkedIn',href:'https://www.linkedin.com/company/safar-foundation'}],
+      cycle:[['Listen','Start from what communities name as the problem.'],['Co-design','Shape questions and methods together.'],['Gather','Co-researchers collect the evidence.'],['Reflect','Read the findings together, in the neighbourhood.'],['Act','Take them to the people who decide.']].map(([l,t],i)=>({label:l,text:t,no:'0'+(i+1)})),
+      principles:[['Research with, not on','Co-researchers shape the questions and own the findings.'],['Knowledge goes home','Every finding returns first to the community it came from.'],['Consent is ongoing','People can step back or change what is shared at any stage.'],['Action is an outcome','A project is measured by what changes, not only what is published.']].map(([t,x],i)=>({title:t,text:x,no:'0'+(i+1)})),
+      neighbourhoods:PROJECTS.map(p=>({place:p.place,href:'#/post/'+p.id})),
+      tagLinks,
+      rot:(this.state.rot||0)+'deg',unrot:(-(this.state.rot||0))+'deg',
+      circle:TEAM.map((n,i)=>{const a=(i/TEAM.length)*2*Math.PI-Math.PI/2;return{name:n,x:(50+38*Math.cos(a))+'%',y:(50+38*Math.sin(a))+'%',open:()=>this.setState({bio:n}),pos:POS[n]||'center 25%/cover',photo:PHOTOS[n]?'url("'+PHOTOS[n]+'")':''}}),
+      bio:{open:!!this.state.bio,pos:POS[this.state.bio]||'center 25%/cover',kicker:FELLOWS.some(f=>f.role===this.state.bio||f.name===this.state.bio)?'Researchers & fellows':'Coordinating team',hasSite:!!SITES[this.state.bio],site:SITES[this.state.bio]||'',name:this.state.bio||'',photo:PHOTOS[this.state.bio]?'url("'+PHOTOS[this.state.bio]+'")':'',text:BIOS[this.state.bio]||(FELLOWS.find(f=>f.role===this.state.bio||f.name===this.state.bio)||{}).text||'Bio to be added.'},
+      closeBio:()=>this.setState({bio:null}),
+      fellows:[...FELLOWS].sort((a,b)=>(!a.name-!b.name)||(a.name||a.role).localeCompare(b.name||b.role)).map(f=>({role:f.role,name:f.name||'Name to be added',text:f.text,photo:PHOTOS[f.name]?'url("'+PHOTOS[f.name]+'")':'',open:()=>this.setState({bio:f.name||f.role}),projects:f.links.map(id=>{const p=PROJECTS.find(x=>x.id===id);return p?{title:p.title,href:'#/post/'+id}:null}).filter(Boolean)})),
+      netPeople:FELLOWS.map((f,i)=>({role:f.role,name:f.name||'',x:(16+i*22.67)+'%',y:'24%',open:()=>this.setState({bio:f.name||f.role})})),
+      netProjects:NET_PROJ.map((id,i)=>{const p=PROJECTS.find(x=>x.id===id);return{title:p.title,place:p.place,href:'#/post/'+id,x:netX(i)+'%',y:'74%'}}),
+      netLines:React.createElement('svg',{viewBox:'0 0 100 100',preserveAspectRatio:'none',style:{position:'absolute',inset:0,width:'100%',height:'100%',overflow:'visible'}},
+        FELLOWS.flatMap((f,i)=>f.links.map(id=>React.createElement('line',{key:f.role+id,x1:16+i*22.67,y1:24,x2:netX(NET_PROJ.indexOf(id)),y2:74,stroke:'var(--green)',strokeWidth:3,vectorEffect:'non-scaling-stroke'})))),
+      people:PEOPLE.slice(2).map(([g,ms])=>({group:g,members:ms.map(([r,t,n])=>({role:r,text:t,name:n||'Name to be added'}))})),
+      projectRows:projItems.map(row),
+      pods:PODS.map((d,i)=>{const ps=d.projects.map(id=>projItems.find(x=>x.id===id)).filter(Boolean).map(x=>({...row(x),meta:x.raw.place}));
+        const ppl=(arr,role,n)=>(arr.length?arr:Array(n).fill('')).map(nm=>({name:nm||'Name to be added',role,photo:PHOTOS[nm]?'url("'+PHOTOS[nm]+'")':'',pos:POS[nm]||'center 25%/cover'}));
+        return{no:'0'+(i+1),name:d.name,summary:d.summary,focus:d.focus,bar:{labour:'var(--red)',climate:'var(--green)',land:'var(--ink)'}[d.pillar],
+          teams:[{label:'Research leads',people:ppl(d.leads,'Research lead',1)},{label:'Project members',people:ppl(d.members,'Project member',3)}],
+          projects:ps,count:ps.length,empty:!ps.length}}),
+      pubFilters:PUBTYPES.map(([l,s])=>({label:l,selected:filt[1]===s,go:go(s==='all'?'/publications':'/publications/'+s)})),
+      pubCards:pubList.map(card),pubCount:pubList.length+(pubList.length===1?' publication':' publications'),
+      eventGroups:[{label:'Upcoming',items:evs.filter(x=>x.upcoming).sort((a,b)=>a.date.localeCompare(b.date)).map(evRow)},{label:'Past',items:evs.filter(x=>!x.upcoming).sort((a,b)=>b.date.localeCompare(a.date)).map(evRow)}].map(g=>({...g,empty:!g.items.length})),
+      essayRows:ALL.filter(x=>x.kind==='essays').sort((a,b)=>b.date.localeCompare(a.date)).map(card),
+      partners:[['Community organisations',[{name:'The Workers’ Observatory, Edinburgh',logo:'uploads/pasted-1795457100636-0.png',href:'https://workersobservatory.org/',text:'An Edinburgh-based project to monitor new forms of work in the city and develop tools and tactics to challenge unfair working conditions.'}]],['Universities & research centres',[{name:'STREET Lab',logo:'uploads/pasted-1795456997859-0.png',href:'https://www.streetlab.tech/',text:'Socio-Technical ResistancE and Ethical Technologies Lab — an interdisciplinary research collective at the Faculty of Information, University of Toronto.'}]],['Artists & media',[{name:'DesiData',logo:'uploads/pasted-1795458181404-0.png',href:'https://desidata.github.io',text:'India through maps — a data-mapping project telling stories about the country through its numbers.'}]]].map(([g,items])=>({group:g,items:items.map(i=>({...i,logoBg:'url("'+i.logo+'")'})),slots:items.length?[]:[1,2,3]})),
+      iam:['Community member','Researcher or student','Organisation','Funder','Other'],
+      formWidth:{maxWidth:720},
+      joinOpen:!this.state.joined,joined:this.state.joined,join:()=>this.setState({joined:true}),
+      subOpen:!this.state.subscribed,subscribed:this.state.subscribed,subscribe:()=>this.setState({subscribed:true}),
+      tagRows:tagged.map(x=>({...card(x),kicker:x.section+' · '+x.kicker})),
+      otherTags:tagLinks.filter(t=>t.label!==tagName),
+      post:postV,register:()=>post&&this.setState(s=>({reg:{...s.reg,[post.id]:true}})),
+      toTop:()=>window.scrollTo({top:0,behavior:'smooth'})
+    };
+  }
+}
+</script>
+</body>
+</html>
