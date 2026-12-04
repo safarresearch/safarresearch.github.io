@@ -101,7 +101,7 @@
     #main:focus{outline:none}
     /* Mobile menu: an overlay under the header, so opening/closing it never shifts the page */
     .mobile-nav{position:absolute;top:100%;left:0;right:0;max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;background:var(--ink);border-top:1px solid var(--ink-700);padding:8px clamp(20px,5vw,64px) 20px;display:flex;flex-direction:column;box-shadow:0 12px 24px rgba(0,0,0,.25)}
-    .mobile-nav a[aria-current="page"],.mobile-nav a[aria-current="true"]{color:var(--red)}
+    .mobile-nav a[aria-current="page"],.mobile-nav a[aria-current="true"]{color:var(--red) !important}
     .site-nav a[aria-current="page"]{color:var(--paper)}
     /* Breadcrumb */
     .crumbs ol{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap;font:var(--type-mono);font-size:13px;color:var(--fg-3)}
@@ -1098,7 +1098,8 @@ class Component extends DCLogic {
       const yr=x=>x.date&&x.date!=='9999'?x.date.slice(0,4):'';
       const relMeta=x=>[x.kind==='publications'?shortAuthors(x.raw):x.kind==='research'?x.raw.place:x.kind==='essays'?x.raw.author:x.raw.venue,x.kind==='research'?(yr(x)?'since '+yr(x):''):yr(x)].filter(Boolean).join(' · ');
       postV={
-        html:b&&b.state==='ready'?React.createElement('div',{className:'safar-prose',dangerouslySetInnerHTML:{__html:b.html}}):null,
+        // An essay that opens with its own description would show it twice (it is already under the headline)
+        html:b&&b.state==='ready'?React.createElement('div',{className:'safar-prose',dangerouslySetInnerHTML:{__html:String(b.html).replace(/^\s*<p>([\s\S]*?)<\/p>\s*/,(m,inner)=>{const t=inner.replace(/<[^>]+>/g,'').replace(/&[a-z#0-9]+;/gi,' ').replace(/\s+/g,' ').trim(),d=String(post.excerpt||'').replace(/\s+/g,' ').trim();return d&&t===d?'':m})}}):null,
         photo:photoOf(post),hasPhoto:!!photoOf(post),photoAlt:r.imageAlt||r.alt||'',
         // The summary already sits under the headline, so the body never repeats it
         body:isEssay?(b.state==='ready'?[]:b.state==='error'?['The full text could not be loaded. Please refresh the page to try again.']:['Loading…']):
