@@ -154,7 +154,7 @@
           <div style="font-weight:850;font-size:clamp(28px,4vw,44px);line-height:.95;letter-spacing:-.02em;text-transform:uppercase">Follow us on social media</div>
           <div style="display:flex;gap:12px;flex-wrap:wrap">
             <sc-for list="{{ socials }}" as="s" hint-placeholder-count="3">
-              <a href="{{ s.href }}" target="_blank" rel="noopener" style="display:flex;align-items:center;height:48px;padding:0 20px;border:1px solid var(--white);color:var(--white);text-decoration:none;font:var(--weight-bold) 14px/1 var(--font-ui);letter-spacing:.04em;text-transform:uppercase" style-hover="background:var(--red);border-color:var(--red);color:var(--white)">{{ s.label }}</a>
+              <a href="{{ s.href }}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;height:48px;padding:0 20px;border:1px solid var(--white);color:var(--white);text-decoration:none;font:var(--weight-bold) 14px/1 var(--font-ui);letter-spacing:.04em;text-transform:uppercase" style-hover="background:var(--red);border-color:var(--red);color:var(--white)"><sc-if value="{{ s.ig }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"></rect><circle cx="12" cy="12" r="4.3"></circle><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"></circle></svg></sc-if><sc-if value="{{ s.yt }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path fill-rule="evenodd" d="M5.5 4.5h13a4.5 4.5 0 0 1 4.5 4.5v6a4.5 4.5 0 0 1-4.5 4.5h-13A4.5 4.5 0 0 1 1 15V9a4.5 4.5 0 0 1 4.5-4.5zM9.75 8.5v7l6-3.5z"></path></svg></sc-if><sc-if value="{{ s.li }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path fill-rule="evenodd" d="M4.5 2h15A2.5 2.5 0 0 1 22 4.5v15a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 19.5v-15A2.5 2.5 0 0 1 4.5 2zM7 5.3a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zM5.7 10v8.3h2.6V10zm4.4 0v8.3h2.6v-4.4c0-1.2.5-2 1.5-2s1.4.7 1.4 2v4.4h2.6v-4.9c0-2.4-1-3.6-3-3.6-1.2 0-2.1.6-2.5 1.3V10z"></path></svg></sc-if>{{ s.label }}</a>
             </sc-for>
           </div>
         </div>
@@ -591,8 +591,8 @@
   </main>
 
   <footer style="background:var(--ink);color:var(--paper)">
-    <div style="max-width:1280px;margin:0 auto;padding:72px clamp(20px,5vw,64px) 32px;display:flex;flex-direction:column;gap:56px">
-      <img src="assets/logo-white.png" alt="SAFAR" style="width:min(100%,360px);display:block">
+    <div style="max-width:1280px;margin:0 auto;padding:56px clamp(20px,5vw,64px) 32px;display:flex;flex-direction:column;gap:32px">
+      <img src="assets/logo-white.png" alt="SAFAR" style="width:132px;height:auto;display:block">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:40px">
         <div style="display:flex;flex-direction:column;gap:12px">
           <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--ink-400)">Who we are</span>
@@ -609,7 +609,7 @@
         <div style="display:flex;flex-direction:column;gap:10px">
           <span style="font:var(--type-kicker);letter-spacing:var(--tracking-kicker);text-transform:uppercase;color:var(--ink-400)">Follow SAFAR</span>
           <sc-for list="{{ socials }}" as="s" hint-placeholder-count="3">
-            <a href="{{ s.href }}" target="_blank" rel="noopener" style="font:var(--type-small);color:var(--paper);text-decoration:none" style-hover="color:var(--red)">{{ s.label }}</a>
+            <a href="{{ s.href }}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;font:var(--type-small);color:var(--paper);text-decoration:none" style-hover="color:var(--red)"><sc-if value="{{ s.ig }}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"></rect><circle cx="12" cy="12" r="4.3"></circle><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"></circle></svg></sc-if><sc-if value="{{ s.yt }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path fill-rule="evenodd" d="M5.5 4.5h13a4.5 4.5 0 0 1 4.5 4.5v6a4.5 4.5 0 0 1-4.5 4.5h-13A4.5 4.5 0 0 1 1 15V9a4.5 4.5 0 0 1 4.5-4.5zM9.75 8.5v7l6-3.5z"></path></svg></sc-if><sc-if value="{{ s.li }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path fill-rule="evenodd" d="M4.5 2h15A2.5 2.5 0 0 1 22 4.5v15a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 19.5v-15A2.5 2.5 0 0 1 4.5 2zM7 5.3a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zM5.7 10v8.3h2.6V10zm4.4 0v8.3h2.6v-4.4c0-1.2.5-2 1.5-2s1.4.7 1.4 2v4.4h2.6v-4.9c0-2.4-1-3.6-3-3.6-1.2 0-2.1.6-2.5 1.3V10z"></path></svg></sc-if>{{ s.label }}</a>
           </sc-for>
         </div>
         <div style="display:flex;flex-direction:column;gap:10px">
@@ -778,7 +778,7 @@ class Component extends DCLogic {
       homeProjects:projItems.filter(x=>x.raw.status==='Ongoing').slice(0,3).map(card),
       homeReports:ALL.filter(x=>x.kind==='publications'&&x.raw.cat==='reports').slice(0,3).map(card),
       homeEssays:ALL.filter(x=>x.kind==='essays').slice(0,3).map(card),
-      socials:[{label:'Instagram',href:'https://www.instagram.com/safarresearch/'},{label:'YouTube',href:'https://www.youtube.com/@SafarResearch'},{label:'LinkedIn',href:'https://www.linkedin.com/company/safar-foundation'}],
+      socials:[{label:'Instagram',href:'https://www.instagram.com/safarresearch/',ig:true,yt:false,li:false},{label:'YouTube',href:'https://www.youtube.com/@SafarResearch',ig:false,yt:true,li:false},{label:'LinkedIn',href:'https://www.linkedin.com/company/safar-foundation',ig:false,yt:false,li:true}],
       cycle:[['Listen','Start from what communities name as the problem.'],['Co-design','Shape questions and methods together.'],['Gather','Co-researchers collect the evidence.'],['Reflect','Read the findings together, in the neighbourhood.'],['Act','Take them to the people who decide.']].map(([l,t],i)=>({label:l,text:t,no:'0'+(i+1)})),
       principles:[['Research with, not on','Co-researchers shape the questions and own the findings.'],['Knowledge goes home','Every finding returns first to the community it came from.'],['Consent is ongoing','People can step back or change what is shared at any stage.'],['Action is an outcome','A project is measured by what changes, not only what is published.']].map(([t,x],i)=>({title:t,text:x,no:'0'+(i+1)})),
       neighbourhoods:PROJECTS.map(p=>({place:p.place,href:'#/post/'+p.id})),
