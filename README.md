@@ -22,3 +22,7 @@ To publish, add a file to the right folder and commit it. The site updates itsel
 **See [PUBLISHING.md](PUBLISHING.md) for the full, step-by-step guide.**
 
 `data/content-index.json` is generated automatically by the *Update content index* GitHub Action, so don't edit it by hand.
+
+## Research Hub
+
+The team's private workspace (projects, tasks, chat, brainstorms, Zotero library and PDFs) runs inside Claude at <https://claude.ai/artifact/Y7CC6b7D6KPBk3LL7Upvtg>. The footer's **Team login** link opens it. A backup of its source code is in [`research-hub/`](research-hub/README.md).
