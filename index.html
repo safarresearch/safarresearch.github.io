@@ -1029,7 +1029,7 @@ const HEADS={
  essays:['Interviews & Essays','Reflections, conversations and field notes from the research.'],
  community:['Community & Network','Partners, co-researchers and supporters. Join us.']};
 const NAV=[['About','about'],['People','people'],['Research','research'],['Publications','publications'],['Events','events'],['Interviews & Essays','essays'],['Community & Network','community']];
-const TEAM=['Ashique Ali Thuppilikkat','Aditya Nayak','Aditi Vashishta','Arun Kumar','Soham Bhattacharya','Debodeep Banerjee','Dipsita Dhar'];
+const TEAM=['Ashique Ali Thuppilikkat','Aditi Vashishta','Arun Kumar','Soham Bhattacharya','Debodeep Banerjee','Dipsita Dhar'];
 // No one is first: the circle starts from a different person on every visit
 const TEAM_START=Math.floor(Math.random()*TEAM.length);
 const RING=TEAM.map((_,i)=>TEAM[(i+TEAM_START)%TEAM.length]);
@@ -1041,17 +1041,16 @@ const FELLOWS=[
 const NET_PROJ=['unions-digital-labour-platforms','environmental-hazards-digital-labour','solidarity-economies'];
 const netX=i=>(100/NET_PROJ.length)*(i+0.5);
 const POS={'Arun Kumar':'50% 18%/170% auto','Aditi Vashishta':'50% 25%/140% auto','Soham Bhattacharya':'52% 20%/150% auto','Dipsita Dhar':'53% 11%/260% auto'};
-const PHOTOS={'Arun Kumar':'uploads/pasted-1795456288521-0.png','Aditi Vashishta':'uploads/pasted-1795456220445-0.png','Soham Bhattacharya':'uploads/DSC_2740-01-E.jpeg.webp','Dipsita Dhar':'uploads/WhatsApp Image 2026-11-23 at 23.07.52.jpeg','Aditya Nayak':'uploads/FIMS.jpg','Ashique Ali Thuppilikkat':'uploads/profile.jpeg'};
-const SITES={'Debodeep Banerjee':'https://debodeep94.github.io/index.html','Aditya Nayak':'https://adityanayak-info.github.io','Ashique Ali Thuppilikkat':'https://ashiquealit.github.io'};
+const PHOTOS={'Arun Kumar':'uploads/pasted-1795456288521-0.png','Aditi Vashishta':'uploads/pasted-1795456220445-0.png','Soham Bhattacharya':'uploads/DSC_2740-01-E.jpeg.webp','Dipsita Dhar':'uploads/WhatsApp Image 2026-11-23 at 23.07.52.jpeg','Ashique Ali Thuppilikkat':'uploads/profile.jpeg'};
+const SITES={'Debodeep Banerjee':'https://debodeep94.github.io/index.html','Ashique Ali Thuppilikkat':'https://ashiquealit.github.io'};
 const BIOS={'Debodeep Banerjee':'Debodeep is a PhD researcher in Artificial Intelligence at the University of Trento and the University of Pisa. He works at the intersection of human-centred AI, machine learning and decision-making.',
-'Aditya Nayak':'Aditya is a PhD student at the University of Pittsburgh and an HCI researcher. He uses participatory design methods to build community-centred capacity for responsible technology development and deployment.',
 'Ashique Ali Thuppilikkat':'Ashique is a PhD candidate at the Faculty of Information, University of Toronto, and a researcher at STREET Lab. His work focuses on the role of technology in worker resistance and unionisation amid the platformisation of urban life — how digital tools can help unions and workers on location-based labour platforms organise against algorithmic management and environmental hazards.',
 'Aditi Vashishta':'Aditi is a PhD student at Western University in London, Ontario, Canada, and a Human–Computer Interaction (HCI) researcher working on wellness technologies. She uses anthropological methods to study problems of information science and social computing.'};
 const PEOPLE=[
  ['Coordinating team',[['Founder & Director','Leads SAFAR’s research agenda and partnerships.'],['Research Coordinator','Keeps projects, methods and ethics on track.'],['Community Engagement Lead','Builds and holds relationships in each neighbourhood.'],['Communications & Archives','Edits publications and keeps the archive.']]],
  ['Researchers & fellows',[['Research Fellow, Climate & Labour','Works on Environmental Hazards & Digital Labour and Solidarity Economies.'],['Research Fellow, Platform Labour','Works on Unions & Digital Labour Platforms and Environmental Hazards & Digital Labour.'],['Visual Researcher','Photography, film and comics with co-researchers.'],['Mapping & Data Associate','Maps, data tools and the route map.']]],
  ['Community co-researchers',[['Union co-researchers','App-cab, auto-rickshaw and delivery workers and their unions in Kolkata and Delhi.'],['Rider researchers','Gig workers documenting heat, air pollution and pay.'],['Cooperative researchers','Members of cooperatives and solidarity enterprises in Kerala.']]],
- ['Advisory circle',[['Advisor','Assistant Professor, Department of Computer Science, University of Pittsburgh.','Aakash Gautam'],['Advisor','Assistant Professor, Faculty of Information, University of Toronto, Canada.','Priyank Chandra']]]];
+ ['Advisory circle',[['Advisor','Assistant Professor, Faculty of Information, University of Toronto, Canada.','Priyank Chandra']]]];
 
 class Component extends DCLogic {
   state={route:parse(),w:window.innerWidth,vid:0,playing:false,menu:false,pubOpen:false,joined:false,subscribed:false,reg:{}};
