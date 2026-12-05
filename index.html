@@ -205,7 +205,7 @@
           <a class="hero-cycle" href="#/about" aria-label="How we work: listen, co-design, gather, reflect, act, and act returns to listen. Read more on the About page.">
             <span class="hero-cycle-ring" aria-hidden="true"></span>
             <span class="hero-cycle-hub" aria-hidden="true">Act returns<br>to listen</span>
-            <sc-for list="{{ cycle }}" as="c" hint-placeholder-count="5">
+            <sc-for list="{{ heroCycle }}" as="c" hint-placeholder-count="5">
               <span class="hero-cycle-node" aria-hidden="true" style="left:{{ c.x }};top:{{ c.y }}"><small>{{ c.no }}</small><b>{{ c.label }}</b></span>
             </sc-for>
           </a>
@@ -1184,7 +1184,7 @@ class Component extends DCLogic {
       principles:[['Research with, not on','Co-researchers shape the questions and own the findings.'],['Knowledge goes home','Every finding returns first to the community it came from.'],['Consent is ongoing','People can step back or change what is shared at any stage.'],['Action is an outcome','A project is measured by what changes, not only what is published.']].map(([t,x],i)=>({title:t,text:x,no:'0'+(i+1)})),
       neighbourhoods:PROJECTS.map(p=>({place:p.place,href:'#/post/'+p.id})),
       tagLinks,
-      cycle:['Listen','Co-design','Gather','Reflect','Act'].map((l,i)=>{const a=(i/5)*2*Math.PI-Math.PI/2;return{label:l,no:'0'+(i+1),x:(50+38*Math.cos(a)).toFixed(2)+'%',y:(50+38*Math.sin(a)).toFixed(2)+'%'}}),
+      heroCycle:['Listen','Co-design','Gather','Reflect','Act'].map((l,i)=>{const a=(i/5)*2*Math.PI-Math.PI/2;return{label:l,no:'0'+(i+1),x:(50+38*Math.cos(a)).toFixed(2)+'%',y:(50+38*Math.sin(a)).toFixed(2)+'%'}}),
       rot:(this.state.rot||0)+'deg',unrot:(-(this.state.rot||0))+'deg',
       circle:RING.map((n,i)=>{const a=(i/RING.length)*2*Math.PI-Math.PI/2;return{name:n,label:n+': read bio',x:(50+38*Math.cos(a))+'%',y:(50+38*Math.sin(a))+'%',open:()=>this.setState({bio:n}),pos:POS[n]||'center 25%/cover',photo:PHOTOS[n]?'url("'+PHOTOS[n]+'")':''}}),
       bio:{open:!!this.state.bio,pos:POS[this.state.bio]||'center 25%/cover',kicker:FELLOWS.some(f=>f.role===this.state.bio||f.name===this.state.bio)?'Researchers & fellows':'Coordinating team',hasSite:!!SITES[this.state.bio],site:SITES[this.state.bio]||'',name:this.state.bio||'',photo:PHOTOS[this.state.bio]?'url("'+PHOTOS[this.state.bio]+'")':'',text:BIOS[this.state.bio]||(FELLOWS.find(f=>f.role===this.state.bio||f.name===this.state.bio)||{}).text||'Bio to be added.'},
