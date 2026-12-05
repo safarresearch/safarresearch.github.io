@@ -12,3 +12,10 @@ If you open `research-hub/index.html` on GitHub Pages it will load, but it will 
 None of the team's data (messages, tasks, files) is kept in this repository; only the page's code.
 
 To change the hub, edit it in Claude and copy the new `index.html` back here, so this backup stays current.
+
+## Icon
+
+`icon/` holds the hub's seal and app icon: an open book with a road running from its spine to a rising sun (*safar*, a journey), in SAFAR ink and labour red.
+
+- `safar-hub-seal.svg` / `-1024.png`: the round seal with "SAFAR · Research Hub", for the welcome screen, slides and print.
+- `safar-hub-icon.svg`, `safar-hub-icon-rounded.svg` and the PNG sizes (1024, 512, 192, 180, 64): the app icon without lettering, for phone home screens, favicons and profile pictures.
