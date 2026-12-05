@@ -1,8 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SAFAR Research Hub</title>
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:opsz,wght@8..60,600..700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm working tool for an eight-person research collective
    IDEA: the collective's shared desk: progress, conversation, ideas and the reading shelf in one place
@@ -13,6 +16,19 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+.gate{position:fixed;inset:0;z-index:80;background:#F4F2EC;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));transition:opacity .35s ease}
+.gate.out{opacity:0;pointer-events:none}
+.gate img{width:min(220px,56vw);height:auto;margin-bottom:28px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.08))}
+.gate h1{font:700 clamp(30px,8vw,44px)/1.05 "Source Serif 4",Georgia,serif;letter-spacing:-.01em;margin:0 0 10px}
+.gate .sub{font-size:17px;color:#3a3a3a;margin:0 0 28px}
+.gate .st{font-size:16px;color:#111;min-height:1.5em;max-width:34ch;margin:0 0 6px}
+.gate .st.err{color:#A30E2C;font-weight:600}
+.gate .fine{font-size:14px;color:#666;margin-top:22px}
+.gate .spin{width:22px;height:22px;border:3px solid #ddd;border-top-color:#D2143A;border-radius:50%;animation:sp 0.9s linear infinite;margin:0 auto 12px}
+.gate .go{margin-top:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.gate{transition:none}.gate .spin{animation:none}}
+.brand .em{display:none}
 .bnav,.more{display:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{margin:0;line-height:1.1}
@@ -152,7 +168,7 @@ pre.bib{white-space:pre-wrap;font:13px/1.45 ui-monospace,Menlo,monospace;backgro
 @media(max-width:900px){
 .app{grid-template-columns:minmax(0,1fr)}
 aside{position:sticky;top:0;height:auto;z-index:20;flex-direction:row;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
-.brand{padding:0;display:flex;align-items:baseline;gap:10px}.brand img{height:20px;margin:0}.brand small{display:inline;font-size:11px}
+.brand{padding:0;display:flex;align-items:center;gap:10px}.brand img{height:20px;margin:0}.brand .em{display:block;height:30px;width:30px;border-radius:50%}.brand small{display:inline;font-size:11px}
 .nav,.me{display:none}
 .bnav{position:fixed;left:0;right:0;bottom:0;z-index:35;background:#000;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);border-top:1px solid #222}
 .bnav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;background:none;border:0;color:#bbb;font:600 11px Archivo,sans-serif;cursor:pointer;border-top:3px solid transparent}
@@ -183,7 +199,8 @@ main{padding-bottom:170px}
 @media(min-width:601px){.mask{place-items:center}}
 </style></head><body>
 <div class="app">
-<aside><div class="brand"><img src="img/logo-white.png" alt="SAFAR" width="1200" height="290"><small>Research hub</small></div><nav class="nav" id="nav" aria-label="Sections"></nav><div class="me" id="me"></div></aside>
+<div class="gate" id="gate" role="status" aria-live="polite"><img src="img/seal.png" alt="" width="480" height="480"><h1>SAFAR Research Hub</h1><p class="sub">Private workspace of the SAFAR collective.</p><div class="spin" id="gspin"></div><p class="st" id="gst">Opening the hub…</p><p class="fine">Only invited team members can see anything here.</p></div>
+<aside><div class="brand"><img class="em" src="img/emblem-96.png" alt="" width="96" height="96"><img src="img/logo-white.png" alt="SAFAR" width="1200" height="290"><small>Research hub</small></div><nav class="nav" id="nav" aria-label="Sections"></nav><div class="me" id="me"></div></aside>
 <main>
 <div class="note" id="note">Loading shared data…</div>
 <div class="topbar"><h1 id="title">Dashboard</h1>
@@ -520,14 +537,19 @@ try{lastSeen=JSON.parse(localStorage.getItem('safar-seen')||'{}')||{}}catch(_){}
 {const hs=location.hash.slice(1);if(TABS.some(t=>t[0]===hs))tab=hs}
 render();
 
+/* ---------- welcome screen ---------- */
+function gate(msg,stay){const g=$('#gate');if(!g)return;if(stay){$('#gspin').hidden=true;const st=$('#gst');st.textContent=msg;st.classList.add('err');return}
+g.classList.add('out');setTimeout(()=>{g.hidden=true},400)}
+setTimeout(()=>{if(!db&&$('#gate')&&!$('#gate').hidden&&!$('#gst').classList.contains('err'))$('#gst').textContent='Still connecting… this can take a few seconds on mobile data.'},6000);
+
 /* ---------- data ---------- */
 (async()=>{db=await claude.use('db');
-if(!db){note('Shared data is not available here. Open this page on claude.ai while signed in.');canWrite=false;render();return}
+if(!db){gate('Open this link in the Claude app or on claude.ai, signed in with the account your team invited.',true);note('Shared data is not available here. Open this page on claude.ai while signed in.');canWrite=false;render();return}
 user=await claude.use('user');
 if(user){try{me=await user.id();if(await user.can('data.write')===false)canWrite=false;const v=await user.me();if(v&&v.id){$('#me').innerHTML=`<img src="${h(v.avatarUrl)}" alt=""><span>Signed in as<br><b style="color:#fff">${h(v.name||'you')}</b></span>`}}catch(_){}}
 try{assets=await claude.use('assets')}catch(_){assets=null}
-const timer=setTimeout(()=>{if(!loaded)note('Can’t reach the shared data yet. It will load by itself once the connection is back.')},1e4);
-const done=s=>{if(!s.metadata.fromCache&&!loaded){loaded=true;clearTimeout(timer);note('')}};
+const timer=setTimeout(()=>{if(!loaded){note('Can’t reach the shared data yet. It will load by itself once the connection is back.');gate('')}},1e4);
+const done=s=>{if(!s.metadata.fromCache&&!loaded){loaded=true;clearTimeout(timer);note('');gate('')}};
 const err=k=>e=>{clearTimeout(timer);note('Could not load '+k+' ('+e.code+').')};
 for(const k of COLS)db.collection(k).onSnapshot(s=>{D[k]=s.docs.map(d=>({id:d.id,...d.data()}));done(s);softRender()},err(k));
 db.collection('chat').orderBy('ts','desc').limit(600).onSnapshot(s=>{D.chat=s.docs.map(d=>({id:d.id,...d.data()})).reverse();done(s);if(tab==='chat'&&$('#mask').hidden)render();else softRender()},err('chat'));
