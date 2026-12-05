@@ -1,6 +1,6 @@
 // SAFAR Research Hub service worker: makes the hub installable and lets it open without a connection.
 // Data itself lives in Firestore, which keeps its own offline copy; this file only caches the app's files.
-const V = 'safar-hub-v5';
+const V = 'safar-hub-v6';
 const SHELL = ['./', 'index.html', 'firebase-config.js', 'firebase-adapter.js', 'manifest.webmanifest',
   'img/seal.png', 'img/logo-white.png', 'img/emblem-96.png', 'img/icon-192.png', 'img/icon-512.png'];
 
