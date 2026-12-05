@@ -26,6 +26,8 @@
 .gate .fine{font-size:14px;color:#666;margin-top:22px}
 .gate .spin{width:22px;height:22px;border:3px solid #ddd;border-top-color:#D2143A;border-radius:50%;animation:sp 0.9s linear infinite;margin:0 auto 12px}
 .gate .go{margin-top:8px}
+.gbtn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 26px;border:1px solid #cfcfcf;border-radius:999px;background:#fff;color:#111;font:600 17px Archivo,system-ui,sans-serif;cursor:pointer;margin:0 0 16px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.gbtn:hover{border-color:#999}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.gate{transition:none}.gate .spin{animation:none}}
 .brand .em{display:none}
@@ -215,6 +217,12 @@ main{padding-bottom:170px}
 <input type="file" id="pdfs" accept="application/pdf,.pdf" multiple hidden>
 <div class="toast" id="toast" role="status"></div>
 <script>
+/* Outside Claude (on the SAFAR website) the hub connects to Firebase instead. */
+if(!window.claude){let res;const ready=new Promise(r=>res=r);window.__safarResolve=v=>res(v);
+window.claude={use:async n=>{const s=await ready;return s?(s[n]||null):null}};
+const c=document.createElement('script');c.src='firebase-config.js';c.onload=c.onerror=()=>{const m=document.createElement('script');m.type='module';m.src='firebase-adapter.js';m.onerror=()=>res(null);document.head.appendChild(m)};document.head.appendChild(c)}
+</script>
+<script>
 {
 /* ---------- config ---------- */
 const PST=['Lead','Proposal','Active','On hold','Completed'];
@@ -250,7 +258,7 @@ const fd=d=>d?new Date(d+'T00:00').toLocaleDateString('en-IN',{day:'numeric',mon
 const days=d=>Math.round((new Date(d+'T00:00')-new Date(today()+'T00:00'))/864e5);
 const ini=s=>String(s||'?').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
 const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
-const blob=id=>/^[A-Za-z0-9_-]{8,64}$/.test(id||'')?'/_blob/'+id:'';
+const blob=id=>/^https:\/\/firebasestorage\.googleapis\.com\//.test(id||'')?id:/^[A-Za-z0-9_-]{8,64}$/.test(id||'')?'/_blob/'+id:'';
 const tagsOf=s=>String(s||'').split(',').map(t=>t.trim()).filter(Boolean);
 const open=p=>p.status!=='Completed';
 const mine=(r,p)=>p.lead===r||(p.team||[]).includes(r);
@@ -544,7 +552,7 @@ setTimeout(()=>{if(!db&&$('#gate')&&!$('#gate').hidden&&!$('#gst').classList.con
 
 /* ---------- data ---------- */
 (async()=>{db=await claude.use('db');
-if(!db){gate('Open this link in the Claude app or on claude.ai, signed in with the account your team invited.',true);note('Shared data is not available here. Open this page on claude.ai while signed in.');canWrite=false;render();return}
+if(!db){if(!window.__safarResolve)gate('Open this link in the Claude app or on claude.ai, signed in with the account your team invited.',true);note('Shared data is not available here. Open this page on claude.ai while signed in.');canWrite=false;render();return}
 user=await claude.use('user');
 if(user){try{me=await user.id();if(await user.can('data.write')===false)canWrite=false;const v=await user.me();if(v&&v.id){$('#me').innerHTML=`<img src="${h(v.avatarUrl)}" alt=""><span>Signed in as<br><b style="color:#fff">${h(v.name||'you')}</b></span>`}}catch(_){}}
 try{assets=await claude.use('assets')}catch(_){assets=null}
