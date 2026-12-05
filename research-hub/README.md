@@ -1,4 +1,9 @@
-# SAFAR Research Hub — source code
+# SAFAR Research Hub
+
+Live at **https://safarresearch.github.io/research-hub/** — team members sign in with Google.
+The website version stores its data in the team's Firebase project; see [SETUP.md](SETUP.md) to connect it (one-time).
+The same page also runs inside Claude as an artifact, with Claude's own storage. The two keep separate data.
+
 
 This folder is a **backup of the source code** of the SAFAR Research Hub, the team's private workspace:
 projects and progress, tasks, teams, chat, brainstorms, the shared library (Zotero import and PDFs), documents and outputs.

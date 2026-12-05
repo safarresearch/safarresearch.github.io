@@ -1,0 +1,13 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function member() {
+      return request.auth != null
+        && firestore.exists(/databases/(default)/documents/allow/$(request.auth.token.email.lower()));
+    }
+    match /files/{name} {
+      allow read: if member();
+      allow write: if member() && request.resource.size < 20 * 1024 * 1024;
+    }
+  }
+}

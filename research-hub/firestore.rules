@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // A team member is a signed-in Google account whose email has a document in /allow
+    // (document ID = the email in lower case). Add or remove people there.
+    function member() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(database)/documents/allow/$(request.auth.token.email.lower()));
+    }
+    // Each person may check only their own entry; nobody can edit the list from the hub.
+    match /allow/{email} {
+      allow read: if request.auth != null && request.auth.token.email.lower() == email;
+      allow write: if false;
+    }
+    // Everything else (projects, tasks, chat, ideas, library…) is for team members only.
+    match /{coll}/{id} {
+      allow read, write: if coll != 'allow' && member();
+    }
+  }
+}
