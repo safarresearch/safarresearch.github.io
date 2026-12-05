@@ -2,8 +2,11 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SAFAR Research Hub</title>
 <link rel="icon" href="img/icon-192.png">
-<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="SAFAR Hub">
+<meta name="application-name" content="SAFAR Hub"><meta name="description" content="Private research workspace of the SAFAR collective.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:opsz,wght@8..60,600..700&display=swap" rel="stylesheet">
 <style>
@@ -199,17 +202,57 @@ main{padding-bottom:170px}
 .fab.hide-m{display:none}
 }
 @media(min-width:601px){.mask{place-items:center}}
+
+/* ---------- v5 refinements ---------- */
+.ttl{display:grid;gap:4px}
+.topbar h1.greet{font:700 clamp(28px,3.2vw,40px)/1.1 "Source Serif 4",Georgia,serif;text-transform:none;letter-spacing:-.015em}
+.tsub{margin:0;color:var(--mute);font-size:15px}
+.tsub b.late{font-weight:700}
+.offline{background:var(--ink);color:var(--bg);padding:10px 14px;margin-bottom:14px;font-size:14px;font-weight:600}
+.btn,.stat,.card,.chips button,.nav button,.bnav button,.mv button,.vote,.li{transition:background-color .15s,border-color .15s,color .15s,transform .08s}
+.btn:active,.stat:active,.card:active,.mv button:active,.vote:active{transform:translateY(1px)}
+.stat:hover{border-color:var(--ink)}
+.stat b{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.box h2,.sec h2{letter-spacing:-.005em}
+.fab .plus{font-size:20px;line-height:1;font-weight:800}
+.instb{display:flex;gap:10px;align-items:center;width:100%;margin:10px 0 4px;padding:12px;border:1px solid #333;background:#0d0d0d;color:#fff;font:700 14px Archivo,sans-serif;text-align:left;cursor:pointer}
+.instb:hover{border-color:var(--red)}
+.instb small{display:block;font-weight:500;font-size:12px;color:#999}
+ol.steps{padding-left:22px;margin:14px 0 0;display:grid;gap:10px;font-size:16px}
+ol.steps svg{vertical-align:-3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(display-mode:standalone){body{-webkit-tap-highlight-color:transparent}.topbar{padding-top:env(safe-area-inset-top)}}
+@media(max-width:900px){
+ .topbar{margin-bottom:16px}
+ .fab{width:58px;height:58px;min-height:0;padding:0;justify-content:center;box-shadow:3px 3px 0 var(--ink)}
+ .fab .fl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .fab .plus{font-size:30px;font-weight:600}
+ .more{grid-template-columns:repeat(4,minmax(0,1fr))}
+ @media(display-mode:standalone){.topbar{padding-top:0}}
+}
+@media(max-width:600px){
+ main{padding-top:16px}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+ .stat{padding:10px 10px 12px}
+ .stat b{font-size:26px}
+ .stat span{font-size:12.5px;line-height:1.25;display:block;margin-top:2px}
+ .box{padding:14px}
+ .row{grid-template-columns:minmax(0,1fr) 3em;row-gap:4px;padding:6px 0}
+ .row>span:first-child{grid-column:1/-1;white-space:normal}
+ .tsub{font-size:14px}
+ .more{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 </style></head><body>
 <div class="app">
 <div class="gate" id="gate" role="status" aria-live="polite"><img src="img/seal.png" alt="" width="480" height="480"><h1>SAFAR Research Hub</h1><p class="sub">Private workspace of the SAFAR collective.</p><div class="spin" id="gspin"></div><p class="st" id="gst">Opening the hub…</p><p class="fine">Only invited team members can see anything here.</p></div>
-<aside><div class="brand"><img class="em" src="img/emblem-96.png" alt="" width="96" height="96"><img src="img/logo-white.png" alt="SAFAR" width="1200" height="290"><small>Research hub</small></div><nav class="nav" id="nav" aria-label="Sections"></nav><div class="me" id="me"></div></aside>
+<aside><div class="brand"><img class="em" src="img/emblem-96.png" alt="" width="96" height="96"><img src="img/logo-white.png" alt="SAFAR" width="1200" height="290"><small>Research hub</small></div><nav class="nav" id="nav" aria-label="Sections"></nav><div id="inst"></div><div class="me" id="me"></div></aside>
 <main>
-<div class="note" id="note">Loading shared data…</div>
-<div class="topbar"><h1 id="title">Dashboard</h1>
+<div class="note" id="note"></div><div class="offline" id="offline" hidden>You’re offline. You can keep working; changes sync when you’re back online.</div>
+<div class="topbar"><div class="ttl"><h1 id="title">Dashboard</h1><p class="tsub" id="tsub" hidden></p></div>
 <label class="gsearch"><span style="position:absolute;left:-9999px">Search everything</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="gq" type="search" placeholder="Search everything" autocomplete="off"></label></div>
 <div id="view"></div>
 </main></div>
-<button class="btn pri fab" id="fab">+ New</button>
+<button class="btn pri fab" id="fab"><span class="plus" aria-hidden="true">+</span><span class="fl">New</span></button>
 <div class="more" id="more" hidden></div>
 <nav class="bnav" id="bnav" aria-label="Sections"></nav>
 <div class="mask" id="mask" hidden><form class="sheet" id="form" novalidate></form></div>
@@ -220,6 +263,8 @@ main{padding-bottom:170px}
 /* Outside Claude (on the SAFAR website) the hub connects to Firebase instead. */
 if(!window.claude){let res;const ready=new Promise(r=>res=r);window.__safarResolve=v=>res(v);
 window.claude={use:async n=>{const s=await ready;return s?(s[n]||null):null}};
+const ml=document.createElement('link');ml.rel='manifest';ml.href='manifest.webmanifest';document.head.appendChild(ml);
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 const c=document.createElement('script');c.src='firebase-config.js';c.onload=c.onerror=()=>{const m=document.createElement('script');m.type='module';m.src='firebase-adapter.js';m.onerror=()=>res(null);document.head.appendChild(m)};document.head.appendChild(c)}
 </script>
 <script>
@@ -245,7 +290,8 @@ const ONE={projects:'project',tasks:'task',teams:'team',docs:'document',refs:'re
 const TABS=[['dashboard','Dashboard','M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z'],['projects','Projects','M3 7h18v13H3zM8 7V4h8v3'],['tasks','Tasks','M4 6h16M4 12h16M4 18h10'],['chat','Chat','M4 4h16v12H8l-4 4z'],['ideas','Brainstorm','M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0012 3z'],['refs','Library','M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 3 15.5-3.5 1z'],['docs','Documents','M6 2h9l5 5v15H6zM14 2v6h6'],['outputs','Outputs','M12 3l3 6 6 .9-4.5 4.3 1 6.3L12 17.6 6.5 20.5l1-6.3L3 9.9 9 9z'],['teams','Teams','M3 20v-1a5 5 0 015-5h2M8 11a4 4 0 100-8 4 4 0 000 8zM16 21v-1a4 4 0 014-4M17 13a3 3 0 100-6 3 3 0 000 6z'],['researchers','People','M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-6 7-6s7 2 7 6']];
 const COLS=['projects','tasks','teams','docs','refs','outputs','researchers','boards','ideas'];
 const D={chat:[]};COLS.forEach(k=>D[k]=[]);
-let tab='dashboard',pid=null,q='',gq='',flt={},db=null,assets=null,user=null,me=null,canWrite=true,loaded=false;
+let myName='',tab=(()=>{try{const g=new URLSearchParams(location.search).get('go')||location.hash.slice(1);return /^[a-z]{3,12}$/.test(g)?g:'dashboard'}catch(_){return'dashboard'}})(),pid=null,q='',gq='',flt={},db=null,assets=null,user=null,me=null,canWrite=true,loaded=false;
+if(!TABS.some(t=>t[0]===tab))tab='dashboard';
 let ch='general',board=null,names={},lastSeen={},moreOpen=false;
 
 /* ---------- helpers ---------- */
@@ -406,6 +452,15 @@ return ''}
 function searchAll(){const s=gq.trim();const hits=[...COLS.flatMap(k=>D[k].filter(x=>match(x,s)).map(x=>({k,x}))),...D.chat.filter(m=>String(m.text).toLowerCase().includes(s.toLowerCase())).map(x=>({k:'chat',x}))].slice(0,100);
 return `<p><button class="btn sm ghost" id="clearg">← Clear search</button></p>${hits.length?`<p class="meta">${hits.length} result${hits.length===1?'':'s'} for “${h(s)}”</p>`+hits.map(({k,x})=>`<button class="li" ${k==='projects'?`data-p="${h(x.id)}"`:k==='chat'?`data-ch="${h(x.ch)}"`:k==='boards'?`data-board="${h(x.id)}"`:`data-e="${k}" data-id="${h(x.id)}"`} style="grid-template-columns:8em minmax(0,1fr)"><span class="pill">${h(ONE[k])}</span><span><b>${h(String(x.title||x.name||x.text||'').slice(0,160))}</b>${x.project?`<br><span class="meta">${h(nm('projects',x.project))}</span>`:k==='chat'?`<br><span class="meta">${h(who(x.uid))} in ${h(chName(x.ch))}</span>`:''}</span></button>`).join(''):empty('Nothing found.')}`}
 
+/* ---------- app install & connection ---------- */
+let instEvt=null;const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const iOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const canInstall=()=>!window.__safarResolve?false:!standalone()&&(!!instEvt||iOS);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;render()});
+addEventListener('appinstalled',()=>{instEvt=null;toast('Installed. Open SAFAR Hub from your home screen or dock.');render()});
+async function install(){if(instEvt){instEvt.prompt();try{await instEvt.userChoice}catch(_){}instEvt=null;render();return}
+$('#form').innerHTML=(`<h2>Install SAFAR Hub</h2><ol class="steps"><li>Tap the <b>Share</b> button <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5M5 13v8h14v-8"/></svg> in Safari’s toolbar.</li><li>Choose <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. The hub then opens full-screen like any other app.</li></ol><div class="acts"><span></span><div><button type="button" class="btn pri" id="cancel">Got it</button></div></div>`);cur=null;$('#mask').hidden=false}
+const online=()=>{$('#offline').hidden=navigator.onLine};addEventListener('online',online);addEventListener('offline',online);online();
 /* ---------- render ---------- */
 function render(){
 const counts={projects:D.projects.filter(open).length,tasks:D.tasks.filter(t=>t.status!=='Done').length,docs:D.docs.length,refs:D.refs.length,outputs:D.outputs.length,teams:D.teams.length,researchers:D.researchers.length,ideas:D.ideas.filter(i=>i.col!=='Parked').length};
@@ -414,11 +469,17 @@ $('#nav').innerHTML=TABS.map(([k,l,ic])=>`<button data-go="${k}" aria-current="$
 const ic=d=>`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${d}"/></svg>`;
 const PRI=['dashboard','projects','tasks','chat'],inMore=!PRI.includes(tab);
 $('#bnav').innerHTML=TABS.filter(t=>PRI.includes(t[0])).map(([k,l,d])=>`<button data-go="${k}" aria-current="${tab===k}">${ic(d)}${k==='dashboard'?'Home':l}${k==='chat'&&anyUnread?'<span class="dot" aria-label="new messages"></span>':''}</button>`).join('')+`<button id="moreBtn" aria-expanded="${moreOpen}" aria-controls="more" aria-current="${inMore&&!moreOpen}">${ic('M5 12h.01M12 12h.01M19 12h.01')}${inMore?h(TABS.find(t=>t[0]===tab)[1]):'More'}</button>`;
-$('#more').hidden=!moreOpen;$('#more').innerHTML=TABS.filter(t=>!PRI.includes(t[0])).map(([k,l,d])=>`<button data-go="${k}" aria-current="${tab===k}">${ic(d)}${l}</button>`).join('');
+const IN='M12 3v12M7 10l5 5 5-5M4 21h16';$('#more').hidden=!moreOpen;$('#more').innerHTML=TABS.filter(t=>!PRI.includes(t[0])).map(([k,l,d])=>`<button data-go="${k}" aria-current="${tab===k}">${ic(d)}${l}</button>`).join('')+(canInstall()?`<button data-install>${ic(IN)}Install app</button>`:'');
+$('#inst').innerHTML=canInstall()?`<button class="instb" data-install>${ic(IN)}<span>Install the app<small>Opens in its own window</small></span></button>`:'';
 const p=pid&&get('projects',pid);
-$('#title').textContent=gq.trim()?'Search':p?'Project':TABS.find(t=>t[0]===tab)[1];
+const home=tab==='dashboard'&&!gq.trim();$('#title').classList.toggle('greet',home);$('#tsub').hidden=!home;
+if(home){const hr=new Date().getHours(),first=String(myName||'').trim().split(/\s+/)[0];$('#title').textContent=(hr<5?'Working late':hr<12?'Good morning':hr<17?'Good afternoon':'Good evening')+(first&&first!=='you'?', '+first:'');
+const ot=D.tasks.filter(t=>t.status!=='Done'),lt=ot.filter(t=>t.due&&days(t.due)<0).length,wk=ot.filter(t=>t.due&&days(t.due)>=0&&days(t.due)<=7).length;
+$('#tsub').innerHTML=h(new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}))+(lt?` · <b class="late">${lt} overdue</b>`:'')+(wk?` · ${wk} due this week`:'')+(!lt&&!wk?' · nothing due this week':'')}
+else $('#title').textContent=gq.trim()?'Search':p?'Project':TABS.find(t=>t[0]===tab)[1];
+try{if(navigator.setAppBadge){const n=CHS().filter(c=>unread(c[0])).length;n?navigator.setAppBadge(n):navigator.clearAppBadge()}}catch(_){}
 const fabFor=p?'tasks':tab==='dashboard'?'tasks':tab==='chat'?null:tab==='ideas'?'boards':tab;
-$('#fab').hidden=!canWrite||!fabFor;if(fabFor)$('#fab').textContent='+ New '+(tab==='ideas'?'brainstorm':ONE[fabFor]);
+$('#fab').hidden=!canWrite||!fabFor;if(fabFor){const L='New '+(tab==='ideas'?'brainstorm':ONE[fabFor]);$('#fab .fl').textContent=L;$('#fab').setAttribute('aria-label',L)}
 $('#fab').classList.toggle('hide-m',tab==='ideas');
 if(gq.trim()){$('#view').dataset.t='';$('#view').innerHTML=searchAll();return}
 if(tab==='dashboard'){$('#view').dataset.t='';$('#view').innerHTML=dashboard();return}
@@ -507,6 +568,7 @@ document.addEventListener('click',async e=>{
 if(e.target.closest('[data-stop]'))return;
 const t=e.target.closest('button,[data-e],[data-p],tr.click');if(!t)return;
 if(t.id==='moreBtn'){moreOpen=!moreOpen;render();return}
+if(t.dataset.install!=null){moreOpen=false;install();return}
 if(t.dataset.go){go(t.dataset.go);return}
 if(t.dataset.p){tab='projects';pid=t.dataset.p;gq='';$('#gq').value='';render();scrollTo(0,0);return}
 if(t.dataset.ch){ch=t.dataset.ch;if(tab!=='chat'){go('chat')}else render();const m=$('#msgIn');m&&matchMedia('(min-width:901px)').matches&&m.focus();return}
@@ -554,10 +616,10 @@ setTimeout(()=>{if(!db&&$('#gate')&&!$('#gate').hidden&&!$('#gst').classList.con
 (async()=>{db=await claude.use('db');
 if(!db){if(!window.__safarResolve)gate('Open this link in the Claude app or on claude.ai, signed in with the account your team invited.',true);note('Shared data is not available here. Open this page on claude.ai while signed in.');canWrite=false;render();return}
 user=await claude.use('user');
-if(user){try{me=await user.id();if(await user.can('data.write')===false)canWrite=false;const v=await user.me();if(v&&v.id){$('#me').innerHTML=`<img src="${h(v.avatarUrl)}" alt=""><span>Signed in as<br><b style="color:#fff">${h(v.name||'you')}</b></span>`}}catch(_){}}
+if(user){try{me=await user.id();if(await user.can('data.write')===false)canWrite=false;const v=await user.me();if(v&&v.id){myName=v.name||'';$('#me').innerHTML=`<img src="${h(v.avatarUrl)}" alt=""><span>Signed in as<br><b style="color:#fff">${h(v.name||'you')}</b></span>`}}catch(_){}}
 try{assets=await claude.use('assets')}catch(_){assets=null}
 const timer=setTimeout(()=>{if(!loaded){note('Can’t reach the shared data yet. It will load by itself once the connection is back.');gate('')}},1e4);
-const done=s=>{if(!s.metadata.fromCache&&!loaded){loaded=true;clearTimeout(timer);note('');gate('')}};
+const done=s=>{if(!loaded&&(!s.metadata.fromCache||s.docs.length||!navigator.onLine)){loaded=true;clearTimeout(timer);note('');gate('')}};
 const err=k=>e=>{clearTimeout(timer);note('Could not load '+k+' ('+e.code+').')};
 for(const k of COLS)db.collection(k).onSnapshot(s=>{D[k]=s.docs.map(d=>({id:d.id,...d.data()}));done(s);softRender()},err(k));
 db.collection('chat').orderBy('ts','desc').limit(600).onSnapshot(s=>{D.chat=s.docs.map(d=>({id:d.id,...d.data()})).reverse();done(s);if(tab==='chat'&&$('#mask').hidden)render();else softRender()},err('chat'));

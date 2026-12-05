@@ -47,7 +47,10 @@ async function start() {
   ]);
   const app = initializeApp(cfg);
   const auth = A.getAuth(app);
-  const fs = F.getFirestore(app);
+  // Keep a copy of the data on the device so the installed app opens instantly and works offline.
+  let fs;
+  try { fs = F.initializeFirestore(app, { localCache: F.persistentLocalCache({ tabManager: F.persistentMultipleTabManager() }) }); }
+  catch (_) { fs = F.getFirestore(app); }
   let S = null, storage = null;
   if (cfg.storageBucket && cfg.uploads !== false) {
     try { S = await import(`https://www.gstatic.com/firebasejs/${V}/firebase-storage.js`); storage = S.getStorage(app); } catch (_) { S = null; }
