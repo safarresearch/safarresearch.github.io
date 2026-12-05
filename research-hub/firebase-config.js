@@ -1,12 +1,13 @@
-// Paste your Firebase web app settings here (Firebase console → Project settings → Your apps → Web app → SDK setup and configuration → Config).
-// These values are not secret: they identify your project. Access is controlled by the sign-in and the rules in firestore.rules and storage.rules.
-// Set uploads to false if your project has no Cloud Storage (then documents and PDFs are added as links instead of uploads).
+// Firebase web app settings for the SAFAR Research Hub (project: safar-research-hub).
+// These values are not secret: they identify the project. Access is controlled by Google sign-in
+// and the rules in firestore.rules / storage.rules (invite-only allow list).
+// uploads: set to true once Cloud Storage is turned on (Blaze plan); until then files are added as links.
 window.SAFAR_FIREBASE = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  storageBucket: "PASTE_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "PASTE_SENDER_ID",
-  appId: "PASTE_APP_ID",
-  uploads: true
+  apiKey: "AIzaSyB0PrIxA45wFAFfqR7aF0p_7sZjmcSWJ-s",
+  authDomain: "safar-research-hub.firebaseapp.com",
+  projectId: "safar-research-hub",
+  storageBucket: "safar-research-hub.firebasestorage.app",
+  messagingSenderId: "66020785059",
+  appId: "1:66020785059:web:e47bdb727c0b44320bf816",
+  uploads: false
 };
