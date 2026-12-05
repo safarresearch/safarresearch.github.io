@@ -93,6 +93,20 @@
     .hero-outline-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--control-h-lg);padding:0 28px;font:var(--weight-bold) 17px/1 var(--font-ui);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:var(--paper);background:transparent;border:2px solid var(--paper);box-sizing:border-box;transition:background var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
     .hero-outline-btn:hover,.hero-outline-btn:focus-visible{background:var(--paper);color:var(--ink)}
     @media (max-width:520px){.hero-ctas>*{flex:1 1 100%}}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(40px,5vw,80px);align-items:center}
+    @media (max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero-cycle{max-width:400px}}
+    @media (max-width:520px){.hero-cycle{max-width:300px}}
+    .hero-cycle{position:relative;display:block;width:100%;max-width:500px;margin:0 auto;aspect-ratio:1/1;color:var(--ink);text-decoration:none}
+    .hero-cycle-ring{position:absolute;inset:12%;border:2px dashed var(--ink-600,#666);border-radius:50%;animation:hero-turn 90s linear infinite}
+    .hero-cycle-hub{position:absolute;inset:34%;border-radius:50%;background:var(--red);color:var(--paper);display:grid;place-items:center;text-align:center;font:850 clamp(13px,1.8vw,22px)/1 var(--font-display);text-transform:uppercase;padding:6%}
+    .hero-cycle-node{position:absolute;transform:translate(-50%,-50%);width:30%;aspect-ratio:1/1;border-radius:50%;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:4px 4px 0 var(--ink-600,#555);font-family:var(--font-ui);transition:transform var(--dur-fast,150ms) var(--ease-out,ease)}
+    .hero-cycle-node small{font-size:clamp(10px,1vw,12px);font-weight:700;color:var(--ink-500,#6E6E6E)}
+    .hero-cycle-node b{font-weight:850;font-size:clamp(11px,1.6vw,18px);line-height:1.05;text-transform:uppercase}
+    .hero-cycle:hover .hero-cycle-node,.hero-cycle:focus-visible .hero-cycle-node{transform:translate(-50%,-50%) scale(1.05)}
+    @keyframes hero-turn{to{transform:rotate(360deg)}}
+    @media (prefers-reduced-motion:reduce){.hero-cycle-ring{animation:none}.hero-cycle-node{transition:none}}
+    .face-btn{appearance:none;border:0;background:none;padding:0;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+    .face-btn:focus-visible{outline:3px solid var(--red);outline-offset:4px;border-radius:12px}
     /* Skip link: hidden until it gets keyboard focus */
     .skip-link{position:absolute;left:12px;top:-100px;z-index:100;background:var(--red);color:var(--white);padding:12px 18px;font:var(--weight-bold) 14px/1 var(--font-ui);letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
     .skip-link:focus{top:12px;color:var(--white)}
@@ -179,13 +193,22 @@
     <!-- HOME -->
     <sc-if value="{{ is.home }}" hint-placeholder-val="{{ true }}">
       <section style="background:var(--ink);color:var(--paper)">
-        <div style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,112px) clamp(20px,5vw,64px);display:flex;flex-direction:column;align-items:flex-start;gap:28px">
-          <div style="font-weight:850;font-size:clamp(28px,3.6vw,44px);line-height:.95;letter-spacing:-.02em;text-transform:uppercase">Shared Futures with Action Research</div>
+        <div class="hero-grid" style="max-width:1280px;margin:0 auto;padding:clamp(56px,9vw,112px) clamp(20px,5vw,64px)">
+          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:28px;min-width:0">
+          <h1 style="margin:0;font-family:var(--font-display);font-weight:850;font-stretch:80%;font-size:clamp(40px,6vw,88px);line-height:.92;letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance">Shared Futures with Action Research</h1>
           <p style="margin:0;font:var(--type-lede);color:var(--paper);max-width:46ch;text-wrap:pretty">We are an action-research collective in Kolkata. We do research with the people closest to a problem — residents, workers, artisans — and take what we learn back into the neighbourhoods, unions and offices where decisions are made.</p>
           <div class="hero-ctas">
             <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Button" variant="accent" size="lg" href="#/about" hint-size="180px,56px">About SAFAR</x-import>
             <a class="hero-outline-btn" href="#/research">See our research<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
           </div>
+          </div>
+          <a class="hero-cycle" href="#/about" aria-label="How we work: listen, co-design, gather, reflect, act, and act returns to listen. Read more on the About page.">
+            <span class="hero-cycle-ring" aria-hidden="true"></span>
+            <span class="hero-cycle-hub" aria-hidden="true">Act returns<br>to listen</span>
+            <sc-for list="{{ cycle }}" as="c" hint-placeholder-count="5">
+              <span class="hero-cycle-node" aria-hidden="true" style="left:{{ c.x }};top:{{ c.y }}"><small>{{ c.no }}</small><b>{{ c.label }}</b></span>
+            </sc-for>
+          </a>
         </div>
       </section>
 
@@ -387,14 +410,15 @@
       <div style="max-width:1280px;margin:0 auto;padding:56px clamp(20px,5vw,64px) 96px;display:flex;flex-direction:column;gap:72px">
         <section style="display:flex;flex-direction:column;gap:28px">
           <h2 style="display:flex;align-items:center;gap:14px;margin:0;padding-bottom:12px;border-bottom:1px solid var(--ink-200);font-family:var(--font-display);font-weight:850;font-size:clamp(28px,4vw,40px);line-height:1;letter-spacing:-.02em;text-transform:uppercase"><span style="width:10px;height:10px;border-radius:50%;background:var(--green);flex-shrink:0"></span>Coordinating team</h2>
+          <p style="margin:0;font:var(--weight-regular) 17px/1.5 var(--font-serif);color:var(--fg-2);max-width:60ch">A circle, not a ladder: no one is first. The circle starts from a different person on every visit. Select a face to read their bio.</p>
           <div style="position:relative;width:min(100%,760px);aspect-ratio:1/1;margin:24px auto">
             <div style="position:absolute;inset:12%;border-radius:50%;border:1px solid var(--ink-200);box-sizing:border-box"></div>
             <div style="position:absolute;inset:0;transform:rotate({{ rot }});transition:transform 160ms cubic-bezier(.2,0,0,1)">
               <sc-for list="{{ circle }}" as="c" hint-placeholder-count="7">
-                <div onClick="{{ c.open }}" role="button" style-hover="color:var(--red)" style="cursor:pointer;position:absolute;left:{{ c.x }};top:{{ c.y }};transform:translate(-50%,-50%) rotate({{ unrot }});transition:transform 160ms cubic-bezier(.2,0,0,1);display:flex;flex-direction:column;align-items:center;gap:8px;width:clamp(120px,22vw,190px)">
-                  <div style="width:clamp(72px,13vw,128px);aspect-ratio:1/1;border-radius:50%;background:var(--paper-3) {{ c.photo }} {{ c.pos }} no-repeat;box-sizing:border-box"></div>
-                  <span style="background:var(--paper);padding:2px 6px;font:var(--weight-bold) clamp(13px,1.6vw,17px)/1.15 var(--font-ui);text-align:center;text-wrap:balance">{{ c.name }}</span>
-                </div>
+                <button type="button" class="face-btn" onClick="{{ c.open }}" aria-label="{{ c.label }}" style-hover="color:var(--red)" style="cursor:pointer;position:absolute;left:{{ c.x }};top:{{ c.y }};transform:translate(-50%,-50%) rotate({{ unrot }});transition:transform 160ms cubic-bezier(.2,0,0,1);display:flex;flex-direction:column;align-items:center;gap:8px;width:clamp(120px,22vw,190px)">
+                  <span aria-hidden="true" style="display:block;width:clamp(72px,13vw,128px);aspect-ratio:1/1;border-radius:50%;background:var(--paper-3) {{ c.photo }} {{ c.pos }} no-repeat;box-sizing:border-box"></span>
+                  <span aria-hidden="true" style="background:var(--paper);padding:2px 6px;font:var(--weight-bold) clamp(13px,1.6vw,17px)/1.15 var(--font-ui);text-align:center;text-wrap:balance">{{ c.name }}</span>
+                </button>
               </sc-for>
             </div>
           </div>
@@ -517,7 +541,14 @@
             <a class="pill" href="{{ f.href }}" aria-current="{{ f.current }}">{{ f.label }}</a>
           </sc-for>
         </div>
-        <div style="font:var(--type-mono);font-size:13px;color:var(--fg-3)">{{ pubCount }}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between">
+          <div style="font:var(--type-mono);font-size:13px;color:var(--fg-3)" aria-live="polite">{{ pubCount }}</div>
+          <label style="position:relative;flex:0 1 380px;min-width:0;display:block">
+            <span style="position:absolute;left:-9999px">Search publications</span>
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="position:absolute;left:14px;top:50%;transform:translateY(-50%)"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L21 21"></path></svg>
+            <input type="search" value="{{ pq }}" onInput="{{ setPq }}" placeholder="Search title, author or year" autocomplete="off" style="box-sizing:border-box;width:100%;height:44px;padding:0 14px 0 42px;border:1px solid var(--ink);border-radius:0;background:var(--paper);color:var(--ink);font:16px var(--font-ui);-webkit-appearance:none;appearance:none">
+          </label>
+        </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px">
           <sc-for list="{{ pubCards }}" as="c" hint-placeholder-count="6">
             <x-import component-from-global-scope="SAFARDesignSystem_b4ecf7.Card" variant="flat" href="{{ c.href }}" kicker="{{ c.kicker }}" title="{{ c.title }}" excerpt="{{ c.excerpt }}" meta="{{ c.meta }}" pillar="{{ c.pillar }}" hint-size="100%,260px"></x-import>
@@ -998,6 +1029,9 @@ const HEADS={
  community:['Community & Network','Partners, co-researchers and supporters. Join us.']};
 const NAV=[['About','about'],['People','people'],['Research','research'],['Publications','publications'],['Events','events'],['Interviews & Essays','essays'],['Community & Network','community']];
 const TEAM=['Ashique Ali Thuppilikkat','Aditya Nayak','Aditi Vashishta','Arun Kumar','Soham Bhattacharya','Debodeep Banerjee','Dipsita Dhar'];
+// No one is first: the circle starts from a different person on every visit
+const TEAM_START=Math.floor(Math.random()*TEAM.length);
+const RING=TEAM.map((_,i)=>TEAM[(i+TEAM_START)%TEAM.length]);
 const FELLOWS=[
  {role:'Visual Researcher',name:'Yadhu Krishnan P. Ayyallur',text:'Yadhu makes photographs and ethnographic videos on labour, counterculture and resistance.',links:['unions-digital-labour-platforms','environmental-hazards-digital-labour','solidarity-economies']},
  {role:'Research Fellow, Platform Labour',text:'Works on Unions & Digital Labour Platforms and Environmental Hazards & Digital Labour.',links:['unions-digital-labour-platforms','environmental-hazards-digital-labour']},
@@ -1125,7 +1159,8 @@ class Component extends DCLogic {
     try{const t=!head||page==='home'?'SAFAR — Shared Futures with Action Research':head.title+' · SAFAR';if(document.title!==t)document.title=t;
       const md=document.querySelector('meta[name="description"]');const d=(head&&head.summary)||'SAFAR is an action-research collective in Kolkata. We do research with the people closest to a problem and take what we learn back to where decisions are made.';if(md&&md.content!==d)md.content=d}catch(e){}
     const is={home:!head||page==='home',about:page==='about',people:page==='people',research:page==='research',publications:page==='publications',events:page==='events',essays:page==='essays',community:page==='community',tag:page==='tag',post:!!post};
-    const pubList=ALL.filter(x=>x.kind==='publications'&&(filt[1]==='all'||x.raw.cat===filt[1])).sort((a,b)=>b.date.localeCompare(a.date));
+    const pq=String(this.state.pq||'').trim().toLowerCase();
+    const pubList=ALL.filter(x=>x.kind==='publications'&&(filt[1]==='all'||x.raw.cat===filt[1])&&(!pq||[x.title,x.kicker,x.excerpt,x.meta,(x.tags||[]).join(' ')].join(' ').toLowerCase().includes(pq))).sort((a,b)=>b.date.localeCompare(a.date));
     const evs=ALL.filter(x=>x.kind==='events');
     const evRow=x=>({href:x.href,title:x.title,day:String(new Date(x.date+'T00:00').getDate()).padStart(2,'0'),mon:fmt(x.date).replace(/^\d+ /,''),meta:x.raw.time+' · '+x.raw.venue,status:x.raw.status,tone:x.upcoming?'success':'neutral'});
     const P=this.props;
@@ -1149,8 +1184,9 @@ class Component extends DCLogic {
       principles:[['Research with, not on','Co-researchers shape the questions and own the findings.'],['Knowledge goes home','Every finding returns first to the community it came from.'],['Consent is ongoing','People can step back or change what is shared at any stage.'],['Action is an outcome','A project is measured by what changes, not only what is published.']].map(([t,x],i)=>({title:t,text:x,no:'0'+(i+1)})),
       neighbourhoods:PROJECTS.map(p=>({place:p.place,href:'#/post/'+p.id})),
       tagLinks,
+      cycle:['Listen','Co-design','Gather','Reflect','Act'].map((l,i)=>{const a=(i/5)*2*Math.PI-Math.PI/2;return{label:l,no:'0'+(i+1),x:(50+38*Math.cos(a)).toFixed(2)+'%',y:(50+38*Math.sin(a)).toFixed(2)+'%'}}),
       rot:(this.state.rot||0)+'deg',unrot:(-(this.state.rot||0))+'deg',
-      circle:TEAM.map((n,i)=>{const a=(i/TEAM.length)*2*Math.PI-Math.PI/2;return{name:n,x:(50+38*Math.cos(a))+'%',y:(50+38*Math.sin(a))+'%',open:()=>this.setState({bio:n}),pos:POS[n]||'center 25%/cover',photo:PHOTOS[n]?'url("'+PHOTOS[n]+'")':''}}),
+      circle:RING.map((n,i)=>{const a=(i/RING.length)*2*Math.PI-Math.PI/2;return{name:n,label:n+': read bio',x:(50+38*Math.cos(a))+'%',y:(50+38*Math.sin(a))+'%',open:()=>this.setState({bio:n}),pos:POS[n]||'center 25%/cover',photo:PHOTOS[n]?'url("'+PHOTOS[n]+'")':''}}),
       bio:{open:!!this.state.bio,pos:POS[this.state.bio]||'center 25%/cover',kicker:FELLOWS.some(f=>f.role===this.state.bio||f.name===this.state.bio)?'Researchers & fellows':'Coordinating team',hasSite:!!SITES[this.state.bio],site:SITES[this.state.bio]||'',name:this.state.bio||'',photo:PHOTOS[this.state.bio]?'url("'+PHOTOS[this.state.bio]+'")':'',text:BIOS[this.state.bio]||(FELLOWS.find(f=>f.role===this.state.bio||f.name===this.state.bio)||{}).text||'Bio to be added.'},
       closeBio:()=>this.setState({bio:null}),
       fellows:[...FELLOWS].sort((a,b)=>(!a.name-!b.name)||(a.name||a.role).localeCompare(b.name||b.role)).map(f=>({role:f.role,name:f.name||'Name to be added',text:f.text,photo:PHOTOS[f.name]?'url("'+PHOTOS[f.name]+'")':'',open:()=>this.setState({bio:f.name||f.role}),projects:f.links.map(id=>{const p=PROJECTS.find(x=>x.id===id);return p?{title:p.title,href:'#/post/'+id}:null}).filter(Boolean)})),
@@ -1166,7 +1202,7 @@ class Component extends DCLogic {
           teams:[{label:'Research leads',people:ppl(d.leads,'Research lead',1)},{label:'Project members',people:ppl(d.members,'Project member',3)}],
           projects:ps,count:ps.length,empty:!ps.length}}),
       pubFilters:PUBTYPES.map(([l,s])=>({label:l,selected:filt[1]===s,current:filt[1]===s?'page':'false',href:s==='all'?'#/publications':'#/publications/'+s})),
-      pubCards:pubList.map(card),pubCount:pubList.length+(pubList.length===1?' publication':' publications'),
+      pubCards:pubList.map(card),pubCount:pubList.length+(pubList.length===1?' publication':' publications')+(pq?' matching “'+String(this.state.pq).trim()+'”':''),pq:this.state.pq||'',setPq:e=>this.setState({pq:e.target.value}),
       eventGroups:[{label:'Upcoming',items:evs.filter(x=>x.upcoming).sort((a,b)=>a.date.localeCompare(b.date)).map(evRow)},{label:'Past',items:evs.filter(x=>!x.upcoming).sort((a,b)=>b.date.localeCompare(a.date)).map(evRow)}].map(g=>({...g,empty:!g.items.length})),
       essayRows:essayList.map(x=>({...card(x),photo:photoOf(x),photoLabel:photoOf(x)?'':'Field photo'})),
       essayFilters:ESSAYTYPES.map(([l,s])=>({label:l,selected:essayFilt[1]===s,current:essayFilt[1]===s?'page':'false',href:s==='all'?'#/essays':'#/essays/'+s})),
